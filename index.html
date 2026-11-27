@@ -16,6 +16,7 @@
       --accent-2: #22d3ee;
       --danger: #f43f5e;
       --success: #10b981;
+      --gold: #f59e0b;
     }
 
     * {
@@ -46,11 +47,11 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(11, 13, 19, 0.9);
+      z-index: 30;
+      background: rgba(11, 13, 19, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -65,26 +66,36 @@
       -webkit-text-fill-color: transparent;
     }
 
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .pill {
       font-size: 0.75rem;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--muted);
+      color: var(--accent-2);
     }
 
     .main-content {
       flex: 1;
-      padding: 18px;
-      padding-bottom: 86px;
+      padding: 14px 16px 86px;
+    }
+
+    .main-content.reels-mode {
+      padding: 0 0 64px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px;
+      padding: 16px;
       margin-bottom: 14px;
     }
 
@@ -115,37 +126,42 @@
     }
 
     .field {
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
 
     label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    input {
+    input, textarea, select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       outline: none;
     }
 
-    input:focus {
+    textarea {
+      resize: none;
+      min-height: 74px;
+    }
+
+    input:focus, textarea:focus, select:focus {
       border-color: var(--accent);
     }
 
     .btn {
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 16px;
       border: none;
       border-radius: 12px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       transition: opacity 0.15s ease;
@@ -165,14 +181,19 @@
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      margin-top: 10px;
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border-radius: 10px;
     }
 
     .msg {
-      margin-top: 12px;
-      font-size: 0.86rem;
+      margin-top: 10px;
+      font-size: 0.84rem;
       line-height: 1.4;
-      min-height: 20px;
     }
 
     .msg.error { color: var(--danger); }
@@ -180,10 +201,257 @@
 
     .hidden { display: none !important; }
 
+    /* Composer */
+    .composer-tools {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .tag-select {
+      width: auto;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .media-preview {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+      background: #000;
+    }
+
+    .media-preview img, .media-preview video {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Feed Cards */
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .post-time {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .tag-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.16);
+      color: #b7a6ff;
+      border: 1px solid rgba(124, 92, 255, 0.35);
+    }
+
+    .post-caption {
+      font-size: 0.93rem;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+
+    .post-media {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: #000;
+      border: 1px solid var(--border);
+    }
+
+    .post-media img, .post-media video {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .like-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .like-btn.liked {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: var(--danger);
+      color: #fda4af;
+    }
+
+    /* Instagram-style Reels Feed */
+    .reels-container {
+      height: calc(100dvh - 116px);
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      background: #000;
+    }
+
+    .reel-slide {
+      height: calc(100dvh - 116px);
+      width: 100%;
+      scroll-snap-align: start;
+      position: relative;
+      background: #050608;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .reel-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .reel-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 45%, rgba(0,0,0,0.25) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px 16px;
+      pointer-events: none;
+    }
+
+    .reel-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .reel-info {
+      flex: 1;
+      pointer-events: auto;
+    }
+
+    .reel-user {
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reel-caption {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.35;
+    }
+
+    .reel-sidebar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      pointer-events: auto;
+    }
+
+    .reel-action-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(20, 24, 36, 0.72);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .reel-action-btn.liked {
+      background: rgba(244, 63, 94, 0.35);
+      border-color: var(--danger);
+    }
+
+    .reel-action-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 2px;
+      text-align: center;
+    }
+
+    /* Leaderboard & Profile */
     .stat-row {
       display: flex;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .stat-box {
@@ -196,15 +464,45 @@
     }
 
     .stat-val {
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--accent-2);
     }
 
     .stat-lbl {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
       margin-top: 2px;
+    }
+
+    .leader-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .leader-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rank-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--gold);
     }
 
     .bottom-nav {
@@ -214,13 +512,13 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: rgba(20, 24, 36, 0.95);
+      background: rgba(20, 24, 36, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 8px 6px 12px;
-      z-index: 20;
+      z-index: 30;
     }
 
     .nav-item {
@@ -231,8 +529,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      padding: 6px 4px;
+      gap: 3px;
+      padding: 4px;
       cursor: pointer;
     }
 
@@ -246,10 +544,12 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand" id="app-title">Friendzy</div>
-      <span class="pill" id="status-pill">Invite Gate Active</span>
+      <div class="topbar-right">
+        <span class="pill" id="karma-pill">⚡ 0 Karma</span>
+      </div>
     </header>
 
-    <main class="main-content">
+    <main class="main-content" id="main-content">
       <!-- AUTH & INVITE GATE VIEW -->
       <section id="auth-view" class="card">
         <div class="tabs">
@@ -257,7 +557,6 @@
           <button type="button" class="tab-btn" id="tab-login" onclick="switchAuthTab('login')">Log In</button>
         </div>
 
-        <!-- SIGN UP FORM -->
         <form id="signup-form" onsubmit="handleSignup(event)">
           <div class="field">
             <label for="signup-invite">School Invite Code</label>
@@ -278,7 +577,6 @@
           <button type="submit" class="btn btn-primary" id="signup-btn">Create Campus Account</button>
         </form>
 
-        <!-- LOGIN FORM -->
         <form id="login-form" class="hidden" onsubmit="handleLogin(event)">
           <div class="field">
             <label for="login-email">Email</label>
@@ -294,46 +592,98 @@
         <div id="auth-msg" class="msg"></div>
       </section>
 
-      <!-- LOGGED-IN CAMPUS SHELL VIEW -->
-      <section id="home-view" class="hidden">
-        <div class="card">
-          <h2 id="welcome-heading" style="font-size: 1.25rem; margin-bottom: 6px;">Welcome to Campus!</h2>
-          <p id="user-meta" style="color: var(--muted); font-size: 0.9rem;"></p>
+      <!-- LOGGED-IN APP VIEWS -->
+      <div id="app-views" class="hidden">
+        <!-- 1. FEED TAB -->
+        <section id="view-feed">
+          <div class="card">
+            <textarea id="post-text" placeholder="Drop a campus update, reel, or meme... (+15 Karma for Reels, +5 for Posts)"></textarea>
+            <div id="media-preview-box" class="media-preview hidden"></div>
+            <div class="composer-tools">
+              <label class="file-label" for="media-input">
+                <span>🎬 Photo / Reel</span>
+              </label>
+              <input id="media-input" type="file" accept="image/*,video/*" class="hidden" onchange="handleFileSelect(event)" />
 
-          <div class="stat-row">
-            <div class="stat-box">
-              <div class="stat-val" id="karma-val">0</div>
-              <div class="stat-lbl">Campus Karma</div>
+              <select id="post-tag" class="tag-select">
+                <option value="Campus Vibe">🔥 Campus Vibe</option>
+                <option value="Reel">🎬 Campus Reel</option>
+                <option value="Meme">😂 Meme</option>
+                <option value="Study SOS">🆘 Study SOS</option>
+              </select>
+
+              <button type="button" class="btn btn-primary btn-sm" id="publish-btn" style="margin-left:auto;" onclick="publishPost()">Post</button>
             </div>
-            <div class="stat-box">
-              <div class="stat-val" id="aura-val">✨ Ready</div>
-              <div class="stat-lbl">Mood / Aura</div>
-            </div>
+            <div id="post-msg" class="msg"></div>
           </div>
 
-          <button type="button" class="btn btn-secondary" onclick="handleLogout()">Log Out</button>
-        </div>
+          <div id="feed-list"></div>
+        </section>
 
-        <div class="card" id="feature-preview-card">
-          <h3 id="feature-title" style="font-size: 1.05rem; margin-bottom: 6px;">Day 4 Gate Verified</h3>
-          <p id="feature-desc" style="color: var(--muted); font-size: 0.9rem; line-height: 1.5;">
-            Your invite code check, login, and user profile database are connected. Tomorrow on Day 5 we add the Main Feed, Photo Posts, and Study SOS.
-          </p>
-        </div>
-      </section>
+        <!-- 2. REELS TAB -->
+        <section id="view-reels" class="hidden">
+          <div class="reels-container" id="reels-container"></div>
+        </section>
+
+        <!-- 3. LEADERBOARD TAB -->
+        <section id="view-leaderboard" class="hidden">
+          <div class="card">
+            <h2 style="font-size: 1.15rem; margin-bottom: 4px;">🏆 Top Campus Creators</h2>
+            <p style="color: var(--muted); font-size: 0.84rem; margin-bottom: 14px;">
+              Post Reels (+15), share photos (+5), and get likes (+2) to climb the campus ranks.
+            </p>
+            <div id="leaderboard-list"></div>
+          </div>
+        </section>
+
+        <!-- 4. PROFILE TAB -->
+        <section id="view-profile" class="hidden">
+          <div class="card">
+            <h2 id="welcome-heading" style="font-size: 1.25rem; margin-bottom: 4px;">Welcome!</h2>
+            <p id="user-meta" style="color: var(--muted); font-size: 0.88rem;"></p>
+
+            <div class="stat-row">
+              <div class="stat-box">
+                <div class="stat-val" id="karma-val">0</div>
+                <div class="stat-lbl">Campus Karma</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" id="aura-val">✨ Ready</div>
+                <div class="stat-lbl">Mood / Aura</div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top: 14px;">
+              <label for="aura-select">Update Mood / Aura</label>
+              <div style="display:flex; gap:8px;">
+                <select id="aura-select">
+                  <option value="🎬 Reel Creator">🎬 Reel Creator</option>
+                  <option value="🔥 Campus Legend">🔥 Campus Legend</option>
+                  <option value="🎧 Chill Mode">🎧 Chill Mode</option>
+                  <option value="📚 Exam Grind">📚 Exam Grind</option>
+                  <option value="⚡ High Energy">⚡ High Energy</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" onclick="updateAura()">Save</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-secondary" style="margin-top: 14px;" onclick="handleLogout()">Log Out</button>
+          </div>
+        </section>
+      </div>
     </main>
 
     <nav class="bottom-nav hidden" id="bottom-nav">
-      <button type="button" class="nav-item active" onclick="previewTab('feed', this)">
+      <button type="button" class="nav-item active" onclick="switchAppTab('feed', this)">
         <span>📰</span><span>Feed</span>
       </button>
-      <button type="button" class="nav-item" onclick="previewTab('reels', this)">
+      <button type="button" class="nav-item" onclick="switchAppTab('reels', this)">
         <span>🎬</span><span>Reels</span>
       </button>
-      <button type="button" class="nav-item" onclick="previewTab('lounge', this)">
-        <span>💬</span><span>Lounge</span>
+      <button type="button" class="nav-item" onclick="switchAppTab('leaderboard', this)">
+        <span>🏆</span><span>Ranks</span>
       </button>
-      <button type="button" class="nav-item" onclick="previewTab('profile', this)">
+      <button type="button" class="nav-item" onclick="switchAppTab('profile', this)">
         <span>⚡</span><span>Profile</span>
       </button>
     </nav>
@@ -353,41 +703,67 @@
       doc,
       setDoc,
       getDoc,
+      updateDoc,
+      addDoc,
+      collection,
+      query,
+      orderBy,
+      limit,
+      onSnapshot,
+      increment,
+      arrayUnion,
+      arrayRemove,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // === REPLACE WITH YOUR OWN KEYS FROM FIREBASE & CLOUDINARY ===
     const APP_CONFIG = {
       appName: "Friendzy",
-      inviteCode: "CAMPUS2026", // Change this secret code before sharing with classmates
-      cloudinaryCloudName: "PASTE_CLOUD_NAME_HERE",
-      cloudinaryUploadPreset: "PASTE_UPLOAD_PRESET_HERE",
+      inviteCode: "CAMPUS2026",
+      cloudinaryCloudName: "netnlrur",
+      cloudinaryUploadPreset: "friendzy_unsigned",
       firebaseConfig: {
         apiKey: "AIzaSyAyLT80269-sS2_blJKOdPyOXRDaYhNS0U",
-        authDomain:"friendzy-24852.firebaseapp.com",
-        projectId:"friendzy-24852",
-        storageBucket:"friendzy-24852.firebasestorage.app",
+        authDomain: "friendzy-24852.firebaseapp.com",
+        projectId: "friendzy-24852",
+        storageBucket: "friendzy-24852.firebasestorage.app",
         messagingSenderId: "721379681145",
         appId: "1:721379681145:web:af06fbb55ec36ebb29c6a9"
       }
     };
 
-    document.getElementById("app-title").textContent = APP_CONFIG.appName;
-    document.title = `${APP_CONFIG.appName} — Campus Social`;
-
     const app = initializeApp(APP_CONFIG.firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    let currentUser = null;
+    let currentProfile = { name: "Student", karma: 0, aura: "✨ Ready" };
+    let selectedFile = null;
+    let allPosts = [];
+    let isMuted = false;
+
     const authView = document.getElementById("auth-view");
-    const homeView = document.getElementById("home-view");
+    const appViews = document.getElementById("app-views");
     const bottomNav = document.getElementById("bottom-nav");
-    const statusPill = document.getElementById("status-pill");
     const authMsg = document.getElementById("auth-msg");
 
-    function setMsg(text, type = "") {
-      authMsg.textContent = text;
-      authMsg.className = `msg ${type}`.trim();
+    function setMsg(el, text, type = "") {
+      el.textContent = text;
+      el.className = `msg ${type}`.trim();
+    }
+
+    function escapeHtml(str = "") {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function formatTime(ts) {
+      if (!ts || !ts.toDate) return "Just now";
+      const diff = Math.floor((Date.now() - ts.toDate().getTime()) / 1000);
+      if (diff < 60) return "Just now";
+      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+      return `${Math.floor(diff / 86400)}d ago`;
     }
 
     window.switchAuthTab = function(mode) {
@@ -396,7 +772,7 @@
       document.getElementById("tab-login").classList.toggle("active", !isSignup);
       document.getElementById("signup-form").classList.toggle("hidden", !isSignup);
       document.getElementById("login-form").classList.toggle("hidden", isSignup);
-      setMsg("");
+      setMsg(authMsg, "");
     };
 
     window.handleSignup = async function(e) {
@@ -408,12 +784,12 @@
       const password = document.getElementById("signup-password").value;
 
       if (code !== APP_CONFIG.inviteCode.toUpperCase()) {
-        setMsg("Invalid school invite code. Ask your class admin for the valid code.", "error");
+        setMsg(authMsg, "Invalid school invite code. Ask your class admin for the valid code.", "error");
         return;
       }
 
       btn.disabled = true;
-      setMsg("Creating your campus account...");
+      setMsg(authMsg, "Creating your campus account...");
 
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, password);
@@ -424,10 +800,10 @@
           karma: 10,
           joinedAt: serverTimestamp()
         });
-        setMsg("Account created! Welcome in.", "success");
+        setMsg(authMsg, "Account created! Welcome in.", "success");
         document.getElementById("signup-form").reset();
       } catch (err) {
-        setMsg(err.message || "Could not create account.", "error");
+        setMsg(authMsg, err.message || "Could not create account.", "error");
       } finally {
         btn.disabled = false;
       }
@@ -440,14 +816,14 @@
       const password = document.getElementById("login-password").value;
 
       btn.disabled = true;
-      setMsg("Logging in...");
+      setMsg(authMsg, "Logging in...");
 
       try {
         await signInWithEmailAndPassword(auth, email, password);
-        setMsg("");
+        setMsg(authMsg, "");
         document.getElementById("login-form").reset();
       } catch (err) {
-        setMsg(err.message || "Login failed.", "error");
+        setMsg(authMsg, err.message || "Login failed.", "error");
       } finally {
         btn.disabled = false;
       }
@@ -457,47 +833,353 @@
       await signOut(auth);
     };
 
-    window.previewTab = function(tabName, el) {
+    window.switchAppTab = function(tabName, el) {
       document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
       el.classList.add("active");
 
-      const info = {
-        feed: ["Main Feed + Study SOS", "Scheduled for Day 5: post updates, photos, and Study SOS help requests that award Campus Karma."],
-        reels: ["Campus Reels", "Scheduled for Day 6: vertical short clips uploaded via Cloudinary."],
-        lounge: ["Live Campus Lounge", "Scheduled for Day 7: real-time campus chat room and classmate DMs."],
-        profile: ["Profile & Mood/Aura", "Scheduled for Day 8: customize your Mood/Aura badge and add the app icon to your home screen."]
-      }[tabName];
+      const mainEl = document.getElementById("main-content");
+      mainEl.classList.toggle("reels-mode", tabName === "reels");
 
-      document.getElementById("feature-title").textContent = info[0];
-      document.getElementById("feature-desc").textContent = info[1];
+      ["feed", "reels", "leaderboard", "profile"].forEach(name => {
+        document.getElementById(`view-${name}`).classList.toggle("hidden", name !== tabName);
+      });
+
+      if (tabName === "reels") {
+        renderReels();
+      }
     };
 
+    window.handleFileSelect = function(e) {
+      const file = e.target.files[0];
+      const previewBox = document.getElementById("media-preview-box");
+      if (!file) {
+        selectedFile = null;
+        previewBox.classList.add("hidden");
+        previewBox.innerHTML = "";
+        return;
+      }
+
+      if (file.size > 40 * 1024 * 1024) {
+        setMsg(document.getElementById("post-msg"), "Keep videos/photos under 40MB for fast uploads.", "error");
+        e.target.value = "";
+        return;
+      }
+
+      selectedFile = file;
+      const url = URL.createObjectURL(file);
+      const isVideo = file.type.startsWith("video/");
+
+      if (isVideo) {
+        document.getElementById("post-tag").value = "Reel";
+        previewBox.innerHTML = `<video src="${url}" controls muted playsinline></video>`;
+      } else {
+        previewBox.innerHTML = `<img src="${url}" alt="Preview" />`;
+      }
+      previewBox.classList.remove("hidden");
+      setMsg(document.getElementById("post-msg"), "");
+    };
+
+    async function uploadToCloudinary(file) {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", APP_CONFIG.cloudinaryUploadPreset);
+
+      const endpoint = `https://api.cloudinary.com/v1_1/${APP_CONFIG.cloudinaryCloudName}/auto/upload`;
+      const res = await fetch(endpoint, { method: "POST", body: formData });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || "Cloudinary upload failed.");
+      }
+      return {
+        url: data.secure_url,
+        mediaType: data.resource_type === "video" ? "video" : "image"
+      };
+    }
+
+    window.publishPost = async function() {
+      if (!currentUser) return;
+      const text = document.getElementById("post-text").value.trim();
+      const tag = document.getElementById("post-tag").value;
+      const postMsg = document.getElementById("post-msg");
+      const btn = document.getElementById("publish-btn");
+
+      if (!text && !selectedFile) {
+        setMsg(postMsg, "Write something or pick a photo/video first!", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      setMsg(postMsg, selectedFile ? "Uploading media to Cloudinary..." : "Publishing post...");
+
+      try {
+        let mediaUrl = "";
+        let mediaType = "none";
+
+        if (selectedFile) {
+          const uploaded = await uploadToCloudinary(selectedFile);
+          mediaUrl = uploaded.url;
+          mediaType = uploaded.mediaType;
+        }
+
+        const karmaEarned = mediaType === "video" ? 15 : 5;
+
+        await addDoc(collection(db, "posts"), {
+          uid: currentUser.uid,
+          authorName: currentProfile.name || "Student",
+          text,
+          tag: mediaType === "video" ? "Reel" : tag,
+          mediaUrl,
+          mediaType,
+          likes: [],
+          createdAt: serverTimestamp()
+        });
+
+        await updateDoc(doc(db, "users", currentUser.uid), {
+          karma: increment(karmaEarned)
+        });
+
+        document.getElementById("post-text").value = "";
+        document.getElementById("media-input").value = "";
+        document.getElementById("media-preview-box").classList.add("hidden");
+        document.getElementById("media-preview-box").innerHTML = "";
+        selectedFile = null;
+
+        setMsg(postMsg, `Posted! +${karmaEarned} Campus Karma earned.`, "success");
+        setTimeout(() => setMsg(postMsg, ""), 3000);
+      } catch (err) {
+        setMsg(postMsg, err.message || "Could not publish post.", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.toggleLike = async function(postId, authorUid) {
+      if (!currentUser) return;
+      const post = allPosts.find(p => p.id === postId);
+      if (!post) return;
+
+      const likes = post.likes || [];
+      const alreadyLiked = likes.includes(currentUser.uid);
+      const postRef = doc(db, "posts", postId);
+
+      try {
+        if (alreadyLiked) {
+          await updateDoc(postRef, { likes: arrayRemove(currentUser.uid) });
+          if (authorUid && authorUid !== currentUser.uid) {
+            await updateDoc(doc(db, "users", authorUid), { karma: increment(-2) });
+          }
+        } else {
+          await updateDoc(postRef, { likes: arrayUnion(currentUser.uid) });
+          if (authorUid && authorUid !== currentUser.uid) {
+            await updateDoc(doc(db, "users", authorUid), { karma: increment(2) });
+          }
+        }
+      } catch (err) {
+        console.error("Like error:", err);
+      }
+    };
+
+    window.toggleMute = function() {
+      isMuted = !isMuted;
+      document.querySelectorAll(".reel-video").forEach(v => {
+        v.muted = isMuted;
+      });
+      document.querySelectorAll(".mute-btn").forEach(btn => {
+        btn.textContent = isMuted ? "🔇" : "🔊";
+      });
+    };
+
+    function renderFeed() {
+      const list = document.getElementById("feed-list");
+      if (!allPosts.length) {
+        list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No posts yet. Be the first to drop a Campus Reel or photo!</div>`;
+        return;
+      }
+
+      list.innerHTML = allPosts.map(post => {
+        const likes = post.likes || [];
+        const liked = currentUser && likes.includes(currentUser.uid);
+        const initial = (post.authorName || "S")[0].toUpperCase();
+
+        let mediaHtml = "";
+        if (post.mediaType === "image" && post.mediaUrl) {
+          mediaHtml = `<div class="post-media"><img src="${post.mediaUrl}" loading="lazy" alt="Post image" /></div>`;
+        } else if (post.mediaType === "video" && post.mediaUrl) {
+          mediaHtml = `<div class="post-media"><video src="${post.mediaUrl}" controls playsinline preload="metadata"></video></div>`;
+        }
+
+        return `
+          <article class="card">
+            <div class="post-header">
+              <div class="post-author">
+                <div class="avatar">${escapeHtml(initial)}</div>
+                <div>
+                  <div class="author-name">${escapeHtml(post.authorName)}</div>
+                  <div class="post-time">${formatTime(post.createdAt)}</div>
+                </div>
+              </div>
+              <span class="tag-badge">${escapeHtml(post.tag || "Campus")}</span>
+            </div>
+            ${post.text ? `<div class="post-caption">${escapeHtml(post.text)}</div>` : ""}
+            ${mediaHtml}
+            <div class="post-actions">
+              <button type="button" class="like-btn ${liked ? "liked" : ""}" onclick="toggleLike('${post.id}', '${post.uid}')">
+                <span>${liked ? "❤️" : "🤍"}</span>
+                <span>${likes.length}</span>
+              </button>
+              <span style="font-size:0.75rem; color:var(--muted);">
+                ${post.mediaType === "video" ? "🎬 Reel (+15 Karma)" : "+2 Karma per like"}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderReels() {
+      const container = document.getElementById("reels-container");
+      const videoPosts = allPosts.filter(p => p.mediaType === "video" && p.mediaUrl);
+
+      if (!videoPosts.length) {
+        container.innerHTML = `
+          <div class="reel-slide" style="padding:24px; text-align:center;">
+            <div>
+              <div style="font-size:2.4rem; margin-bottom:10px;">🎬</div>
+              <h3 style="margin-bottom:6px;">No Campus Reels Yet</h3>
+              <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px;">
+                Upload the first short video in the Feed tab to earn +15 Campus Karma!
+              </p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = videoPosts.map(post => {
+        const likes = post.likes || [];
+        const liked = currentUser && likes.includes(currentUser.uid);
+        return `
+          <div class="reel-slide">
+            <video class="reel-video" src="${post.mediaUrl}" loop playsinline ${isMuted ? "muted" : ""} onclick="this.paused ? this.play() : this.pause()"></video>
+            <div class="reel-overlay">
+              <div class="reel-bottom">
+                <div class="reel-info">
+                  <div class="reel-user">@${escapeHtml(post.authorName)}</div>
+                  <div class="reel-caption">${escapeHtml(post.text || "Campus Reel 🎬")}</div>
+                </div>
+                <div class="reel-sidebar">
+                  <div>
+                    <button type="button" class="reel-action-btn ${liked ? "liked" : ""}" onclick="toggleLike('${post.id}', '${post.uid}')">
+                      ${liked ? "❤️" : "🤍"}
+                    </button>
+                    <div class="reel-action-count">${likes.length}</div>
+                  </div>
+                  <div>
+                    <button type="button" class="reel-action-btn mute-btn" onclick="toggleMute()">
+                      ${isMuted ? "🔇" : "🔊"}
+                    </button>
+                    <div class="reel-action-count">Sound</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const video = entry.target.querySelector("video");
+          if (!video) return;
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.7 });
+
+      container.querySelectorAll(".reel-slide").forEach(slide => observer.observe(slide));
+    }
+
+    window.updateAura = async function() {
+      if (!currentUser) return;
+      const aura = document.getElementById("aura-select").value;
+      await updateDoc(doc(db, "users", currentUser.uid), { aura });
+    };
+
+    function listenToLiveData(uid) {
+      // Live user profile & Karma
+      onSnapshot(doc(db, "users", uid), (snap) => {
+        if (snap.exists()) {
+          currentProfile = snap.data();
+          const karma = currentProfile.karma ?? 0;
+          document.getElementById("karma-pill").textContent = `⚡ ${karma} Karma`;
+          document.getElementById("karma-val").textContent = karma;
+          document.getElementById("aura-val").textContent = currentProfile.aura || "✨ Ready";
+          document.getElementById("welcome-heading").textContent = `Hey, ${currentProfile.name}!`;
+        }
+      });
+
+      // Live Feed & Reels
+      const postsQ = query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(40));
+      onSnapshot(postsQ, (snap) => {
+        allPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderFeed();
+        if (!document.getElementById("view-reels").classList.contains("hidden")) {
+          renderReels();
+        }
+      });
+
+      // Live Karma Leaderboard
+      const leadersQ = query(collection(db, "users"), orderBy("karma", "desc"), limit(15));
+      onSnapshot(leadersQ, (snap) => {
+        const board = document.getElementById("leaderboard-list");
+        board.innerHTML = snap.docs.map((d, idx) => {
+          const u = d.data();
+          return `
+            <div class="leader-row">
+              <div class="leader-left">
+                <div class="rank-badge">#${idx + 1}</div>
+                <div>
+                  <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(u.name || "Student")}</div>
+                  <div style="font-size:0.75rem; color:var(--muted);">${escapeHtml(u.aura || "✨ Campus Member")}</div>
+                </div>
+              </div>
+              <div style="font-weight:800; color:var(--accent-2); font-size:0.9rem;">⚡ ${u.karma ?? 0}</div>
+            </div>
+          `;
+        }).join("");
+      });
+    }
+
     onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
       if (user) {
         authView.classList.add("hidden");
-        homeView.classList.remove("hidden");
+        appViews.classList.remove("hidden");
         bottomNav.classList.remove("hidden");
-        statusPill.textContent = "Verified";
-
-        let profile = { name: user.email, aura: "✨ Ready", karma: 0 };
-        try {
-          const snap = await getDoc(doc(db, "users", user.uid));
-          if (snap.exists()) {
-            profile = { ...profile, ...snap.data() };
-          }
-        } catch (_) {}
-
-        document.getElementById("welcome-heading").textContent = `Hey, ${profile.name}!`;
         document.getElementById("user-meta").textContent = `Signed in as ${user.email}`;
-        document.getElementById("karma-val").textContent = profile.karma ?? 0;
-        document.getElementById("aura-val").textContent = profile.aura || "✨ Ready";
+
+        const userRef = doc(db, "users", user.uid);
+        const snap = await getDoc(userRef);
+        if (!snap.exists()) {
+          await setDoc(userRef, {
+            name: user.email.split("@")[0],
+            email: user.email,
+            aura: "✨ Day 1 Member",
+            karma: 10,
+            joinedAt: serverTimestamp()
+          });
+        }
+        listenToLiveData(user.uid);
       } else {
-        homeView.classList.add("hidden");
+        appViews.classList.add("hidden");
         bottomNav.classList.add("hidden");
         authView.classList.remove("hidden");
-        statusPill.textContent = "Invite Gate Active";
+        document.getElementById("karma-pill").textContent = "Invite Gate Active";
       }
     });
   </script>
 </body>
-            </html>
+</html>
