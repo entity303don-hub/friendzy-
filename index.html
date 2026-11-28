@@ -86,6 +86,33 @@
       cursor: pointer;
     }
 
+    /* Daily Check-In Toast */
+    .checkin-toast {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: linear-gradient(135deg, rgba(25, 31, 48, 0.96), rgba(18, 22, 34, 0.98));
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      animation: slideDown 0.25s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translate(-50%, -10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
     .main-content {
       flex: 1;
       padding: 14px 16px 88px;
@@ -666,27 +693,31 @@
 
     .stat-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin-top: 12px;
+    }
+
+    .stat-row-3 {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .stat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 6px;
+      padding: 10px 4px;
       text-align: center;
     }
 
     .stat-val {
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--accent-2);
     }
 
     .stat-lbl {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -984,6 +1015,8 @@
       </div>
     </header>
 
+    <div id="checkin-toast" class="checkin-toast hidden"></div>
+
     <main class="main-content" id="main-content">
       <!-- AUTH VIEW -->
       <section id="auth-view" class="card">
@@ -1137,8 +1170,12 @@
                 <div class="stat-lbl">Karma</div>
               </div>
               <div class="stat-box">
+                <div class="stat-val" id="streak-val">1d</div>
+                <div class="stat-lbl">Streak</div>
+              </div>
+              <div class="stat-box">
                 <div class="stat-val" id="orbit-stat-val">0</div>
-                <div class="stat-lbl">Orbit Friends</div>
+                <div class="stat-lbl">Friends</div>
               </div>
               <div class="stat-box">
                 <div class="stat-val" id="vibes-val">0</div>
@@ -1225,7 +1262,6 @@
           </div>
         </div>
 
-        <!-- Collapsible Guild Members & Invite Drawer -->
         <div id="guild-members-drawer" class="hidden" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
           <div style="display:flex; gap:8px; margin-bottom:8px;">
             <input id="guild-add-member-input" type="text" placeholder="Add member by @username" />
@@ -1459,6 +1495,8 @@
       location: "",
       statusNote: "",
       statusUpdatedAt: null,
+      lastDailyCheckIn: "",
+      dailyStreak: 1,
       karma: 0,
       savedPosts: [],
       friends: [],
@@ -1484,6 +1522,42 @@
     const appViews = document.getElementById("app-views");
     const bottomNav = document.getElementById("bottom-nav");
     const authMsg = document.getElementById("auth-msg");
+
+    function getLocalDateKey(offsetDays = 0) {
+      const d = new Date(Date.now() + offsetDays * 86400000);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function showCheckInToast(streak) {
+      const toast = document.getElementById("checkin-toast");
+      toast.textContent = `⚡ +1 Daily Check-In Karma (${streak}d Streak)`;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 4000);
+    }
+
+    async function claimDailyLoginKarma(uid, userData) {
+      const todayKey = getLocalDateKey(0);
+      if (userData.lastDailyCheckIn === todayKey) return;
+
+      const yesterdayKey = getLocalDateKey(-1);
+      const nextStreak = userData.lastDailyCheckIn === yesterdayKey
+        ? (userData.dailyStreak || 1) + 1
+        : 1;
+
+      try {
+        await updateDoc(doc(db, "users", uid), {
+          lastDailyCheckIn: todayKey,
+          dailyStreak: nextStreak,
+          karma: increment(1)
+        });
+        showCheckInToast(nextStreak);
+      } catch (err) {
+        console.error("Daily check-in error:", err);
+      }
+    }
 
     function setMsg(el, text, type = "") {
       el.textContent = text;
@@ -1573,6 +1647,7 @@
         }
 
         const cred = await createUserWithEmailAndPassword(auth, email, password);
+        const todayKey = getLocalDateKey(0);
         await setDoc(doc(db, "users", cred.user.uid), {
           uid: cred.user.uid,
           name,
@@ -1587,12 +1662,15 @@
           location: "",
           statusNote: "",
           statusUpdatedAt: null,
-          karma: 10,
+          lastDailyCheckIn: todayKey,
+          dailyStreak: 1,
+          karma: 11,
           savedPosts: [],
           friends: [],
           vibes: [],
           joinedAt: serverTimestamp()
         });
+        showCheckInToast(1);
         setMsg(authMsg, "Account created! Welcome to Friendzy.", "success");
         document.getElementById("signup-form").reset();
       } catch (err) {
@@ -2480,6 +2558,7 @@
       bioEl.classList.toggle("hidden", !currentProfile.bio);
 
       document.getElementById("karma-val").textContent = currentProfile.karma ?? 0;
+      document.getElementById("streak-val").textContent = `${currentProfile.dailyStreak ?? 1}d`;
       document.getElementById("orbit-stat-val").textContent = (currentProfile.friends || []).length;
       document.getElementById("vibes-val").textContent = (currentProfile.vibes || []).length;
 
@@ -2573,7 +2652,7 @@
           ` : `<button type="button" class="btn btn-secondary btn-sm" onclick="closeCreatorProfile(); openEditProfile();">✏️ Edit</button>`}
         </div>
 
-        <div class="stat-row">
+        <div class="stat-row stat-row-3">
           <div class="stat-box">
             <div class="stat-val">${user.karma ?? 0}</div>
             <div class="stat-lbl">Karma</div>
@@ -2826,6 +2905,7 @@
         const snap = await getDoc(userRef);
         if (!snap.exists()) {
           const defaultHandle = cleanHandle(user.email.split("@")[0]) || `user_${user.uid.slice(0, 5)}`;
+          const todayKey = getLocalDateKey(0);
           await setDoc(userRef, {
             uid: user.uid,
             name: user.email.split("@")[0],
@@ -2840,12 +2920,17 @@
             location: "",
             statusNote: "",
             statusUpdatedAt: null,
-            karma: 10,
+            lastDailyCheckIn: todayKey,
+            dailyStreak: 1,
+            karma: 11,
             savedPosts: [],
             friends: [],
             vibes: [],
             joinedAt: serverTimestamp()
           });
+          showCheckInToast(1);
+        } else {
+          await claimDailyLoginKarma(user.uid, snap.data());
         }
         listenToLiveData(user.uid);
       } else {
