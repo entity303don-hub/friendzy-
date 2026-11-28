@@ -3,60 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Friendzy — Campus Network</title>
+  <title>Friendzy — Campus Social</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --surface: #121620;
-      --surface-2: #181e2c;
-      --border: #252d3f;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-soft: rgba(99, 102, 241, 0.14);
-      --cyan: #38bdf8;
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.14);
-      --success: #22c55e;
-      --amber: #f59e0b;
+      --bg: #090b10;
+      --surface: #121622;
+      --surface-2: #191f30;
+      --border: #252e46;
+      --text: #f5f7fc;
+      --muted: #939eb8;
+      --accent: #7c5cff;
+      --accent-2: #22d3ee;
+      --accent-3: #f472b6;
+      --danger: #f43f5e;
+      --success: #10b981;
+      --gold: #f59e0b;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background: var(--bg);
+      background: radial-gradient(circle at top, #15192b 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100dvh;
       display: flex;
       justify-content: center;
-      -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
       width: 100%;
       max-width: 480px;
       min-height: 100dvh;
-      background: var(--bg);
+      background: rgba(9, 11, 16, 0.92);
       display: flex;
       flex-direction: column;
       position: relative;
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
+      border-left: 1px solid rgba(37, 46, 70, 0.45);
+      border-right: 1px solid rgba(37, 46, 70, 0.45);
     }
 
-    /* Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(11, 13, 18, 0.9);
-      backdrop-filter: blur(12px);
+      background: rgba(9, 11, 16, 0.88);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: flex;
@@ -65,52 +61,56 @@
     }
 
     .brand {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .brand span {
-      color: var(--accent);
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .pill {
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--cyan);
+      color: var(--accent-2);
+      cursor: pointer;
     }
 
     .main-content {
       flex: 1;
-      padding: 14px 16px 84px;
+      padding: 14px 16px 88px;
     }
 
     .main-content.reels-mode {
-      padding: 0 0 64px;
+      padding: 0 0 66px;
     }
 
-    /* Surfaces & Tabs */
     .card {
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(22, 27, 42, 0.96), rgba(16, 20, 32, 0.98));
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 20px;
       padding: 16px;
       margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
     }
 
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px;
+      gap: 6px;
       background: var(--surface-2);
       padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      border-radius: 12px;
       margin-bottom: 14px;
     }
 
@@ -118,47 +118,44 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 8px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 0.84rem;
+      padding: 9px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.85rem;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .tab-btn.active {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), #5b3df5);
       color: #fff;
     }
 
-    /* Form Controls */
     .field {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     label {
       display: block;
       font-size: 0.78rem;
-      font-weight: 600;
       color: var(--muted);
       margin-bottom: 5px;
+      font-weight: 600;
     }
 
     input, textarea, select {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.15s ease;
     }
 
     textarea {
       resize: none;
-      min-height: 70px;
+      min-height: 68px;
     }
 
     input:focus, textarea:focus, select:focus {
@@ -167,13 +164,17 @@
 
     .btn {
       width: 100%;
-      padding: 11px 14px;
+      padding: 12px 16px;
       border: none;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
     }
 
     .btn:disabled {
@@ -182,12 +183,13 @@
     }
 
     .btn-primary {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), #5b3df5);
       color: #fff;
     }
 
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent-2), #0284c7);
+      color: #061018;
     }
 
     .btn-secondary {
@@ -196,44 +198,44 @@
       border: 1px solid var(--border);
     }
 
-    .btn-danger-ghost {
-      background: var(--danger-soft);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.3);
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.45);
     }
 
     .btn-sm {
       width: auto;
-      padding: 7px 12px;
-      font-size: 0.78rem;
-      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.8rem;
+      border-radius: 10px;
     }
 
     .msg {
-      margin-top: 8px;
-      font-size: 0.8rem;
+      margin-top: 9px;
+      font-size: 0.82rem;
       line-height: 1.4;
     }
 
-    .msg.error { color: #fca5a5; }
-    .msg.success { color: #86efac; }
+    .msg.error { color: var(--danger); }
+    .msg.success { color: var(--success); }
     .hidden { display: none !important; }
 
-    /* Avatars & Metadata */
+    /* Avatar & Badges */
     .avatar {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: var(--text);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
       flex-shrink: 0;
       overflow: hidden;
+      border: 2px solid rgba(124, 92, 255, 0.45);
     }
 
     .avatar img {
@@ -245,13 +247,13 @@
 
     .handle-text {
       font-size: 0.78rem;
-      color: var(--cyan);
-      font-weight: 500;
+      color: var(--accent-2);
+      font-weight: 600;
     }
 
     .privacy-pill {
       font-size: 0.7rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
       background: var(--surface-2);
@@ -260,88 +262,58 @@
     }
 
     .privacy-pill.private {
-      color: var(--amber);
-      border-color: rgba(245, 158, 11, 0.35);
-      background: rgba(245, 158, 11, 0.1);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.12);
     }
 
-    /* Clean Status Bar (24h Updates) */
-    .status-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    .status-bar-head {
+    /* 24h Pulse Status Strip */
+    .pulse-strip {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .status-bar-title {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .status-link-btn {
-      background: none;
-      border: none;
-      color: var(--cyan);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .status-track {
-      display: flex;
-      gap: 8px;
+      gap: 10px;
       overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
 
-    .status-track::-webkit-scrollbar {
+    .pulse-strip::-webkit-scrollbar {
       display: none;
     }
 
-    .status-chip {
-      min-width: 140px;
-      max-width: 175px;
-      background: var(--surface-2);
+    .pulse-bubble {
+      min-width: 118px;
+      max-width: 145px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-radius: 16px;
+      padding: 10px;
       flex-shrink: 0;
       cursor: pointer;
-      transition: border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
-    .status-chip:hover {
-      border-color: var(--accent);
+    .pulse-bubble.mine {
+      border-style: dashed;
+      border-color: var(--accent-2);
     }
 
-    .status-chip-user {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--cyan);
-      margin-bottom: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .pulse-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .status-chip-text {
-      font-size: 0.8rem;
-      color: var(--text);
+    .pulse-note {
+      font-size: 0.78rem;
       line-height: 1.3;
-      white-space: nowrap;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     /* Composer */
@@ -360,33 +332,32 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
       margin: 0;
     }
 
     .tag-select {
       width: auto;
-      padding: 7px 10px;
-      font-size: 0.78rem;
-      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      border-radius: 10px;
     }
 
     .media-preview {
       margin-top: 10px;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: #000;
-      position: relative;
     }
 
     .media-preview img, .media-preview video {
       width: 100%;
-      max-height: 240px;
+      max-height: 250px;
       object-fit: cover;
       display: block;
     }
@@ -409,7 +380,7 @@
     }
 
     .author-name {
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
       white-space: nowrap;
       overflow: hidden;
@@ -430,33 +401,37 @@
 
     .tag-badge {
       font-size: 0.7rem;
-      font-weight: 600;
-      padding: 3px 8px;
+      font-weight: 700;
+      padding: 4px 9px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: #c7d2fe;
-      border: 1px solid rgba(99, 102, 241, 0.3);
+      background: rgba(124, 92, 255, 0.16);
+      color: #c4b5fd;
+      border: 1px solid rgba(124, 92, 255, 0.35);
     }
 
-    .icon-action-btn {
+    .dots-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 4px 8px;
-      border-radius: 7px;
-      font-size: 0.72rem;
-      font-weight: 600;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .icon-action-btn.danger:hover {
-      background: var(--danger-soft);
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
+    .dots-btn:hover {
+      background: rgba(124, 92, 255, 0.2);
+      border-color: var(--accent);
     }
 
     .post-caption {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       line-height: 1.45;
       margin-bottom: 10px;
       white-space: pre-wrap;
@@ -464,7 +439,7 @@
 
     .post-media {
       width: 100%;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       margin-bottom: 10px;
       background: #000;
@@ -473,7 +448,7 @@
 
     .post-media img, .post-media video {
       width: 100%;
-      max-height: 380px;
+      max-height: 390px;
       object-fit: cover;
       display: block;
     }
@@ -493,7 +468,7 @@
       padding: 6px 11px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -501,27 +476,27 @@
     }
 
     .action-chip.liked {
-      background: var(--danger-soft);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
+      background: rgba(244, 63, 94, 0.18);
+      border-color: var(--danger);
+      color: #fda4af;
     }
 
     .action-chip.saved {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.18);
+      border-color: var(--accent-2);
+      color: var(--accent-2);
     }
 
     /* Reels Feed */
     .reels-container {
-      height: calc(100dvh - 114px);
+      height: calc(100dvh - 116px);
       overflow-y: scroll;
       scroll-snap-type: y mandatory;
       background: #000;
     }
 
     .reel-slide {
-      height: calc(100dvh - 114px);
+      height: calc(100dvh - 116px);
       width: 100%;
       scroll-snap-align: start;
       position: relative;
@@ -541,12 +516,46 @@
     .reel-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, transparent 45%, rgba(0,0,0,0.2) 100%);
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 45%, rgba(0,0,0,0.38) 100%);
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      padding: 18px 16px;
+      justify-content: space-between;
+      padding: 16px;
       pointer-events: none;
+    }
+
+    .reel-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: auto;
+    }
+
+    .reel-top-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(18, 22, 34, 0.75);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      backdrop-filter: blur(8px);
+    }
+
+    .reel-dots-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(18, 22, 34, 0.78);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
     }
 
     .reel-bottom {
@@ -562,8 +571,8 @@
     }
 
     .reel-user {
-      font-weight: 700;
-      font-size: 0.94rem;
+      font-weight: 800;
+      font-size: 0.96rem;
       margin-bottom: 4px;
       display: inline-flex;
       align-items: center;
@@ -572,28 +581,32 @@
     }
 
     .reel-caption {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: #e2e8f0;
       line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .reel-sidebar {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       pointer-events: auto;
     }
 
     .reel-action-btn {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(18, 22, 32, 0.78);
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(20, 24, 36, 0.78);
       backdrop-filter: blur(8px);
       color: #fff;
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -601,18 +614,18 @@
     }
 
     .reel-action-btn.liked {
-      background: rgba(239, 68, 68, 0.35);
+      background: rgba(244, 63, 94, 0.35);
       border-color: var(--danger);
     }
 
     .reel-action-btn.saved {
-      background: rgba(56, 189, 248, 0.35);
-      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.35);
+      border-color: var(--accent-2);
     }
 
     .reel-action-count {
-      font-size: 0.68rem;
-      font-weight: 600;
+      font-size: 0.7rem;
+      font-weight: 700;
       margin-top: 2px;
       text-align: center;
     }
@@ -632,9 +645,9 @@
     }
 
     .about-chip {
-      font-size: 0.74rem;
-      padding: 4px 9px;
-      border-radius: 8px;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
@@ -650,15 +663,15 @@
     .stat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 6px;
+      border-radius: 14px;
+      padding: 10px 6px;
       text-align: center;
     }
 
     .stat-val {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--cyan);
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--accent-2);
     }
 
     .stat-lbl {
@@ -676,7 +689,7 @@
 
     .grid-tile {
       aspect-ratio: 1 / 1;
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -685,8 +698,9 @@
       align-items: center;
       justify-content: center;
       padding: 6px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       text-align: center;
+      cursor: pointer;
     }
 
     .grid-tile img, .grid-tile video {
@@ -701,24 +715,10 @@
       position: absolute;
       top: 5px;
       right: 5px;
-      background: rgba(0,0,0,0.72);
+      background: rgba(0,0,0,0.7);
       padding: 2px 5px;
-      border-radius: 5px;
-      font-size: 0.66rem;
-    }
-
-    .grid-del-btn {
-      position: absolute;
-      bottom: 5px;
-      right: 5px;
-      background: rgba(18, 22, 32, 0.88);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 0.66rem;
-      font-weight: 600;
-      cursor: pointer;
+      border-radius: 6px;
+      font-size: 0.68rem;
     }
 
     .user-row {
@@ -726,33 +726,32 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 14px;
       margin-bottom: 8px;
     }
 
     .rank-badge {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
       background: var(--surface);
-      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 0.74rem;
-      color: var(--amber);
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--gold);
       flex-shrink: 0;
     }
 
-    /* Modals */
+    /* Modals & Post Options Menu */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.75);
       z-index: 50;
       display: flex;
       justify-content: center;
@@ -765,7 +764,7 @@
       max-height: 86dvh;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      border-radius: 18px 18px 0 0;
+      border-radius: 22px 22px 0 0;
       padding: 16px;
       overflow-y: auto;
     }
@@ -783,11 +782,64 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       cursor: pointer;
+      font-weight: 700;
+    }
+
+    .menu-action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu-action-item {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.9rem;
       font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-action-item:hover {
+      border-color: var(--accent);
+    }
+
+    .menu-action-item.danger {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.35);
+      background: rgba(244, 63, 94, 0.12);
+    }
+
+    .about-detail-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .about-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(37, 46, 70, 0.55);
+    }
+
+    .about-row:last-child {
+      border-bottom: none;
     }
 
     .comment-list {
@@ -799,20 +851,19 @@
     .comment-item {
       padding: 9px 11px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       margin-bottom: 8px;
     }
 
     .comment-author {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-2);
       cursor: pointer;
     }
 
     .comment-body {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       margin-top: 3px;
       line-height: 1.35;
     }
@@ -829,12 +880,12 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: rgba(18, 22, 32, 0.96);
+      background: rgba(18, 22, 34, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 7px 4px 11px;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px 12px;
       z-index: 30;
     }
 
@@ -842,7 +893,7 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -853,37 +904,39 @@
 
     .nav-item.active {
       color: var(--text);
-      font-weight: 600;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand">Friendzy<span>.</span></div>
-      <span class="pill" id="karma-pill">0 Karma</span>
+      <div class="brand" id="app-title">Friendzy</div>
+      <div class="topbar-actions">
+        <span class="pill" id="karma-pill">⚡ 0 Karma</span>
+      </div>
     </header>
 
     <main class="main-content" id="main-content">
       <!-- AUTH VIEW -->
       <section id="auth-view" class="card">
         <div class="tabs">
-          <button type="button" class="tab-btn active" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
-          <button type="button" class="tab-btn" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+          <button type="button" class="tab-btn active" id="tab-signup" onclick="switchAuthTab('signup')">Join Campus</button>
+          <button type="button" class="tab-btn" id="tab-login" onclick="switchAuthTab('login')">Log In</button>
         </div>
 
         <form id="signup-form" onsubmit="handleSignup(event)">
           <div class="field">
             <label for="signup-invite">School Invite Code</label>
-            <input id="signup-invite" type="text" placeholder="Enter invite code" required />
+            <input id="signup-invite" type="text" placeholder="Enter class invite code" required />
           </div>
           <div class="field">
             <label for="signup-name">Display Name</label>
-            <input id="signup-name" type="text" placeholder="Your name" required />
+            <input id="signup-name" type="text" placeholder="e.g., Aarav Sharma" required />
           </div>
           <div class="field">
             <label for="signup-username">Username (@handle)</label>
-            <input id="signup-username" type="text" placeholder="e.g., aarav_vibes" required />
+            <input id="signup-username" type="text" placeholder="e.g., aarav_vibes (letters, numbers, _)" required />
           </div>
           <div class="field">
             <label for="signup-email">Email</label>
@@ -891,9 +944,9 @@
           </div>
           <div class="field">
             <label for="signup-password">Password (min 6 chars)</label>
-            <input id="signup-password" type="password" minlength="6" placeholder="Create password" required />
+            <input id="signup-password" type="password" minlength="6" placeholder="Create a password" required />
           </div>
-          <button type="submit" class="btn btn-primary" id="signup-btn">Join Friendzy</button>
+          <button type="submit" class="btn btn-primary" id="signup-btn">Create Campus Account</button>
         </form>
 
         <form id="login-form" class="hidden" onsubmit="handleLogin(event)">
@@ -903,9 +956,9 @@
           </div>
           <div class="field">
             <label for="login-password">Password</label>
-            <input id="login-password" type="password" placeholder="Password" required />
+            <input id="login-password" type="password" placeholder="Your password" required />
           </div>
-          <button type="submit" class="btn btn-primary" id="login-btn">Sign In</button>
+          <button type="submit" class="btn btn-primary" id="login-btn">Log In</button>
         </form>
 
         <div id="auth-msg" class="msg"></div>
@@ -913,36 +966,27 @@
 
       <!-- LOGGED-IN APP VIEWS -->
       <div id="app-views" class="hidden">
-        <!-- 1. FEED + STATUS BAR -->
+        <!-- 1. FEED + 24H PULSE -->
         <section id="view-feed">
-          <div class="status-bar">
-            <div class="status-bar-head">
-              <span class="status-bar-title">Status Updates (24h)</span>
-              <div style="display:flex; gap:10px;">
-                <button type="button" class="status-link-btn" onclick="openStatusModal()">Set Status</button>
-                <button type="button" class="status-link-btn" style="color:var(--muted);" onclick="clearMyStatus()">Clear</button>
-              </div>
-            </div>
-            <div class="status-track" id="status-track"></div>
-          </div>
+          <div class="pulse-strip" id="pulse-strip"></div>
 
           <div class="card">
-            <textarea id="post-text" placeholder="Share a post, photo, or short video... (+15 Karma for Reels, +5 for Posts)"></textarea>
+            <textarea id="post-text" placeholder="Drop a campus update, reel, or meme... (+15 Karma for Reels, +5 for Posts)"></textarea>
             <div id="media-preview-box" class="media-preview hidden"></div>
             <div class="composer-tools">
               <label class="file-label" for="media-input">
-                <span>Photo / Video</span>
+                <span>🎬 Photo / Reel</span>
               </label>
               <input id="media-input" type="file" accept="image/*,video/*" class="hidden" onchange="handleFileSelect(event)" />
 
               <select id="post-tag" class="tag-select">
-                <option value="General">General</option>
-                <option value="Reel">Reel</option>
-                <option value="Notes">Notes</option>
-                <option value="Announcement">Announcement</option>
+                <option value="Campus Vibe">🔥 Campus Vibe</option>
+                <option value="Reel">🎬 Campus Reel</option>
+                <option value="Meme">😂 Meme</option>
+                <option value="Study SOS">🆘 Study SOS</option>
               </select>
 
-              <button type="button" class="btn btn-primary btn-sm" id="publish-btn" style="margin-left:auto;" onclick="publishPost()">Publish</button>
+              <button type="button" class="btn btn-primary btn-sm" id="publish-btn" style="margin-left:auto;" onclick="publishPost()">Post</button>
             </div>
             <div id="post-msg" class="msg"></div>
           </div>
@@ -955,48 +999,49 @@
           <div class="reels-container" id="reels-container"></div>
         </section>
 
-        <!-- 3. ORBIT (FRIENDS BY USERNAME + RANKS) -->
+        <!-- 3. ORBIT (ADD FRIENDS BY USERNAME + RANKS) -->
         <section id="view-orbit" class="hidden">
           <div class="card">
-            <h2 style="font-size:1.05rem; margin-bottom:4px;">Orbit Connections</h2>
+            <h2 style="font-size:1.1rem; margin-bottom:4px;">🛰️ Add Friend by @username</h2>
             <p style="color:var(--muted); font-size:0.82rem; margin-bottom:10px;">
-              Add or remove friends using their exact @username.
+              Type an exact username to add them to your Campus Orbit.
             </p>
             <div style="display:flex; gap:8px;">
-              <input id="friend-search-input" type="text" placeholder="Search @username" />
-              <button type="button" class="btn btn-primary btn-sm" id="add-friend-btn" onclick="addFriendByUsername()">Add</button>
+              <input id="friend-search-input" type="text" placeholder="e.g., priya_k or @priya_k" />
+              <button type="button" class="btn btn-accent btn-sm" id="add-friend-btn" onclick="addFriendByUsername()">Add</button>
             </div>
             <div id="friend-msg" class="msg"></div>
 
-            <div style="margin-top:14px; font-size:0.78rem; font-weight:600; color:var(--muted); text-transform:uppercase;">
-              Connections (<span id="orbit-count">0</span>)
+            <div style="margin-top:14px; font-size:0.82rem; font-weight:700; color:var(--accent-2);">
+              My Campus Orbit (<span id="orbit-count">0</span>)
             </div>
             <div id="orbit-list" style="margin-top:8px;"></div>
           </div>
 
           <div class="card">
-            <h2 style="font-size:1.05rem; margin-bottom:10px;">Karma Leaderboard</h2>
+            <h2 style="font-size:1.1rem; margin-bottom:10px;">🏆 Karma Ranks</h2>
             <div id="leaderboard-list"></div>
           </div>
         </section>
 
-        <!-- 4. PROFILE + STASH + MY DROPS -->
+        <!-- 4. PROFILE + EDIT PROFILE + STASH -->
         <section id="view-profile" class="hidden">
           <div class="card">
             <div class="profile-top">
-              <div class="avatar" id="my-avatar" style="width:52px; height:52px; font-size:1.1rem;">F</div>
+              <div class="avatar" id="my-avatar" style="width:56px; height:56px; font-size:1.25rem;">F</div>
               <div style="flex:1; min-width:0;">
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <h2 id="welcome-heading" style="font-size:1.12rem;">Student</h2>
-                  <span class="privacy-pill" id="my-privacy-badge">Public</span>
+                  <h2 id="welcome-heading" style="font-size:1.18rem;">Student</h2>
+                  <span class="privacy-pill" id="my-privacy-badge">🌐 Public</span>
                 </div>
                 <div class="handle-text" id="my-handle">@student</div>
+                <div style="font-size:0.78rem; color:var(--muted);" id="my-aura-sub">✨ Ready</div>
               </div>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openEditProfile()">Edit Profile</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openEditProfile()">✏️ Edit</button>
             </div>
 
             <div id="my-about-chips" class="about-chips"></div>
-            <p id="my-bio-text" style="font-size:0.86rem; color:var(--text); line-height:1.45; margin-top:10px;"></p>
+            <p id="my-bio-text" style="font-size:0.86rem; color:#d8e0f0; line-height:1.4; margin-top:10px;"></p>
 
             <div class="stat-row">
               <div class="stat-box">
@@ -1005,7 +1050,7 @@
               </div>
               <div class="stat-box">
                 <div class="stat-val" id="orbit-stat-val">0</div>
-                <div class="stat-lbl">Orbit</div>
+                <div class="stat-lbl">Orbit Friends</div>
               </div>
               <div class="stat-box">
                 <div class="stat-val" id="vibes-val">0</div>
@@ -1014,22 +1059,33 @@
             </div>
 
             <div class="tabs" style="margin-top:14px; margin-bottom:8px;">
-              <button type="button" class="tab-btn active" id="prof-tab-posts" onclick="switchProfileGrid('posts')">My Posts & Reels</button>
-              <button type="button" class="tab-btn" id="prof-tab-saved" onclick="switchProfileGrid('saved')">Saved Stash</button>
+              <button type="button" class="tab-btn active" id="prof-tab-posts" onclick="switchProfileGrid('posts')">📸 My Drops</button>
+              <button type="button" class="tab-btn" id="prof-tab-saved" onclick="switchProfileGrid('saved')">🔖 Stash</button>
             </div>
             <div id="profile-grid" class="media-grid"></div>
 
-            <button type="button" class="btn btn-secondary" style="margin-top:16px;" onclick="handleLogout()">Sign Out</button>
+            <button type="button" class="btn btn-secondary" style="margin-top:16px;" onclick="handleLogout()">Log Out</button>
           </div>
         </section>
       </div>
     </main>
 
-    <!-- EDIT PROFILE MODAL (WITH FULL REMOVE CONTROLS) -->
+    <!-- POST / REEL THREE-DOT OPTIONS & ABOUT MODAL -->
+    <div id="post-menu-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closePostMenu()">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <strong style="font-size:0.98rem;" id="post-menu-title">Post Options</strong>
+          <button type="button" class="close-btn" onclick="closePostMenu()">✕</button>
+        </div>
+        <div id="post-menu-content"></div>
+      </div>
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
     <div id="edit-profile-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditProfile()">
       <div class="modal-sheet">
         <div class="modal-head">
-          <strong style="font-size:0.96rem;">Edit Profile</strong>
+          <strong style="font-size:0.98rem;">✏️ Customize Campus Profile</strong>
           <button type="button" class="close-btn" onclick="closeEditProfile()">✕</button>
         </div>
 
@@ -1037,10 +1093,10 @@
           <div class="field">
             <label>Profile Picture (Optional)</label>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div class="avatar" id="edit-avatar-preview" style="width:44px; height:44px;">F</div>
-              <label class="file-label" for="avatar-input">Upload Photo</label>
+              <div class="avatar" id="edit-avatar-preview" style="width:46px; height:46px;">F</div>
+              <label class="file-label" for="avatar-input">📷 Choose Photo</label>
               <input id="avatar-input" type="file" accept="image/*" class="hidden" onchange="handleAvatarSelect(event)" />
-              <button type="button" class="btn btn-danger-ghost btn-sm" onclick="removeProfilePhoto()">Remove Photo</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeProfilePhoto()">Remove Photo</button>
             </div>
           </div>
 
@@ -1055,57 +1111,68 @@
           </div>
 
           <div class="field">
-            <label for="edit-privacy">Privacy Mode</label>
+            <label for="edit-privacy">Account Visibility</label>
             <select id="edit-privacy">
-              <option value="public">Public — Visible to campus users</option>
-              <option value="private">Private — Restricted to Orbit connections</option>
+              <option value="public">🌐 Public — Anyone on campus can view your drops & card</option>
+              <option value="private">🔒 Private Locker — Only your Orbit friends can view your drops & card</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="edit-aura">Current Vibe / Aura</label>
+            <select id="edit-aura">
+              <option value="🎬 Reel Creator">🎬 Reel Creator</option>
+              <option value="🔥 Campus Legend">🔥 Campus Legend</option>
+              <option value="🎧 Chill Mode">🎧 Chill Mode</option>
+              <option value="📚 Exam Grind">📚 Exam Grind</option>
+              <option value="⚡ High Energy">⚡ High Energy</option>
             </select>
           </div>
 
           <div class="field">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <label for="edit-bio" style="margin:0;">Bio (Optional)</label>
-              <button type="button" class="status-link-btn" style="color:var(--muted);" onclick="document.getElementById('edit-bio').value=''">Clear</button>
+              <label for="edit-bio" style="margin:0;">About You / Bio (Optional)</label>
+              <button type="button" class="pill" style="padding:2px 8px; font-size:0.7rem;" onclick="document.getElementById('edit-bio').value=''">Clear</button>
             </div>
-            <textarea id="edit-bio" placeholder="Optional short bio..."></textarea>
+            <textarea id="edit-bio" placeholder="Write whatever you want about yourself..."></textarea>
           </div>
 
           <div class="field">
-            <label for="edit-study">School / Study Place (Optional)</label>
+            <label for="edit-study">Where You Study / School (Optional)</label>
             <input id="edit-study" type="text" placeholder="Optional" />
           </div>
 
           <div class="field">
-            <label for="edit-work">Profession / Role (Optional)</label>
+            <label for="edit-work">Profession or Role (Optional)</label>
             <input id="edit-work" type="text" placeholder="Optional" />
           </div>
 
           <div class="field">
-            <label for="edit-place">Location / Hometown (Optional)</label>
+            <label for="edit-place">From / Where You Live (Optional)</label>
             <input id="edit-place" type="text" placeholder="Optional" />
           </div>
 
-          <button type="submit" class="btn btn-primary" id="save-profile-btn">Save Changes</button>
+          <button type="submit" class="btn btn-primary" id="save-profile-btn">Save Profile</button>
           <div id="edit-profile-msg" class="msg"></div>
         </form>
       </div>
     </div>
 
-    <!-- STATUS MODAL -->
-    <div id="status-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeStatusModal()">
+    <!-- 24H PULSE STATUS MODAL -->
+    <div id="pulse-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closePulseModal()">
       <div class="modal-sheet">
         <div class="modal-head">
-          <strong style="font-size:0.96rem;">24-Hour Status</strong>
-          <button type="button" class="close-btn" onclick="closeStatusModal()">✕</button>
+          <strong style="font-size:0.98rem;">✨ Drop a 24h Campus Pulse</strong>
+          <button type="button" class="close-btn" onclick="closePulseModal()">✕</button>
         </div>
-        <form onsubmit="saveStatusUpdate(event)">
+        <form onsubmit="savePulseStatus(event)">
           <div class="field">
-            <label for="status-input">Current Status (expires in 24h)</label>
-            <input id="status-input" type="text" maxlength="90" placeholder="e.g., Reviewing physics notes in library" required />
+            <label for="pulse-input">What's your quick status right now?</label>
+            <input id="pulse-input" type="text" maxlength="90" placeholder="e.g., Surviving physics lab, canteen coffee run..." required />
           </div>
           <div style="display:flex; gap:8px;">
-            <button type="submit" class="btn btn-primary">Update Status</button>
-            <button type="button" class="btn btn-danger-ghost btn-sm" onclick="clearMyStatus(); closeStatusModal();">Remove</button>
+            <button type="submit" class="btn btn-primary">Update 24h Status</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearMyPulse(); closePulseModal();">Clear</button>
           </div>
         </form>
       </div>
@@ -1115,13 +1182,13 @@
     <div id="comments-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeComments()">
       <div class="modal-sheet">
         <div class="modal-head">
-          <strong style="font-size:0.96rem;">Comments</strong>
+          <strong style="font-size:0.98rem;">💬 Campus Comments</strong>
           <button type="button" class="close-btn" onclick="closeComments()">✕</button>
         </div>
         <div id="comment-list" class="comment-list"></div>
         <form class="comment-form" onsubmit="submitComment(event)">
-          <input id="comment-input" type="text" placeholder="Write a comment..." required />
-          <button type="submit" class="btn btn-primary btn-sm">Post</button>
+          <input id="comment-input" type="text" placeholder="Add a comment..." required />
+          <button type="submit" class="btn btn-primary btn-sm">Send</button>
         </form>
       </div>
     </div>
@@ -1130,7 +1197,7 @@
     <div id="creator-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCreatorProfile()">
       <div class="modal-sheet">
         <div class="modal-head">
-          <strong style="font-size:0.96rem;">Member Profile</strong>
+          <strong style="font-size:0.98rem;">🪪 Campus Card</strong>
           <button type="button" class="close-btn" onclick="closeCreatorProfile()">✕</button>
         </div>
         <div id="creator-card-body"></div>
@@ -1139,16 +1206,19 @@
 
     <nav class="bottom-nav hidden" id="bottom-nav">
       <button type="button" class="nav-item active" onclick="switchAppTab('feed', this)">
-        <span>Feed</span>
+        <span>📰</span><span>Feed</span>
       </button>
       <button type="button" class="nav-item" onclick="switchAppTab('reels', this)">
-        <span>Reels</span>
+        <span>🎬</span><span>Reels</span>
       </button>
       <button type="button" class="nav-item" onclick="switchAppTab('orbit', this)">
-        <span>Orbit</span>
+        <span>🛰️</span><span>Orbit</span>
       </button>
       <button type="button" class="nav-item" onclick="switchAppTab('profile', this)">
-        <span>Profile</span>
+        <span>⚡</span><span>Profile</span>
+      </button>
+      <button type="button" class="nav-item" onclick="openPulseModal()">
+        <span>✨</span><span>Status</span>
       </button>
     </nav>
   </div>
@@ -1184,6 +1254,7 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const APP_CONFIG = {
+      appName: "Friendzy",
       inviteCode: "CAMPUS2026",
       cloudinaryCloudName: "netnlrur",
       cloudinaryUploadPreset: "friendzy_unsigned",
@@ -1207,6 +1278,7 @@
       username: "student",
       avatarUrl: "",
       isPrivate: false,
+      aura: "✨ Ready",
       bio: "",
       studyPlace: "",
       profession: "",
@@ -1259,6 +1331,12 @@
       return `${Math.floor(diff / 86400)}d ago`;
     }
 
+    function getPostKindLabel(post) {
+      if (post.mediaType === "video" || post.tag === "Reel") return "Reel";
+      if (post.mediaType === "image") return "Photo Post";
+      return "Text Post";
+    }
+
     function renderAvatarHtml(userObj = {}, fallbackName = "S") {
       const initial = (userObj.name || userObj.username || fallbackName || "S")[0].toUpperCase();
       if (userObj.avatarUrl) {
@@ -1296,7 +1374,7 @@
       const password = document.getElementById("signup-password").value;
 
       if (code !== APP_CONFIG.inviteCode.toUpperCase()) {
-        setMsg(authMsg, "Invalid invite code.", "error");
+        setMsg(authMsg, "Invalid school invite code.", "error");
         return;
       }
       if (handle.length < 3) {
@@ -1305,12 +1383,12 @@
       }
 
       btn.disabled = true;
-      setMsg(authMsg, "Creating account...");
+      setMsg(authMsg, "Checking username & creating account...");
 
       try {
         const existing = await getDocs(query(collection(db, "users"), where("username", "==", handle)));
         if (!existing.empty) {
-          setMsg(authMsg, `Username @${handle} is already taken.`, "error");
+          setMsg(authMsg, `Username @${handle} is already taken. Try another one.`, "error");
           btn.disabled = false;
           return;
         }
@@ -1323,6 +1401,7 @@
           email,
           avatarUrl: "",
           isPrivate: false,
+          aura: "✨ Day 1 Member",
           bio: "",
           studyPlace: "",
           profession: "",
@@ -1335,7 +1414,7 @@
           vibes: [],
           joinedAt: serverTimestamp()
         });
-        setMsg(authMsg, "Account created.", "success");
+        setMsg(authMsg, "Account created! Welcome to Friendzy.", "success");
         document.getElementById("signup-form").reset();
       } catch (err) {
         setMsg(authMsg, err.message || "Could not create account.", "error");
@@ -1351,14 +1430,14 @@
       const password = document.getElementById("login-password").value;
 
       btn.disabled = true;
-      setMsg(authMsg, "Signing in...");
+      setMsg(authMsg, "Logging in...");
 
       try {
         await signInWithEmailAndPassword(auth, email, password);
         setMsg(authMsg, "");
         document.getElementById("login-form").reset();
       } catch (err) {
-        setMsg(authMsg, err.message || "Sign in failed.", "error");
+        setMsg(authMsg, err.message || "Login failed.", "error");
       } finally {
         btn.disabled = false;
       }
@@ -1393,14 +1472,14 @@
       const endpoint = `https://api.cloudinary.com/v1_1/${APP_CONFIG.cloudinaryCloudName}/auto/upload`;
       const res = await fetch(endpoint, { method: "POST", body: formData });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || "Upload failed.");
+      if (!res.ok) throw new Error(data.error?.message || "Cloudinary upload failed.");
       return {
         url: data.secure_url,
         mediaType: data.resource_type === "video" ? "video" : "image"
       };
     }
 
-    // POSTS & REELS (CREATE + REMOVE)
+    // FEED & POSTS
     window.handleFileSelect = function(e) {
       const file = e.target.files[0];
       const previewBox = document.getElementById("media-preview-box");
@@ -1411,7 +1490,7 @@
         return;
       }
       if (file.size > 40 * 1024 * 1024) {
-        setMsg(document.getElementById("post-msg"), "File size must be under 40MB.", "error");
+        setMsg(document.getElementById("post-msg"), "Keep files under 40MB.", "error");
         e.target.value = "";
         return;
       }
@@ -1436,12 +1515,12 @@
       const btn = document.getElementById("publish-btn");
 
       if (!text && !selectedFile) {
-        setMsg(postMsg, "Add text or select a photo/video before publishing.", "error");
+        setMsg(postMsg, "Write something or pick a photo/video first!", "error");
         return;
       }
 
       btn.disabled = true;
-      setMsg(postMsg, selectedFile ? "Uploading media..." : "Publishing...");
+      setMsg(postMsg, selectedFile ? "Uploading to Cloudinary..." : "Publishing...");
 
       try {
         let mediaUrl = "";
@@ -1478,10 +1557,10 @@
         document.getElementById("media-preview-box").innerHTML = "";
         selectedFile = null;
 
-        setMsg(postMsg, `Published (+${karmaEarned} Karma).`, "success");
-        setTimeout(() => setMsg(postMsg, ""), 2500);
+        setMsg(postMsg, `Posted! +${karmaEarned} Campus Karma earned.`, "success");
+        setTimeout(() => setMsg(postMsg, ""), 3000);
       } catch (err) {
-        setMsg(postMsg, err.message || "Could not publish.", "error");
+        setMsg(postMsg, err.message || "Could not publish post.", "error");
       } finally {
         btn.disabled = false;
       }
@@ -1491,38 +1570,121 @@
       if (!currentUser) return;
       const post = allPosts.find(p => p.id === postId);
       if (!post || post.uid !== currentUser.uid) return;
-      if (!confirm("Delete this post/reel permanently?")) return;
+      if (!confirm("Delete this post or reel permanently?")) return;
 
+      closePostMenu();
       try {
         await deleteDoc(doc(db, "posts", postId));
       } catch (err) {
-        console.error("Delete post error:", err);
+        console.error("Delete error:", err);
       }
     };
 
-    // STATUS BAR (SET + REMOVE)
-    window.openStatusModal = function() {
+    // THREE-DOT POST / REEL MENU & ABOUT / DESCRIPTION VIEW
+    window.openPostMenu = function(postId) {
+      const post = allPosts.find(p => p.id === postId);
+      if (!post) return;
+
+      const author = allUsersMap[post.uid] || { name: post.authorName, username: post.authorUsername };
+      const isMine = currentUser && post.uid === currentUser.uid;
+      const isSaved = (currentProfile.savedPosts || []).includes(post.id);
+      const kind = getPostKindLabel(post);
+
+      document.getElementById("post-menu-title").textContent = `${kind} Options`;
+      document.getElementById("post-menu-content").innerHTML = `
+        <div class="menu-action-list">
+          <button type="button" class="menu-action-item" onclick="showPostAbout('${post.id}')">
+            <span>ℹ️ About ${escapeHtml(kind)} & Description</span>
+            <span>›</span>
+          </button>
+          <button type="button" class="menu-action-item" onclick="toggleSave('${post.id}'); openPostMenu('${post.id}');">
+            <span>${isSaved ? "🔖 Remove from Stash" : "🔖 Save to Stash"}</span>
+            <span>${isSaved ? "Saved" : "Save"}</span>
+          </button>
+          <button type="button" class="menu-action-item" onclick="closePostMenu(); openCreatorProfile('${post.uid}');">
+            <span>🪪 View @${escapeHtml(author.username || "student")}'s Card</span>
+            <span>›</span>
+          </button>
+          ${isMine ? `
+            <button type="button" class="menu-action-item danger" onclick="deletePost('${post.id}')">
+              <span>🗑 Delete ${escapeHtml(kind)}</span>
+              <span>Remove</span>
+            </button>
+          ` : ""}
+        </div>
+      `;
+
+      document.getElementById("post-menu-modal").classList.remove("hidden");
+    };
+
+    window.showPostAbout = function(postId) {
+      const post = allPosts.find(p => p.id === postId);
+      if (!post) return;
+
+      const author = allUsersMap[post.uid] || { name: post.authorName, username: post.authorUsername };
+      const kind = getPostKindLabel(post);
+
+      document.getElementById("post-menu-title").textContent = `About ${kind}`;
+      document.getElementById("post-menu-content").innerHTML = `
+        <div class="about-detail-box">
+          <div style="font-size:0.75rem; font-weight:700; color:var(--accent-2); margin-bottom:4px;">Description / Caption</div>
+          <p style="font-size:0.88rem; line-height:1.45; color:var(--text); white-space:pre-wrap;">${escapeHtml(post.text || "No description provided.")}</p>
+        </div>
+
+        <div class="about-detail-box">
+          <div class="about-row">
+            <span style="color:var(--muted);">Format</span>
+            <strong>${escapeHtml(kind)}</strong>
+          </div>
+          <div class="about-row">
+            <span style="color:var(--muted);">Topic Tag</span>
+            <strong>${escapeHtml(post.tag || "Campus Vibe")}</strong>
+          </div>
+          <div class="about-row">
+            <span style="color:var(--muted);">Creator</span>
+            <strong>${escapeHtml(author.name || post.authorName || "Student")} (@${escapeHtml(author.username || post.authorUsername || "student")})</strong>
+          </div>
+          <div class="about-row">
+            <span style="color:var(--muted);">Posted</span>
+            <strong>${formatTime(post.createdAt)}</strong>
+          </div>
+          <div class="about-row">
+            <span style="color:var(--muted);">Engagement</span>
+            <strong>${(post.likes || []).length} Likes · ${post.commentCount ?? 0} Comments</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-secondary" style="margin-top:12px;" onclick="openPostMenu('${post.id}')">← Back to Options</button>
+      `;
+    };
+
+    window.closePostMenu = function() {
+      document.getElementById("post-menu-modal").classList.add("hidden");
+    };
+
+    // 24H PULSE STATUS
+    window.openPulseModal = function() {
       if (!currentUser) return;
-      document.getElementById("status-input").value = currentProfile.statusNote || "";
-      document.getElementById("status-modal").classList.remove("hidden");
+      document.getElementById("pulse-input").value = currentProfile.statusNote || "";
+      document.getElementById("pulse-modal").classList.remove("hidden");
     };
 
-    window.closeStatusModal = function() {
-      document.getElementById("status-modal").classList.add("hidden");
+    window.closePulseModal = function() {
+      document.getElementById("pulse-modal").classList.add("hidden");
     };
 
-    window.saveStatusUpdate = async function(e) {
+    window.savePulseStatus = async function(e) {
       e.preventDefault();
       if (!currentUser) return;
-      const note = document.getElementById("status-input").value.trim();
+      const note = document.getElementById("pulse-input").value.trim();
       await updateDoc(doc(db, "users", currentUser.uid), {
         statusNote: note,
         statusUpdatedAt: Date.now()
       });
-      closeStatusModal();
+      closePulseModal();
     };
 
-    window.clearMyStatus = async function() {
+    window.clearMyPulse = async function() {
       if (!currentUser) return;
       await updateDoc(doc(db, "users", currentUser.uid), {
         statusNote: "",
@@ -1530,29 +1692,38 @@
       });
     };
 
-    function renderStatusBar() {
-      const track = document.getElementById("status-track");
+    function renderPulseStrip() {
+      const strip = document.getElementById("pulse-strip");
       const now = Date.now();
       const dayMs = 24 * 60 * 60 * 1000;
 
-      const activeStatuses = Object.values(allUsersMap).filter(u =>
-        u.statusNote && u.statusUpdatedAt && (now - u.statusUpdatedAt < dayMs)
+      const activeUsers = Object.values(allUsersMap).filter(u =>
+        u.uid !== currentUser?.uid &&
+        u.statusNote &&
+        u.statusUpdatedAt &&
+        (now - u.statusUpdatedAt < dayMs)
       );
 
-      if (!activeStatuses.length) {
-        track.innerHTML = `<div style="font-size:0.8rem; color:var(--muted); padding:4px 0;">No active 24h statuses.</div>`;
-        return;
-      }
-
-      track.innerHTML = activeStatuses.map(u => {
-        const isMine = currentUser && u.uid === currentUser.uid;
-        return `
-          <div class="status-chip" onclick="${isMine ? "openStatusModal()" : `openCreatorProfile('${u.uid}')`}">
-            <div class="status-chip-user">@${escapeHtml(u.username || "student")}${isMine ? " (You)" : ""}</div>
-            <div class="status-chip-text">${escapeHtml(u.statusNote)}</div>
+      let html = `
+        <div class="pulse-bubble mine" onclick="openPulseModal()">
+          <div class="pulse-top">
+            <span style="font-size:0.9rem;">✨</span>
+            <strong style="font-size:0.78rem; color:var(--accent-2);">Your Pulse</strong>
           </div>
-        `;
-      }).join("");
+          <div class="pulse-note">${escapeHtml(currentProfile.statusNote || "Tap to set a 24h status...")}</div>
+        </div>
+      `;
+
+      html += activeUsers.map(u => `
+        <div class="pulse-bubble" onclick="openCreatorProfile('${u.uid}')">
+          <div class="pulse-top">
+            <strong style="font-size:0.78rem;">@${escapeHtml(u.username || "student")}</strong>
+          </div>
+          <div class="pulse-note">${escapeHtml(u.statusNote)}</div>
+        </div>
+      `).join("");
+
+      strip.innerHTML = html;
     }
 
     // LIKES & STASH
@@ -1595,13 +1766,13 @@
       activeCommentPostId = postId;
       document.getElementById("comments-modal").classList.remove("hidden");
       const listEl = document.getElementById("comment-list");
-      listEl.innerHTML = `<div style="color:var(--muted); font-size:0.84rem;">Loading comments...</div>`;
+      listEl.innerHTML = `<div style="color:var(--muted); font-size:0.85rem;">Loading comments...</div>`;
 
       if (unsubComments) unsubComments();
       const q = query(collection(db, "posts", postId, "comments"), orderBy("createdAt", "asc"));
       unsubComments = onSnapshot(q, (snap) => {
         if (snap.empty) {
-          listEl.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; padding:16px 0;">No comments yet.</div>`;
+          listEl.innerHTML = `<div style="color:var(--muted); font-size:0.86rem; text-align:center; padding:18px 0;">No comments yet.</div>`;
           return;
         }
         listEl.innerHTML = snap.docs.map(d => {
@@ -1649,7 +1820,7 @@
       });
     };
 
-    // ORBIT FRIENDS BY USERNAME
+    // FRIENDS BY USERNAME (ORBIT)
     window.addFriendByUsername = async function() {
       if (!currentUser) return;
       const raw = document.getElementById("friend-search-input").value.trim();
@@ -1663,11 +1834,11 @@
 
       const target = Object.values(allUsersMap).find(u => cleanHandle(u.username) === handle);
       if (!target) {
-        setMsg(msgEl, `No account found with @${handle}.`, "error");
+        setMsg(msgEl, `No student found with @${handle}.`, "error");
         return;
       }
       if (target.uid === currentUser.uid) {
-        setMsg(msgEl, "You cannot add yourself.", "error");
+        setMsg(msgEl, "That's already your own account!", "error");
         return;
       }
 
@@ -1681,7 +1852,7 @@
         friends: arrayUnion(target.uid)
       });
       document.getElementById("friend-search-input").value = "";
-      setMsg(msgEl, `Added @${handle} to Orbit.`, "success");
+      setMsg(msgEl, `Added @${handle} to your Campus Orbit!`, "success");
       setTimeout(() => setMsg(msgEl, ""), 2500);
     };
 
@@ -1698,16 +1869,16 @@
 
       const orbitList = document.getElementById("orbit-list");
       if (!myFriends.length) {
-        orbitList.innerHTML = `<div style="color:var(--muted); font-size:0.82rem; padding:6px 0;">No connections added yet.</div>`;
+        orbitList.innerHTML = `<div style="color:var(--muted); font-size:0.82rem; padding:6px 0;">No friends in your Orbit yet. Search a @username above!</div>`;
       } else {
         orbitList.innerHTML = myFriends.map(uid => {
-          const u = allUsersMap[uid] || { uid, name: "Student", username: "student" };
+          const u = allUsersMap[uid] || { uid, name: "Student", username: "student", aura: "✨ Ready" };
           return `
             <div class="user-row">
               <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="openCreatorProfile('${u.uid}')">
                 ${renderAvatarHtml(u)}
                 <div>
-                  <div style="font-weight:600; font-size:0.88rem;">${escapeHtml(u.name)}</div>
+                  <div style="font-weight:700; font-size:0.88rem;">${escapeHtml(u.name)}</div>
                   <div class="handle-text">@${escapeHtml(u.username || "student")}</div>
                 </div>
               </div>
@@ -1727,22 +1898,23 @@
             <div class="rank-badge">#${idx + 1}</div>
             ${renderAvatarHtml(u)}
             <div>
-              <div style="font-weight:600; font-size:0.88rem;">${escapeHtml(u.name || "Student")}</div>
-              <div class="handle-text">@${escapeHtml(u.username || "student")}</div>
+              <div style="font-weight:700; font-size:0.88rem;">${escapeHtml(u.name || "Student")}</div>
+              <div class="handle-text">@${escapeHtml(u.username || "student")} · <span style="color:var(--muted); font-weight:400;">${escapeHtml(u.aura || "✨ Ready")}</span></div>
             </div>
           </div>
-          <div style="font-weight:700; color:var(--cyan); font-size:0.86rem;">${u.karma ?? 0} Karma</div>
+          <div style="font-weight:800; color:var(--accent-2); font-size:0.88rem;">⚡ ${u.karma ?? 0}</div>
         </div>
       `).join("");
     }
 
-    // PROFILE EDITING & REMOVAL
+    // PROFILE EDITING & VIEWING
     window.openEditProfile = function() {
       selectedAvatarFile = null;
       pendingRemovePhoto = false;
       document.getElementById("edit-name").value = currentProfile.name || "";
       document.getElementById("edit-username").value = currentProfile.username || "";
       document.getElementById("edit-privacy").value = currentProfile.isPrivate ? "private" : "public";
+      document.getElementById("edit-aura").value = currentProfile.aura || "⚡ High Energy";
       document.getElementById("edit-bio").value = currentProfile.bio || "";
       document.getElementById("edit-study").value = currentProfile.studyPlace || "";
       document.getElementById("edit-work").value = currentProfile.profession || "";
@@ -1783,31 +1955,32 @@
       const name = document.getElementById("edit-name").value.trim();
       const handle = cleanHandle(document.getElementById("edit-username").value);
       const isPrivate = document.getElementById("edit-privacy").value === "private";
+      const aura = document.getElementById("edit-aura").value;
       const bio = document.getElementById("edit-bio").value.trim();
       const studyPlace = document.getElementById("edit-study").value.trim();
       const profession = document.getElementById("edit-work").value.trim();
       const location = document.getElementById("edit-place").value.trim();
 
       if (!name || handle.length < 3) {
-        setMsg(msgEl, "Display name and a username (min 3 chars) are required.", "error");
+        setMsg(msgEl, "Enter a display name and a username with at least 3 characters.", "error");
         return;
       }
 
       btn.disabled = true;
-      setMsg(msgEl, "Saving...");
+      setMsg(msgEl, "Saving profile...");
 
       try {
         const dupSnap = await getDocs(query(collection(db, "users"), where("username", "==", handle)));
         const conflict = dupSnap.docs.find(d => d.id !== currentUser.uid);
         if (conflict) {
-          setMsg(msgEl, `@${handle} is already in use.`, "error");
+          setMsg(msgEl, `@${handle} is already used by another account.`, "error");
           btn.disabled = false;
           return;
         }
 
         let avatarUrl = pendingRemovePhoto ? "" : (currentProfile.avatarUrl || "");
         if (selectedAvatarFile) {
-          setMsg(msgEl, "Uploading photo...");
+          setMsg(msgEl, "Uploading profile picture...");
           const uploaded = await uploadToCloudinary(selectedAvatarFile);
           avatarUrl = uploaded.url;
         }
@@ -1816,6 +1989,7 @@
           name,
           username: handle,
           isPrivate,
+          aura,
           bio,
           studyPlace,
           profession,
@@ -1823,8 +1997,8 @@
           avatarUrl
         });
 
-        setMsg(msgEl, "Saved.", "success");
-        setTimeout(() => closeEditProfile(), 400);
+        setMsg(msgEl, "Profile updated!", "success");
+        setTimeout(() => closeEditProfile(), 500);
       } catch (err) {
         setMsg(msgEl, err.message || "Could not save profile.", "error");
       } finally {
@@ -1843,15 +2017,16 @@
 
       document.getElementById("welcome-heading").textContent = currentProfile.name || "Student";
       document.getElementById("my-handle").textContent = `@${currentProfile.username || "student"}`;
+      document.getElementById("my-aura-sub").textContent = currentProfile.aura || "✨ Ready";
 
       const privBadge = document.getElementById("my-privacy-badge");
-      privBadge.textContent = currentProfile.isPrivate ? "Private" : "Public";
+      privBadge.textContent = currentProfile.isPrivate ? "🔒 Private Locker" : "🌐 Public";
       privBadge.classList.toggle("private", Boolean(currentProfile.isPrivate));
 
       const chips = [];
-      if (currentProfile.studyPlace) chips.push(`Study: ${currentProfile.studyPlace}`);
-      if (currentProfile.profession) chips.push(`Role: ${currentProfile.profession}`);
-      if (currentProfile.location) chips.push(`Location: ${currentProfile.location}`);
+      if (currentProfile.studyPlace) chips.push(`🎓 ${currentProfile.studyPlace}`);
+      if (currentProfile.profession) chips.push(`💼 ${currentProfile.profession}`);
+      if (currentProfile.location) chips.push(`📍 ${currentProfile.location}`);
       document.getElementById("my-about-chips").innerHTML = chips.map(c => `<span class="about-chip">${escapeHtml(c)}</span>`).join("");
 
       const bioEl = document.getElementById("my-bio-text");
@@ -1872,37 +2047,23 @@
       renderProfileGrid();
     };
 
-    function renderGridTile(post, allowDelete = false) {
-      const delBtn = allowDelete
-        ? `<button type="button" class="grid-del-btn" onclick="event.stopPropagation(); deletePost('${post.id}')">Delete</button>`
-        : "";
-      if (post.mediaType === "image" && post.mediaUrl) {
-        return `<div class="grid-tile"><img src="${escapeHtml(post.mediaUrl)}" loading="lazy" alt="Post" />${delBtn}</div>`;
-      }
-      if (post.mediaType === "video" && post.mediaUrl) {
-        return `<div class="grid-tile"><video src="${escapeHtml(post.mediaUrl)}" muted preload="metadata"></video><span class="grid-badge">Reel</span>${delBtn}</div>`;
-      }
-      return `<div class="grid-tile">${escapeHtml((post.text || "Post").slice(0, 40))}${delBtn}</div>`;
-    }
-
     function renderProfileGrid() {
       if (!currentUser) return;
       const grid = document.getElementById("profile-grid");
-      const isMyPosts = activeProfileTab === "posts";
-      const items = isMyPosts
+      const items = activeProfileTab === "posts"
         ? allPosts.filter(p => p.uid === currentUser.uid)
         : allPosts.filter(p => (currentProfile.savedPosts || []).includes(p.id));
 
       if (!items.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1; color:var(--muted); font-size:0.82rem; text-align:center; padding:16px 0;">
-          ${isMyPosts ? "No posts or reels yet." : "No saved items yet."}
+        grid.innerHTML = `<div style="grid-column:1/-1; color:var(--muted); font-size:0.84rem; text-align:center; padding:18px 0;">
+          ${activeProfileTab === "posts" ? "No drops yet." : "Tap 🔖 on any post or Reel to save it to your Stash!"}
         </div>`;
         return;
       }
-      grid.innerHTML = items.map(p => renderGridTile(p, isMyPosts)).join("");
+      grid.innerHTML = items.map(renderGridTile).join("");
     }
 
-    // MEMBER PROFILE VIEW
+    // PUBLIC CREATOR PROFILE CARD (RESPECTS PRIVATE LOCKER)
     window.openCreatorProfile = async function(targetUid) {
       if (!targetUid) return;
       const modal = document.getElementById("creator-modal");
@@ -1923,25 +2084,26 @@
 
       const chips = [];
       if (unlocked) {
-        if (user.studyPlace) chips.push(`Study: ${user.studyPlace}`);
-        if (user.profession) chips.push(`Role: ${user.profession}`);
-        if (user.location) chips.push(`Location: ${user.location}`);
+        if (user.studyPlace) chips.push(`🎓 ${user.studyPlace}`);
+        if (user.profession) chips.push(`💼 ${user.profession}`);
+        if (user.location) chips.push(`📍 ${user.location}`);
       }
 
       const contentHtml = unlocked
         ? `
           ${chips.length ? `<div class="about-chips">${chips.map(c => `<span class="about-chip">${escapeHtml(c)}</span>`).join("")}</div>` : ""}
-          ${user.bio ? `<p style="font-size:0.86rem; margin-top:10px; line-height:1.45; color:var(--text);">${escapeHtml(user.bio)}</p>` : ""}
-          <div style="margin-top:14px; font-size:0.78rem; font-weight:600; color:var(--muted); text-transform:uppercase;">Posts & Reels (${userPosts.length})</div>
+          ${user.bio ? `<p style="font-size:0.86rem; margin-top:10px; line-height:1.4; color:#d8e0f0;">${escapeHtml(user.bio)}</p>` : ""}
+          <div style="margin-top:14px; font-size:0.8rem; font-weight:700; color:var(--muted);">Campus Drops (${userPosts.length})</div>
           <div class="media-grid">
-            ${userPosts.length ? userPosts.map(p => renderGridTile(p, isMe)).join("") : `<div style="grid-column:1/-1; color:var(--muted); font-size:0.82rem; padding:14px 0; text-align:center;">No posts yet.</div>`}
+            ${userPosts.length ? userPosts.map(renderGridTile).join("") : `<div style="grid-column:1/-1; color:var(--muted); font-size:0.82rem; padding:14px 0; text-align:center;">No drops yet.</div>`}
           </div>
         `
         : `
           <div class="card" style="margin-top:12px; text-align:center; background:var(--surface-2);">
-            <div style="font-weight:600; margin-bottom:4px;">Private Profile</div>
+            <div style="font-size:1.6rem; margin-bottom:6px;">🔒</div>
+            <div style="font-weight:700; margin-bottom:4px;">Private Campus Locker</div>
             <p style="font-size:0.82rem; color:var(--muted);">
-              Connect via Orbit with @${escapeHtml(user.username || "student")} to view profile details and posts.
+              Add @${escapeHtml(user.username || "student")} to your Orbit (or have them add you) to view their full bio and drops.
             </p>
           </div>
         `;
@@ -1951,15 +2113,15 @@
           <div style="display:flex; align-items:center; gap:12px; min-width:0;">
             ${renderAvatarHtml(user)}
             <div style="min-width:0;">
-              <div style="font-weight:700; font-size:1.02rem;">${escapeHtml(user.name || "Student")}</div>
-              <div class="handle-text">@${escapeHtml(user.username || "student")}</div>
+              <div style="font-weight:800; font-size:1.05rem;">${escapeHtml(user.name || "Student")}</div>
+              <div class="handle-text">@${escapeHtml(user.username || "student")} · <span style="color:var(--muted); font-weight:400;">${escapeHtml(user.aura || "✨ Ready")}</span></div>
             </div>
           </div>
           ${!isMe ? `
             <button type="button" class="btn btn-sm ${vibedByMe ? "btn-secondary" : "btn-primary"}" onclick="toggleVibe('${targetUid}')">
-              ${vibedByMe ? "Vibed" : "Send Vibe"}
+              ${vibedByMe ? "⚡ Vibed" : "⚡ Vibe"}
             </button>
-          ` : `<button type="button" class="btn btn-secondary btn-sm" onclick="closeCreatorProfile(); openEditProfile();">Edit</button>`}
+          ` : `<button type="button" class="btn btn-secondary btn-sm" onclick="closeCreatorProfile(); openEditProfile();">✏️ Edit</button>`}
         </div>
 
         <div class="stat-row">
@@ -1973,7 +2135,7 @@
           </div>
           <div class="stat-box">
             <div class="stat-val">${user.isPrivate ? "Private" : "Public"}</div>
-            <div class="stat-lbl">Visibility</div>
+            <div class="stat-lbl">Mode</div>
           </div>
         </div>
         ${contentHtml}
@@ -1999,7 +2161,17 @@
       openCreatorProfile(targetUid);
     };
 
-    // FEED & REELS
+    function renderGridTile(post) {
+      if (post.mediaType === "image" && post.mediaUrl) {
+        return `<div class="grid-tile" onclick="openPostMenu('${post.id}')"><img src="${escapeHtml(post.mediaUrl)}" loading="lazy" alt="Post" /></div>`;
+      }
+      if (post.mediaType === "video" && post.mediaUrl) {
+        return `<div class="grid-tile" onclick="openPostMenu('${post.id}')"><video src="${escapeHtml(post.mediaUrl)}" muted preload="metadata"></video><span class="grid-badge">🎬</span></div>`;
+      }
+      return `<div class="grid-tile" onclick="openPostMenu('${post.id}')">${escapeHtml((post.text || "Note").slice(0, 42))}</div>`;
+    }
+
+    // RENDER FEED & REELS
     window.toggleMute = function() {
       isMuted = !isMuted;
       document.querySelectorAll(".reel-video").forEach(v => { v.muted = isMuted; });
@@ -2014,7 +2186,7 @@
       });
 
       if (!visiblePosts.length) {
-        list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No posts in feed yet.</div>`;
+        list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No visible posts yet. Drop a Campus Reel or photo!</div>`;
         return;
       }
 
@@ -2025,7 +2197,6 @@
         const likes = post.likes || [];
         const liked = currentUser && likes.includes(currentUser.uid);
         const saved = savedList.includes(post.id);
-        const isMine = currentUser && post.uid === currentUser.uid;
 
         let mediaHtml = "";
         if (post.mediaType === "image" && post.mediaUrl) {
@@ -2045,21 +2216,21 @@
                 </div>
               </div>
               <div class="post-header-right">
-                <span class="tag-badge">${escapeHtml(post.tag || "General")}</span>
-                ${isMine ? `<button type="button" class="icon-action-btn danger" onclick="deletePost('${post.id}')">Delete</button>` : ""}
+                <span class="tag-badge">${escapeHtml(post.tag || "Campus")}</span>
+                <button type="button" class="dots-btn" aria-label="Post options" onclick="openPostMenu('${post.id}')">⋮</button>
               </div>
             </div>
             ${post.text ? `<div class="post-caption">${escapeHtml(post.text)}</div>` : ""}
             ${mediaHtml}
             <div class="post-actions">
               <button type="button" class="action-chip ${liked ? "liked" : ""}" onclick="toggleLike('${post.id}', '${post.uid}')">
-                <span>${liked ? "♥" : "♡"}</span><span>${likes.length}</span>
+                <span>${liked ? "❤️" : "🤍"}</span><span>${likes.length}</span>
               </button>
               <button type="button" class="action-chip" onclick="openComments('${post.id}')">
-                <span>Comments</span><span>${post.commentCount ?? 0}</span>
+                <span>💬</span><span>${post.commentCount ?? 0}</span>
               </button>
               <button type="button" class="action-chip ${saved ? "saved" : ""}" style="margin-left:auto;" onclick="toggleSave('${post.id}')">
-                <span>${saved ? "Saved" : "Save"}</span>
+                <span>🔖</span><span>${saved ? "Stashed" : "Save"}</span>
               </button>
             </div>
           </article>
@@ -2079,8 +2250,9 @@
         container.innerHTML = `
           <div class="reel-slide" style="padding:24px; text-align:center;">
             <div>
-              <h3 style="margin-bottom:6px;">No Reels Available</h3>
-              <p style="color:var(--muted); font-size:0.88rem;">Upload a short video from the Feed tab to publish a Reel.</p>
+              <div style="font-size:2.4rem; margin-bottom:10px;">🎬</div>
+              <h3 style="margin-bottom:6px;">No Campus Reels Yet</h3>
+              <p style="color:var(--muted); font-size:0.9rem;">Upload a short video in the Feed tab to earn +15 Campus Karma!</p>
             </div>
           </div>
         `;
@@ -2094,21 +2266,24 @@
         const likes = post.likes || [];
         const liked = currentUser && likes.includes(currentUser.uid);
         const saved = savedList.includes(post.id);
-        const isMine = currentUser && post.uid === currentUser.uid;
 
         return `
           <div class="reel-slide">
             <video class="reel-video" src="${escapeHtml(post.mediaUrl)}" loop playsinline ${isMuted ? "muted" : ""} onclick="this.paused ? this.play() : this.pause()"></video>
             <div class="reel-overlay">
+              <div class="reel-top-bar">
+                <span class="reel-top-badge">🎬 ${escapeHtml(post.tag || "Reel")}</span>
+                <button type="button" class="reel-dots-btn" aria-label="Reel options" onclick="openPostMenu('${post.id}')">⋮</button>
+              </div>
               <div class="reel-bottom">
                 <div class="reel-info">
-                  <div class="reel-user" onclick="openCreatorProfile('${post.uid}')">@${escapeHtml(author.username || "student")}</div>
-                  <div class="reel-caption">${escapeHtml(post.text || "")}</div>
+                  <div class="reel-user" onclick="openCreatorProfile('${post.uid}')">@${escapeHtml(author.username || "student")} ↗</div>
+                  <div class="reel-caption">${escapeHtml(post.text || "Campus Reel 🎬")}</div>
                 </div>
                 <div class="reel-sidebar">
                   <div>
                     <button type="button" class="reel-action-btn ${liked ? "liked" : ""}" onclick="toggleLike('${post.id}', '${post.uid}')">
-                      ${liked ? "♥" : "♡"}
+                      ${liked ? "❤️" : "🤍"}
                     </button>
                     <div class="reel-action-count">${likes.length}</div>
                   </div>
@@ -2118,19 +2293,13 @@
                   </div>
                   <div>
                     <button type="button" class="reel-action-btn ${saved ? "saved" : ""}" onclick="toggleSave('${post.id}')">🔖</button>
-                    <div class="reel-action-count">${saved ? "Saved" : "Save"}</div>
+                    <div class="reel-action-count">${saved ? "Saved" : "Stash"}</div>
                   </div>
-                  ${isMine ? `
-                    <div>
-                      <button type="button" class="reel-action-btn" onclick="deletePost('${post.id}')">🗑</button>
-                      <div class="reel-action-count">Delete</div>
-                    </div>
-                  ` : ""}
                   <div>
                     <button type="button" class="reel-action-btn mute-btn" onclick="toggleMute()">
                       ${isMuted ? "🔇" : "🔊"}
                     </button>
-                    <div class="reel-action-count">Audio</div>
+                    <div class="reel-action-count">Sound</div>
                   </div>
                 </div>
               </div>
@@ -2160,9 +2329,9 @@
         allUsersMap = map;
         if (map[uid]) {
           currentProfile = { ...currentProfile, ...map[uid] };
-          document.getElementById("karma-pill").textContent = `${currentProfile.karma ?? 0} Karma`;
+          document.getElementById("karma-pill").textContent = `⚡ ${currentProfile.karma ?? 0} Karma`;
         }
-        renderStatusBar();
+        renderPulseStrip();
         renderFeed();
         renderProfileView();
         renderOrbitAndRanks();
@@ -2196,6 +2365,7 @@
             email: user.email,
             avatarUrl: "",
             isPrivate: false,
+            aura: "✨ Day 1 Member",
             bio: "",
             studyPlace: "",
             profession: "",
@@ -2214,7 +2384,7 @@
         appViews.classList.add("hidden");
         bottomNav.classList.add("hidden");
         authView.classList.remove("hidden");
-        document.getElementById("karma-pill").textContent = "Invite Required";
+        document.getElementById("karma-pill").textContent = "Invite Gate Active";
       }
     });
   </script>
