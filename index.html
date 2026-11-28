@@ -33,6 +33,7 @@
       min-height: 100dvh;
       display: flex;
       justify-content: center;
+      overflow-x: hidden;
     }
 
     .app-shell {
@@ -45,6 +46,7 @@
       position: relative;
       border-left: 1px solid rgba(37, 46, 70, 0.45);
       border-right: 1px solid rgba(37, 46, 70, 0.45);
+      overflow-x: hidden;
     }
 
     .topbar {
@@ -86,6 +88,12 @@
       cursor: pointer;
     }
 
+    .pill.active-sound {
+      border-color: var(--accent);
+      color: #fff;
+      background: rgba(124, 92, 255, 0.25);
+    }
+
     /* Daily Check-In Toast */
     .checkin-toast {
       position: fixed;
@@ -111,6 +119,185 @@
     @keyframes slideDown {
       from { opacity: 0; transform: translate(-50%, -10px); }
       to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    /* Left-Side Sliding Slot on Feed Page */
+    .left-slot-tab {
+      position: fixed;
+      left: max(0px, calc(50% - 240px));
+      top: 44%;
+      transform: translateY(-50%);
+      z-index: 35;
+      background: linear-gradient(180deg, rgba(124, 92, 255, 0.92), rgba(25, 31, 48, 0.96));
+      color: #fff;
+      border: 1px solid rgba(124, 92, 255, 0.65);
+      border-left: none;
+      border-radius: 0 14px 14px 0;
+      padding: 11px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.45);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .left-slot-tab .slot-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.65rem;
+      color: #e9e5ff;
+    }
+
+    .left-slot-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      z-index: 44;
+    }
+
+    .left-slot-drawer {
+      position: fixed;
+      top: 0;
+      left: max(0px, calc(50% - 240px));
+      width: min(325px, 86vw);
+      height: 100dvh;
+      background: linear-gradient(180deg, #141928 0%, #0d1019 100%);
+      border-right: 1px solid var(--border);
+      z-index: 45;
+      padding: 16px 14px 28px;
+      overflow-y: auto;
+      transform: translateX(-104%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .left-slot-drawer.open {
+      transform: translateX(0);
+    }
+
+    .slot-section {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .slot-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .now-playing-box {
+      background: rgba(9, 11, 16, 0.65);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .now-playing-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .now-playing-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .player-controls-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .loop-btn.active {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      padding: 0;
+      accent-color: var(--accent-2);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .track-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(18, 22, 34, 0.85);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .track-item.active {
+      border-color: var(--accent);
+      background: rgba(124, 92, 255, 0.18);
+    }
+
+    /* Filter Chips Row */
+    .filter-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .filter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: rgba(124, 92, 255, 0.22);
+      border-color: var(--accent);
+      color: #fff;
     }
 
     .main-content {
@@ -317,7 +504,7 @@
       gap: 10px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
 
@@ -1011,11 +1198,72 @@
     <header class="topbar">
       <div class="brand" id="app-title">Friendzy</div>
       <div class="topbar-actions">
+        <button type="button" class="pill" id="top-music-pill" onclick="toggleBackgroundMusic()">🎵 Off</button>
         <span class="pill" id="karma-pill">⚡ 0 Karma</span>
       </div>
     </header>
 
     <div id="checkin-toast" class="checkin-toast hidden"></div>
+
+    <!-- LEFT-SIDE SLIDING SLOT (FEED PAGE) -->
+    <button type="button" class="left-slot-tab hidden" id="left-slot-tab" aria-label="Open Sound & Feed Slot" onclick="toggleLeftSlot(true)">
+      <span>🎵</span>
+      <span class="slot-label">SOUND SLOT</span>
+    </button>
+
+    <div id="left-slot-backdrop" class="left-slot-backdrop hidden" onclick="toggleLeftSlot(false)"></div>
+
+    <aside id="left-slot-drawer" class="left-slot-drawer" aria-label="Background Music & Feed Slot">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+        <div>
+          <strong style="font-size:1rem;">🎛️ Sound & Feed Slot</strong>
+          <div style="font-size:0.72rem; color:var(--muted);">Customize background audio & feed</div>
+        </div>
+        <button type="button" class="close-btn" onclick="toggleLeftSlot(false)">✕</button>
+      </div>
+
+      <!-- BACKGROUND MUSIC CONTROLLER -->
+      <div class="slot-section">
+        <div class="slot-title">
+          <span>🎧 Background Music</span>
+          <span style="font-size:0.68rem; color:var(--muted);" id="audio-status-label">Paused</span>
+        </div>
+
+        <div class="now-playing-box">
+          <div class="now-playing-name" id="now-playing-title">🌙 Midnight Study Lofi</div>
+          <div class="now-playing-sub" id="now-playing-sub">Built-in Ambient Synth · Loop Ready</div>
+        </div>
+
+        <div class="player-controls-row">
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="slot-play-btn" onclick="toggleBackgroundMusic()">▶ Play</button>
+          <button type="button" class="btn btn-secondary btn-sm loop-btn active" id="slot-loop-btn" onclick="toggleMusicLoop()">🔁 Loop</button>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--muted); margin-bottom:4px;">
+            <span>🔊 Volume</span>
+            <span id="volume-pct-label">60%</span>
+          </div>
+          <input id="music-volume-slider" type="range" min="0" max="100" value="60" oninput="setMusicVolume(this.value)" />
+        </div>
+
+        <label class="file-label" for="custom-audio-input" style="width:100%; justify-content:center;">
+          <span>📂 Add Your Own Audio File</span>
+        </label>
+        <input id="custom-audio-input" type="file" accept="audio/*" class="hidden" onchange="handleCustomAudioUpload(event)" />
+
+        <div class="track-list" id="preset-track-list"></div>
+      </div>
+
+      <!-- QUICK FEED & SOCIAL SHORTCUTS -->
+      <div class="slot-section">
+        <div class="slot-title"><span>⚡ Quick Campus Controls</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleLeftSlot(false); openPulseModal();">✨ 24h Status</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleLeftSlot(false); jumpToGuilds();">🛡️ Guilds</button>
+        </div>
+      </div>
+    </aside>
 
     <main class="main-content" id="main-content">
       <!-- AUTH VIEW -->
@@ -1070,6 +1318,14 @@
         <section id="view-feed">
           <div class="pulse-strip" id="pulse-strip"></div>
 
+          <div class="filter-strip" id="feed-filter-strip">
+            <button type="button" class="filter-chip active" data-filter="All" onclick="setFeedFilter('All', this)">🌐 All</button>
+            <button type="button" class="filter-chip" data-filter="Campus Vibe" onclick="setFeedFilter('Campus Vibe', this)">🔥 Vibe</button>
+            <button type="button" class="filter-chip" data-filter="Reel" onclick="setFeedFilter('Reel', this)">🎬 Reels</button>
+            <button type="button" class="filter-chip" data-filter="Meme" onclick="setFeedFilter('Meme', this)">😂 Memes</button>
+            <button type="button" class="filter-chip" data-filter="Study SOS" onclick="setFeedFilter('Study SOS', this)">🆘 Study SOS</button>
+          </div>
+
           <div class="card">
             <textarea id="post-text" placeholder="Drop a campus update, reel, or meme... (+15 Karma for Reels, +5 for Posts)"></textarea>
             <div id="media-preview-box" class="media-preview hidden"></div>
@@ -1107,7 +1363,6 @@
             <button type="button" class="tab-btn" id="orbit-sub-ranks" onclick="switchOrbitSubTab('ranks')">🏆 Ranks</button>
           </div>
 
-          <!-- SUB-TAB A: FRIENDS & PERSONAL MESSAGING -->
           <div id="orbit-pane-friends" class="card">
             <h2 style="font-size:1.08rem; margin-bottom:4px;">🛰️ Orbit Friends & Direct Messages</h2>
             <p style="color:var(--muted); font-size:0.82rem; margin-bottom:10px;">
@@ -1125,7 +1380,6 @@
             <div id="orbit-list" style="margin-top:8px;"></div>
           </div>
 
-          <!-- SUB-TAB B: GUILDS (GROUP CHATS) -->
           <div id="orbit-pane-guilds" class="card hidden">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
               <div>
@@ -1138,7 +1392,6 @@
             <div id="guilds-list" style="margin-top:10px;"></div>
           </div>
 
-          <!-- SUB-TAB C: KARMA RANKS -->
           <div id="orbit-pane-ranks" class="card hidden">
             <h2 style="font-size:1.08rem; margin-bottom:10px;">🏆 Campus Karma Ranks</h2>
             <div id="leaderboard-list"></div>
@@ -1510,6 +1763,7 @@
     let allUsersMap = {};
     let myGuilds = [];
     let isMuted = false;
+    let activeFeedFilter = "All";
     let activeCommentPostId = null;
     let unsubComments = null;
     let activeDmId = null;
@@ -1518,11 +1772,267 @@
     let unsubGuildMsgs = null;
     let activeProfileTab = "posts";
 
-    const authView = document.getElementById("auth-view");
-    const appViews = document.getElementById("app-views");
-    const bottomNav = document.getElementById("bottom-nav");
-    const authMsg = document.getElementById("auth-msg");
+    // BACKGROUND MUSIC SYSTEM (PRESET CHORDS + CUSTOM AUDIO UPLOAD + LOOP + VOLUME)
+    const PRESET_TRACKS = [
+      { id: "lofi", title: "🌙 Midnight Study Lofi", sub: "Warm Rhodes & Chill Chords", notes: [261.63, 329.63, 392.00, 493.88, 293.66, 349.23, 440.00, 523.25], tempoMs: 650 },
+      { id: "synthwave", title: "⚡ Neon Campus Pulse", sub: "Bright Synth Arpeggio", notes: [220.00, 277.18, 329.63, 440.00, 246.94, 311.13, 369.99, 493.88], tempoMs: 420 },
+      { id: "zen", title: "🍃 Morning Breeze", sub: "Soft Calm Harmonic Pad", notes: [196.00, 246.94, 293.66, 392.00, 220.00, 261.63, 329.63, 440.00], tempoMs: 820 }
+    ];
 
+    let musicState = {
+      playing: false,
+      loop: true,
+      volume: 0.6,
+      trackId: "lofi",
+      customUrl: "",
+      customName: ""
+    };
+
+    let audioCtx = null;
+    let masterGain = null;
+    let synthTimer = null;
+    let synthStep = 0;
+    let customAudioEl = new Audio();
+    customAudioEl.loop = true;
+
+    function loadSavedMusicPrefs() {
+      try {
+        const raw = localStorage.getItem("friendzy_music_prefs");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          musicState.loop = parsed.loop !== undefined ? Boolean(parsed.loop) : true;
+          musicState.volume = typeof parsed.volume === "number" ? Math.min(1, Math.max(0, parsed.volume)) : 0.6;
+          if (PRESET_TRACKS.some(t => t.id === parsed.trackId)) {
+            musicState.trackId = parsed.trackId;
+          }
+        }
+      } catch (_) {}
+      customAudioEl.volume = musicState.volume;
+      customAudioEl.loop = musicState.loop;
+      document.getElementById("music-volume-slider").value = Math.round(musicState.volume * 100);
+      document.getElementById("volume-pct-label").textContent = `${Math.round(musicState.volume * 100)}%`;
+      document.getElementById("slot-loop-btn").classList.toggle("active", musicState.loop);
+      renderPresetTrackList();
+      updateMusicPlayerUI();
+    }
+
+    function saveMusicPrefs() {
+      try {
+        localStorage.setItem("friendzy_music_prefs", JSON.stringify({
+          loop: musicState.loop,
+          volume: musicState.volume,
+          trackId: musicState.trackId
+        }));
+      } catch (_) {}
+    }
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = musicState.volume * 0.14;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playSynthStep() {
+      if (!musicState.playing || musicState.customUrl) return;
+      ensureAudioContext();
+      const track = PRESET_TRACKS.find(t => t.id === musicState.trackId) || PRESET_TRACKS[0];
+
+      if (synthStep >= track.notes.length) {
+        if (!musicState.loop) {
+          stopBackgroundMusic(false);
+          return;
+        }
+        synthStep = 0;
+      }
+
+      const freq = track.notes[synthStep % track.notes.length];
+      synthStep += 1;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+      osc.type = musicState.trackId === "synthwave" ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      noteGain.gain.setValueAtTime(0.001, now);
+      noteGain.gain.exponentialRampToValueAtTime(0.85, now + 0.06);
+      noteGain.gain.exponentialRampToValueAtTime(0.001, now + (track.tempoMs / 1000) * 0.92);
+
+      osc.connect(noteGain);
+      noteGain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + (track.tempoMs / 1000) * 0.95);
+    }
+
+    function startBackgroundMusic() {
+      musicState.playing = true;
+      if (musicState.customUrl) {
+        customAudioEl.loop = musicState.loop;
+        customAudioEl.volume = musicState.volume;
+        customAudioEl.play().catch(() => {});
+      } else {
+        customAudioEl.pause();
+        ensureAudioContext();
+        if (masterGain) masterGain.gain.value = musicState.volume * 0.14;
+        if (synthTimer) clearInterval(synthTimer);
+        synthStep = 0;
+        playSynthStep();
+        const track = PRESET_TRACKS.find(t => t.id === musicState.trackId) || PRESET_TRACKS[0];
+        synthTimer = setInterval(playSynthStep, track.tempoMs);
+      }
+      updateMusicPlayerUI();
+    }
+
+    function stopBackgroundMusic(keepPlayingFlag = false) {
+      if (!keepPlayingFlag) musicState.playing = false;
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+      customAudioEl.pause();
+      updateMusicPlayerUI();
+    }
+
+    window.toggleBackgroundMusic = function() {
+      if (musicState.playing) {
+        stopBackgroundMusic(false);
+      } else {
+        startBackgroundMusic();
+      }
+    };
+
+    window.toggleMusicLoop = function() {
+      musicState.loop = !musicState.loop;
+      customAudioEl.loop = musicState.loop;
+      document.getElementById("slot-loop-btn").classList.toggle("active", musicState.loop);
+      saveMusicPrefs();
+      updateMusicPlayerUI();
+    };
+
+    window.setMusicVolume = function(val) {
+      const pct = Math.max(0, Math.min(100, Number(val)));
+      musicState.volume = pct / 100;
+      customAudioEl.volume = musicState.volume;
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(musicState.volume * 0.14, audioCtx.currentTime, 0.04);
+      }
+      document.getElementById("volume-pct-label").textContent = `${pct}%`;
+      saveMusicPrefs();
+    };
+
+    window.selectPresetTrack = function(trackId) {
+      musicState.customUrl = "";
+      musicState.customName = "";
+      musicState.trackId = trackId;
+      saveMusicPrefs();
+      renderPresetTrackList();
+      startBackgroundMusic();
+    };
+
+    window.handleCustomAudioUpload = function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (musicState.customUrl) {
+        URL.revokeObjectURL(musicState.customUrl);
+      }
+      const objectUrl = URL.createObjectURL(file);
+      musicState.customUrl = objectUrl;
+      musicState.customName = file.name.replace(/\.[^/.]+$/, "");
+      customAudioEl.src = objectUrl;
+      customAudioEl.loop = musicState.loop;
+      customAudioEl.volume = musicState.volume;
+      renderPresetTrackList();
+      startBackgroundMusic();
+    };
+
+    customAudioEl.addEventListener("ended", () => {
+      if (!musicState.loop) {
+        musicState.playing = false;
+        updateMusicPlayerUI();
+      }
+    });
+
+    function renderPresetTrackList() {
+      const list = document.getElementById("preset-track-list");
+      let html = "";
+      if (musicState.customUrl) {
+        html += `
+          <div class="track-item active" onclick="startBackgroundMusic()">
+            <div style="min-width:0;">
+              <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🎶 ${escapeHtml(musicState.customName || "Custom Audio")}</div>
+              <div style="font-size:0.68rem; color:var(--accent-2);">Uploaded Device Audio</div>
+            </div>
+            <span>▶</span>
+          </div>
+        `;
+      }
+      html += PRESET_TRACKS.map(t => {
+        const isAct = !musicState.customUrl && musicState.trackId === t.id;
+        return `
+          <div class="track-item ${isAct ? "active" : ""}" onclick="selectPresetTrack('${t.id}')">
+            <div style="min-width:0;">
+              <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(t.title)}</div>
+              <div style="font-size:0.68rem; color:var(--muted);">${escapeHtml(t.sub)}</div>
+            </div>
+            <span>${isAct && musicState.playing ? "🔊" : "♪"}</span>
+          </div>
+        `;
+      }).join("");
+      list.innerHTML = html;
+    }
+
+    function updateMusicPlayerUI() {
+      const pill = document.getElementById("top-music-pill");
+      const playBtn = document.getElementById("slot-play-btn");
+      const statusLbl = document.getElementById("audio-status-label");
+      const titleEl = document.getElementById("now-playing-title");
+      const subEl = document.getElementById("now-playing-sub");
+
+      if (musicState.customUrl) {
+        titleEl.textContent = `🎶 ${musicState.customName || "Custom Audio"}`;
+        subEl.textContent = `Custom File · ${musicState.loop ? "Loop ON" : "Play Once"}`;
+      } else {
+        const track = PRESET_TRACKS.find(t => t.id === musicState.trackId) || PRESET_TRACKS[0];
+        titleEl.textContent = track.title;
+        subEl.textContent = `${track.sub} · ${musicState.loop ? "Loop ON" : "Play Once"}`;
+      }
+
+      if (musicState.playing) {
+        pill.textContent = "🎵 Playing";
+        pill.classList.add("active-sound");
+        playBtn.textContent = "⏸ Pause";
+        statusLbl.textContent = musicState.loop ? "Looping" : "Playing";
+      } else {
+        pill.textContent = "🎵 Off";
+        pill.classList.remove("active-sound");
+        playBtn.textContent = "▶ Play";
+        statusLbl.textContent = "Paused";
+      }
+    }
+
+    // LEFT SLIDING SLOT CONTROLS
+    window.toggleLeftSlot = function(open) {
+      const drawer = document.getElementById("left-slot-drawer");
+      const backdrop = document.getElementById("left-slot-backdrop");
+      const shouldOpen = open !== undefined ? open : !drawer.classList.contains("open");
+      drawer.classList.toggle("open", shouldOpen);
+      backdrop.classList.toggle("hidden", !shouldOpen);
+    };
+
+    window.jumpToGuilds = function() {
+      const orbitNav = document.querySelectorAll(".nav-item")[2];
+      switchAppTab("orbit", orbitNav);
+      switchOrbitSubTab("guilds");
+    };
+
+    // DAILY LOGIN KARMA (+1 PER CALENDAR DAY + STREAK)
     function getLocalDateKey(offsetDays = 0) {
       const d = new Date(Date.now() + offsetDays * 86400000);
       const y = d.getFullYear();
@@ -1701,8 +2211,17 @@
     };
 
     window.handleLogout = async function() {
+      stopBackgroundMusic(false);
+      toggleLeftSlot(false);
       await signOut(auth);
     };
+
+    function updateLeftSlotVisibility() {
+      const slotTab = document.getElementById("left-slot-tab");
+      const isFeedActive = Boolean(currentUser) && !document.getElementById("view-feed").classList.contains("hidden");
+      slotTab.classList.toggle("hidden", !isFeedActive);
+      if (!isFeedActive) toggleLeftSlot(false);
+    }
 
     window.switchAppTab = function(tabName, el) {
       document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
@@ -1715,7 +2234,15 @@
         document.getElementById(`view-${name}`).classList.toggle("hidden", name !== tabName);
       });
 
-      if (tabName === "reels") renderReels();
+      updateLeftSlotVisibility();
+
+      if (tabName === "reels") {
+        if (musicState.playing) stopBackgroundMusic(true);
+        renderReels();
+      } else {
+        if (musicState.playing) startBackgroundMusic();
+      }
+
       if (tabName === "profile") renderProfileView();
       if (tabName === "orbit") {
         renderOrbitAndRanks();
@@ -1729,6 +2256,13 @@
         document.getElementById(`orbit-pane-${name}`).classList.toggle("hidden", name !== sub);
       });
       if (sub === "guilds") renderGuildsList();
+    };
+
+    window.setFeedFilter = function(filterName, el) {
+      activeFeedFilter = filterName;
+      document.querySelectorAll("#feed-filter-strip .filter-chip").forEach(c => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderFeed();
     };
 
     // CLOUDINARY UPLOAD
@@ -2706,15 +3240,25 @@
       document.querySelectorAll(".mute-btn").forEach(btn => { btn.textContent = isMuted ? "🔇" : "🔊"; });
     };
 
+    window.handleFeedVideoPlay = function() {
+      if (musicState.playing) stopBackgroundMusic(true);
+    };
+
     function renderFeed() {
       const list = document.getElementById("feed-list");
       const visiblePosts = allPosts.filter(p => {
         const author = allUsersMap[p.uid];
-        return !author || canViewUserContent(author);
+        if (author && !canViewUserContent(author)) return false;
+        if (activeFeedFilter !== "All") {
+          const isReel = p.mediaType === "video" || p.tag === "Reel";
+          if (activeFeedFilter === "Reel") return isReel;
+          return (p.tag || "Campus Vibe") === activeFeedFilter;
+        }
+        return true;
       });
 
       if (!visiblePosts.length) {
-        list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No visible posts yet. Drop a Campus Reel or photo!</div>`;
+        list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No posts match "${escapeHtml(activeFeedFilter)}" yet.</div>`;
         return;
       }
 
@@ -2730,7 +3274,7 @@
         if (post.mediaType === "image" && post.mediaUrl) {
           mediaHtml = `<div class="post-media"><img src="${escapeHtml(post.mediaUrl)}" loading="lazy" alt="Post image" /></div>`;
         } else if (post.mediaType === "video" && post.mediaUrl) {
-          mediaHtml = `<div class="post-media"><video src="${escapeHtml(post.mediaUrl)}" controls playsinline preload="metadata"></video></div>`;
+          mediaHtml = `<div class="post-media"><video src="${escapeHtml(post.mediaUrl)}" controls playsinline preload="metadata" onplay="handleFeedVideoPlay()"></video></div>`;
         }
 
         return `
@@ -2894,12 +3438,15 @@
       });
     }
 
+    loadSavedMusicPrefs();
+
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (user) {
         authView.classList.add("hidden");
         appViews.classList.remove("hidden");
         bottomNav.classList.remove("hidden");
+        updateLeftSlotVisibility();
 
         const userRef = doc(db, "users", user.uid);
         const snap = await getDoc(userRef);
@@ -2937,6 +3484,7 @@
         appViews.classList.add("hidden");
         bottomNav.classList.add("hidden");
         authView.classList.remove("hidden");
+        updateLeftSlotVisibility();
         document.getElementById("karma-pill").textContent = "Invite Gate Active";
       }
     });
