@@ -1772,6 +1772,12 @@
     let unsubGuildMsgs = null;
     let activeProfileTab = "posts";
 
+    // Explicitly defined DOM view & status elements
+    const authView = document.getElementById("auth-view");
+    const appViews = document.getElementById("app-views");
+    const bottomNav = document.getElementById("bottom-nav");
+    const authMsg = document.getElementById("auth-msg");
+
     // BACKGROUND MUSIC SYSTEM (PRESET CHORDS + CUSTOM AUDIO UPLOAD + LOOP + VOLUME)
     const PRESET_TRACKS = [
       { id: "lofi", title: "🌙 Midnight Study Lofi", sub: "Warm Rhodes & Chill Chords", notes: [261.63, 329.63, 392.00, 493.88, 293.66, 349.23, 440.00, 523.25], tempoMs: 650 },
@@ -2070,6 +2076,7 @@
     }
 
     function setMsg(el, text, type = "") {
+      if (!el) return;
       el.textContent = text;
       el.className = `msg ${type}`.trim();
     }
