@@ -56,31 +56,35 @@
       background: rgba(9, 11, 16, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
     }
 
     .brand {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       letter-spacing: -0.03em;
       background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      flex-shrink: 0;
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .pill {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -92,6 +96,12 @@
       border-color: var(--accent);
       color: #fff;
       background: rgba(124, 92, 255, 0.25);
+    }
+
+    .pill.creator-pill {
+      border-color: rgba(245, 158, 11, 0.65);
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.14);
     }
 
     /* Daily Check-In Toast */
@@ -268,7 +278,18 @@
       background: rgba(124, 92, 255, 0.18);
     }
 
-    /* Filter Chips Row */
+    /* Search & Filter Strip */
+    .search-box-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-input-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
     .filter-strip {
       display: flex;
       gap: 6px;
@@ -463,6 +484,32 @@
       display: block;
     }
 
+    .creator-crown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fbbf24;
+      vertical-align: middle;
+    }
+
+    .banned-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      color: #fda4af;
+    }
+
     .guild-icon-box {
       width: 42px;
       height: 42px;
@@ -608,6 +655,13 @@
       gap: 10px;
       cursor: pointer;
       min-width: 0;
+    }
+
+    .author-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
     }
 
     .author-name {
@@ -803,6 +857,7 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
+      flex-wrap: wrap;
     }
 
     .reel-caption {
@@ -1198,6 +1253,7 @@
     <header class="topbar">
       <div class="brand" id="app-title">Friendzy</div>
       <div class="topbar-actions">
+        <button type="button" class="pill creator-pill hidden" id="creator-panel-pill" onclick="openCreatorModal()">👑 Creator</button>
         <button type="button" class="pill" id="top-music-pill" onclick="toggleBackgroundMusic()">🎵 Off</button>
         <span class="pill" id="karma-pill">⚡ 0 Karma</span>
       </div>
@@ -1266,6 +1322,16 @@
     </aside>
 
     <main class="main-content" id="main-content">
+      <!-- BANNED ACCOUNT LOCK SCREEN -->
+      <section id="banned-view" class="card hidden" style="text-align:center; border-color: rgba(244, 63, 94, 0.55);">
+        <div style="font-size:2.2rem; margin-bottom:8px;">🚫</div>
+        <h2 style="font-size:1.15rem; color:#fda4af; margin-bottom:6px;">Account Suspended</h2>
+        <p id="banned-reason-text" style="font-size:0.86rem; color:var(--muted); line-height:1.45; margin-bottom:14px;">
+          Your ID has been banned from Friendzy by a creator.
+        </p>
+        <button type="button" class="btn btn-secondary" onclick="handleLogout()">Sign Out</button>
+      </section>
+
       <!-- AUTH VIEW -->
       <section id="auth-view" class="card">
         <div class="tabs">
@@ -1314,9 +1380,16 @@
 
       <!-- LOGGED-IN APP VIEWS -->
       <div id="app-views" class="hidden">
-        <!-- 1. FEED + 24H PULSE -->
+        <!-- 1. FEED + SEARCH + 24H PULSE -->
         <section id="view-feed">
           <div class="pulse-strip" id="pulse-strip"></div>
+
+          <div class="search-box-wrap">
+            <div class="search-input-row">
+              <input id="feed-search-input" type="text" placeholder="Search content type (Reel, Meme, Study SOS), caption, or @user..." oninput="setFeedSearchQuery(this.value)" />
+              <button type="button" class="btn btn-secondary btn-sm" id="clear-search-btn" onclick="clearFeedSearch()">Clear</button>
+            </div>
+          </div>
 
           <div class="filter-strip" id="feed-filter-strip">
             <button type="button" class="filter-chip active" data-filter="All" onclick="setFeedFilter('All', this)">🌐 All</button>
@@ -1404,8 +1477,9 @@
             <div class="profile-top">
               <div class="avatar" id="my-avatar" style="width:56px; height:56px; font-size:1.25rem;">F</div>
               <div style="flex:1; min-width:0;">
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                   <h2 id="welcome-heading" style="font-size:1.18rem;">Student</h2>
+                  <span id="my-creator-badge"></span>
                   <span class="privacy-pill" id="my-privacy-badge">🌐 Public</span>
                 </div>
                 <div class="handle-text" id="my-handle">@student</div>
@@ -1447,6 +1521,33 @@
         </section>
       </div>
     </main>
+
+    <!-- CREATOR CONTROL MODAL -->
+    <div id="creator-modal-panel" class="modal-backdrop hidden" onclick="if(event.target===this) closeCreatorModal()">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div>
+            <strong style="font-size:0.98rem; color:#fbbf24;">👑 Creator Control Room</strong>
+            <div style="font-size:0.72rem; color:var(--muted);">Ban/unban IDs & moderate campus posts</div>
+          </div>
+          <button type="button" class="close-btn" onclick="closeCreatorModal()">✕</button>
+        </div>
+
+        <div class="field">
+          <label for="ban-target-input">Ban ID by @username, Email, or User UID</label>
+          <div style="display:flex; gap:8px;">
+            <input id="ban-target-input" type="text" placeholder="e.g., @handle, user@mail.com, or UID" />
+            <button type="button" class="btn btn-danger btn-sm" onclick="banUserFromInput()">Ban ID</button>
+          </div>
+          <div id="creator-action-msg" class="msg"></div>
+        </div>
+
+        <div style="font-size:0.8rem; font-weight:700; color:var(--accent-2); margin-top:12px; margin-bottom:8px;">
+          Campus Members & Ban Controls
+        </div>
+        <div id="creator-users-list"></div>
+      </div>
+    </div>
 
     <!-- PERSONAL DIRECT MESSAGE (DM) MODAL -->
     <div id="dm-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeDmModal()">
@@ -1721,6 +1822,11 @@
       inviteCode: "CAMPUS2026",
       cloudinaryCloudName: "netnlrur",
       cloudinaryUploadPreset: "friendzy_unsigned",
+      creatorEmails: [
+        "entity303don@gmail.com",
+        "wingsofthefireworld@gmail.com",
+        "bkmx52@gmail.com"
+      ],
       firebaseConfig: {
         apiKey: "AIzaSyAyLT80269-sS2_blJKOdPyOXRDaYhNS0U",
         authDomain: "friendzy-24852.firebaseapp.com",
@@ -1739,8 +1845,11 @@
     let currentProfile = {
       name: "Student",
       username: "student",
+      email: "",
       avatarUrl: "",
       isPrivate: false,
+      isBanned: false,
+      banReason: "",
       aura: "✨ Ready",
       bio: "",
       studyPlace: "",
@@ -1764,6 +1873,7 @@
     let myGuilds = [];
     let isMuted = false;
     let activeFeedFilter = "All";
+    let feedSearchQuery = "";
     let activeCommentPostId = null;
     let unsubComments = null;
     let activeDmId = null;
@@ -1775,8 +1885,27 @@
     // Explicitly defined DOM view & status elements
     const authView = document.getElementById("auth-view");
     const appViews = document.getElementById("app-views");
+    const bannedView = document.getElementById("banned-view");
     const bottomNav = document.getElementById("bottom-nav");
     const authMsg = document.getElementById("auth-msg");
+
+    function isCreatorAccount(userObj = {}) {
+      const email = (userObj.email || currentUser?.email || "").trim().toLowerCase();
+      return Boolean(email) && APP_CONFIG.creatorEmails.includes(email);
+    }
+
+    function renderCreatorBadgeHtml(userObj = {}) {
+      if (!isCreatorAccount(userObj)) return "";
+      return `<span class="creator-crown-badge">👑 Creator</span>`;
+    }
+
+    function updateCreatorUiState() {
+      const creatorPill = document.getElementById("creator-panel-pill");
+      const showCreator = Boolean(currentUser) && !currentProfile.isBanned && isCreatorAccount(currentProfile);
+      creatorPill.classList.toggle("hidden", !showCreator);
+      const myBadge = document.getElementById("my-creator-badge");
+      if (myBadge) myBadge.innerHTML = renderCreatorBadgeHtml(currentProfile);
+    }
 
     // BACKGROUND MUSIC SYSTEM (PRESET CHORDS + CUSTOM AUDIO UPLOAD + LOOP + VOLUME)
     const PRESET_TRACKS = [
@@ -2117,11 +2246,114 @@
 
     function canViewUserContent(targetUser = {}) {
       if (!currentUser) return false;
-      if (targetUser.uid === currentUser.uid) return true;
+      if (targetUser.isBanned) return false;
+      if (targetUser.uid === currentUser.uid || isCreatorAccount(currentProfile)) return true;
       if (!targetUser.isPrivate) return true;
       const myFriends = currentProfile.friends || [];
       const theirFriends = targetUser.friends || [];
       return myFriends.includes(targetUser.uid) || theirFriends.includes(currentUser.uid);
+    }
+
+    // CREATOR MODE: BAN / UNBAN IDS & MODERATION
+    window.openCreatorModal = function() {
+      if (!currentUser || !isCreatorAccount(currentProfile)) return;
+      setMsg(document.getElementById("creator-action-msg"), "");
+      renderCreatorUsersList();
+      document.getElementById("creator-modal-panel").classList.remove("hidden");
+    };
+
+    window.closeCreatorModal = function() {
+      document.getElementById("creator-modal-panel").classList.add("hidden");
+    };
+
+    async function setUserBanStatus(targetUid, banned, reason = "Suspended by a Friendzy creator.") {
+      if (!currentUser || !isCreatorAccount(currentProfile) || !targetUid) return;
+      if (targetUid === currentUser.uid) {
+        throw new Error("You cannot ban your own creator account.");
+      }
+      const targetUser = allUsersMap[targetUid];
+      if (targetUser && isCreatorAccount(targetUser)) {
+        throw new Error("Creator accounts cannot be banned.");
+      }
+
+      await updateDoc(doc(db, "users", targetUid), {
+        isBanned: Boolean(banned),
+        banReason: banned ? (reason || "Suspended by a Friendzy creator.") : ""
+      });
+    }
+
+    window.toggleBanUser = async function(targetUid, currentlyBanned) {
+      const msgEl = document.getElementById("creator-action-msg");
+      try {
+        await setUserBanStatus(targetUid, !currentlyBanned);
+        setMsg(msgEl, !currentlyBanned ? "User ID banned." : "User ID unbanned.", "success");
+        renderCreatorUsersList();
+      } catch (err) {
+        setMsg(msgEl, err.message || "Could not update ban status.", "error");
+      }
+    };
+
+    window.banUserFromInput = async function() {
+      const raw = document.getElementById("ban-target-input").value.trim();
+      const msgEl = document.getElementById("creator-action-msg");
+      if (!raw) {
+        setMsg(msgEl, "Enter a @username, email, or user UID.", "error");
+        return;
+      }
+
+      const lowerRaw = raw.toLowerCase();
+      const handle = cleanHandle(raw);
+      const target = Object.values(allUsersMap).find(u =>
+        u.uid === raw ||
+        (u.email && u.email.toLowerCase() === lowerRaw) ||
+        (handle && cleanHandle(u.username) === handle)
+      );
+
+      if (!target) {
+        setMsg(msgEl, "No matching user ID found in campus users.", "error");
+        return;
+      }
+
+      try {
+        await setUserBanStatus(target.uid, true);
+        document.getElementById("ban-target-input").value = "";
+        setMsg(msgEl, `Banned @${target.username || target.uid}.`, "success");
+        renderCreatorUsersList();
+      } catch (err) {
+        setMsg(msgEl, err.message || "Could not ban user.", "error");
+      }
+    };
+
+    function renderCreatorUsersList() {
+      const container = document.getElementById("creator-users-list");
+      if (!container) return;
+      const list = Object.values(allUsersMap);
+      if (!list.length) {
+        container.innerHTML = `<div style="color:var(--muted); font-size:0.82rem;">No users found.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(u => {
+        const isCreator = isCreatorAccount(u);
+        const isSelf = currentUser && u.uid === currentUser.uid;
+        return `
+          <div class="user-row">
+            <div style="min-width:0;">
+              <div class="author-name-row">
+                <strong style="font-size:0.88rem;">${escapeHtml(u.name || "Student")}</strong>
+                ${renderCreatorBadgeHtml(u)}
+                ${u.isBanned ? `<span class="banned-tag">BANNED</span>` : ""}
+              </div>
+              <div class="handle-text">@${escapeHtml(u.username || "student")} · <span style="color:var(--muted); font-size:0.7rem;">UID: ${escapeHtml(u.uid)}</span></div>
+            </div>
+            ${!isCreator && !isSelf ? `
+              <button type="button" class="btn btn-sm ${u.isBanned ? "btn-accent" : "btn-danger"}" onclick="toggleBanUser('${u.uid}', ${Boolean(u.isBanned)})">
+                ${u.isBanned ? "Unban" : "Ban"}
+              </button>
+            ` : `<span style="font-size:0.72rem; color:var(--muted);">${isSelf ? "You" : "Protected"}</span>`}
+          </div>
+        `;
+      }).join("");
     }
 
     // AUTH
@@ -2169,9 +2401,11 @@
           uid: cred.user.uid,
           name,
           username: handle,
-          email,
+          email: email.toLowerCase(),
           avatarUrl: "",
           isPrivate: false,
+          isBanned: false,
+          banReason: "",
           aura: "✨ Day 1 Member",
           bio: "",
           studyPlace: "",
@@ -2220,12 +2454,13 @@
     window.handleLogout = async function() {
       stopBackgroundMusic(false);
       toggleLeftSlot(false);
+      closeCreatorModal();
       await signOut(auth);
     };
 
     function updateLeftSlotVisibility() {
       const slotTab = document.getElementById("left-slot-tab");
-      const isFeedActive = Boolean(currentUser) && !document.getElementById("view-feed").classList.contains("hidden");
+      const isFeedActive = Boolean(currentUser) && !currentProfile.isBanned && !document.getElementById("view-feed").classList.contains("hidden");
       slotTab.classList.toggle("hidden", !isFeedActive);
       if (!isFeedActive) toggleLeftSlot(false);
     }
@@ -2269,6 +2504,17 @@
       activeFeedFilter = filterName;
       document.querySelectorAll("#feed-filter-strip .filter-chip").forEach(c => c.classList.remove("active"));
       if (el) el.classList.add("active");
+      renderFeed();
+    };
+
+    window.setFeedSearchQuery = function(val) {
+      feedSearchQuery = (val || "").trim().toLowerCase();
+      renderFeed();
+    };
+
+    window.clearFeedSearch = function() {
+      feedSearchQuery = "";
+      document.getElementById("feed-search-input").value = "";
       renderFeed();
     };
 
@@ -2317,7 +2563,7 @@
     };
 
     window.publishPost = async function() {
-      if (!currentUser) return;
+      if (!currentUser || currentProfile.isBanned) return;
       const text = document.getElementById("post-text").value.trim();
       const tag = document.getElementById("post-tag").value;
       const postMsg = document.getElementById("post-msg");
@@ -2378,7 +2624,9 @@
     window.deletePost = async function(postId) {
       if (!currentUser) return;
       const post = allPosts.find(p => p.id === postId);
-      if (!post || post.uid !== currentUser.uid) return;
+      if (!post) return;
+      const canDelete = post.uid === currentUser.uid || isCreatorAccount(currentProfile);
+      if (!canDelete) return;
       if (!confirm("Delete this post or reel permanently?")) return;
 
       closePostMenu();
@@ -2394,10 +2642,13 @@
       const post = allPosts.find(p => p.id === postId);
       if (!post) return;
 
-      const author = allUsersMap[post.uid] || { name: post.authorName, username: post.authorUsername };
+      const author = allUsersMap[post.uid] || { name: post.authorName, username: post.authorUsername, uid: post.uid };
       const isMine = currentUser && post.uid === currentUser.uid;
+      const creatorModeActive = Boolean(currentUser) && isCreatorAccount(currentProfile);
+      const canDelete = isMine || creatorModeActive;
       const isSaved = (currentProfile.savedPosts || []).includes(post.id);
       const kind = getPostKindLabel(post);
+      const targetIsCreator = isCreatorAccount(author);
 
       document.getElementById("post-menu-title").textContent = `${kind} Options`;
       document.getElementById("post-menu-content").innerHTML = `
@@ -2414,9 +2665,15 @@
             <span>🪪 View @${escapeHtml(author.username || "student")}'s Card</span>
             <span>›</span>
           </button>
-          ${isMine ? `
+          ${creatorModeActive && !isMine && !targetIsCreator ? `
+            <button type="button" class="menu-action-item danger" onclick="closePostMenu(); toggleBanUser('${post.uid}', ${Boolean(author.isBanned)}).then(() => openCreatorModal());">
+              <span>🚫 ${author.isBanned ? "Unban Author ID" : "Ban Author ID (@" + escapeHtml(author.username || "student") + ")"}</span>
+              <span>Creator</span>
+            </button>
+          ` : ""}
+          ${canDelete ? `
             <button type="button" class="menu-action-item danger" onclick="deletePost('${post.id}')">
-              <span>🗑 Delete ${escapeHtml(kind)}</span>
+              <span>🗑 Delete ${escapeHtml(kind)}${!isMine ? " (Creator)" : ""}</span>
               <span>Remove</span>
             </button>
           ` : ""}
@@ -2442,7 +2699,7 @@
 
         <div class="about-detail-box">
           <div class="about-row">
-            <span style="color:var(--muted);">Format</span>
+            <span style="color:var(--muted);">Content Type</span>
             <strong>${escapeHtml(kind)}</strong>
           </div>
           <div class="about-row">
@@ -2473,7 +2730,7 @@
 
     // 24H PULSE STATUS
     window.openPulseModal = function() {
-      if (!currentUser) return;
+      if (!currentUser || currentProfile.isBanned) return;
       document.getElementById("pulse-input").value = currentProfile.statusNote || "";
       document.getElementById("pulse-modal").classList.remove("hidden");
     };
@@ -2508,6 +2765,7 @@
 
       const activeUsers = Object.values(allUsersMap).filter(u =>
         u.uid !== currentUser?.uid &&
+        !u.isBanned &&
         u.statusNote &&
         u.statusUpdatedAt &&
         (now - u.statusUpdatedAt < dayMs)
@@ -2642,8 +2900,8 @@
       }
 
       const target = Object.values(allUsersMap).find(u => cleanHandle(u.username) === handle);
-      if (!target) {
-        setMsg(msgEl, `No student found with @${handle}.`, "error");
+      if (!target || target.isBanned) {
+        setMsg(msgEl, `No active student found with @${handle}.`, "error");
         return;
       }
       if (target.uid === currentUser.uid) {
@@ -2731,7 +2989,7 @@
     };
 
     function renderOrbitAndRanks() {
-      const myFriends = currentProfile.friends || [];
+      const myFriends = (currentProfile.friends || []).filter(uid => !allUsersMap[uid]?.isBanned);
       document.getElementById("orbit-count").textContent = myFriends.length;
 
       const orbitList = document.getElementById("orbit-list");
@@ -2745,7 +3003,10 @@
               <div style="display:flex; align-items:center; gap:10px; cursor:pointer; min-width:0;" onclick="openCreatorProfile('${u.uid}')">
                 ${renderAvatarHtml(u)}
                 <div style="min-width:0;">
-                  <div style="font-weight:700; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(u.name)}</div>
+                  <div class="author-name-row">
+                    <span style="font-weight:700; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(u.name)}</span>
+                    ${renderCreatorBadgeHtml(u)}
+                  </div>
                   <div class="handle-text">@${escapeHtml(u.username || "student")}</div>
                 </div>
               </div>
@@ -2759,20 +3020,24 @@
       }
 
       const sortedUsers = Object.values(allUsersMap)
+        .filter(u => !u.isBanned)
         .sort((a, b) => (b.karma ?? 0) - (a.karma ?? 0))
         .slice(0, 15);
 
       document.getElementById("leaderboard-list").innerHTML = sortedUsers.map((u, idx) => `
         <div class="user-row" style="cursor:pointer;" onclick="openCreatorProfile('${u.uid}')">
-          <div style="display:flex; align-items:center; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
             <div class="rank-badge">#${idx + 1}</div>
             ${renderAvatarHtml(u)}
-            <div>
-              <div style="font-weight:700; font-size:0.88rem;">${escapeHtml(u.name || "Student")}</div>
+            <div style="min-width:0;">
+              <div class="author-name-row">
+                <span style="font-weight:700; font-size:0.88rem;">${escapeHtml(u.name || "Student")}</span>
+                ${renderCreatorBadgeHtml(u)}
+              </div>
               <div class="handle-text">@${escapeHtml(u.username || "student")} · <span style="color:var(--muted); font-weight:400;">${escapeHtml(u.aura || "✨ Ready")}</span></div>
             </div>
           </div>
-          <div style="font-weight:800; color:var(--accent-2); font-size:0.88rem;">⚡ ${u.karma ?? 0}</div>
+          <div style="font-weight:800; color:var(--accent-2); font-size:0.88rem; flex-shrink:0;">⚡ ${u.karma ?? 0}</div>
         </div>
       `).join("");
     }
@@ -2801,7 +3066,7 @@
         rawMembers.split(",").forEach(part => {
           const handle = cleanHandle(part);
           if (!handle) return;
-          const found = Object.values(allUsersMap).find(u => cleanHandle(u.username) === handle);
+          const found = Object.values(allUsersMap).find(u => !u.isBanned && cleanHandle(u.username) === handle);
           if (found) memberUids.add(found.uid);
         });
       }
@@ -2913,9 +3178,9 @@
         return;
       }
 
-      const target = Object.values(allUsersMap).find(u => cleanHandle(u.username) === handle);
+      const target = Object.values(allUsersMap).find(u => !u.isBanned && cleanHandle(u.username) === handle);
       if (!target) {
-        setMsg(msgEl, `No student found with @${handle}.`, "error");
+        setMsg(msgEl, `No active student found with @${handle}.`, "error");
         return;
       }
       if ((guild.members || []).includes(target.uid)) {
@@ -3081,6 +3346,7 @@
       }
 
       document.getElementById("welcome-heading").textContent = currentProfile.name || "Student";
+      document.getElementById("my-creator-badge").innerHTML = renderCreatorBadgeHtml(currentProfile);
       document.getElementById("my-handle").textContent = `@${currentProfile.username || "student"}`;
       document.getElementById("my-aura-sub").textContent = currentProfile.aura || "✨ Ready";
 
@@ -3145,6 +3411,8 @@
       const vibes = user.vibes || [];
       const vibedByMe = currentUser && vibes.includes(currentUser.uid);
       const isMe = currentUser && currentUser.uid === targetUid;
+      const creatorModeActive = Boolean(currentUser) && isCreatorAccount(currentProfile);
+      const targetIsCreator = isCreatorAccount(user);
       const unlocked = canViewUserContent(user);
       const userPosts = allPosts.filter(p => p.uid === targetUid);
 
@@ -3179,16 +3447,24 @@
           <div style="display:flex; align-items:center; gap:12px; min-width:0;">
             ${renderAvatarHtml(user)}
             <div style="min-width:0;">
-              <div style="font-weight:800; font-size:1.05rem;">${escapeHtml(user.name || "Student")}</div>
+              <div class="author-name-row">
+                <span style="font-weight:800; font-size:1.05rem;">${escapeHtml(user.name || "Student")}</span>
+                ${renderCreatorBadgeHtml(user)}
+              </div>
               <div class="handle-text">@${escapeHtml(user.username || "student")} · <span style="color:var(--muted); font-weight:400;">${escapeHtml(user.aura || "✨ Ready")}</span></div>
             </div>
           </div>
           ${!isMe ? `
-            <div style="display:flex; gap:6px; flex-shrink:0;">
+            <div style="display:flex; gap:6px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;">
               <button type="button" class="btn btn-secondary btn-sm" onclick="closeCreatorProfile(); openDmModal('${targetUid}');">💬</button>
               <button type="button" class="btn btn-sm ${vibedByMe ? "btn-secondary" : "btn-primary"}" onclick="toggleVibe('${targetUid}')">
                 ${vibedByMe ? "⚡ Vibed" : "⚡ Vibe"}
               </button>
+              ${creatorModeActive && !targetIsCreator ? `
+                <button type="button" class="btn btn-sm ${user.isBanned ? "btn-accent" : "btn-danger"}" onclick="toggleBanUser('${targetUid}', ${Boolean(user.isBanned)}).then(() => openCreatorProfile('${targetUid}'))">
+                  ${user.isBanned ? "Unban" : "Ban"}
+                </button>
+              ` : ""}
             </div>
           ` : `<button type="button" class="btn btn-secondary btn-sm" onclick="closeCreatorProfile(); openEditProfile();">✏️ Edit</button>`}
         </div>
@@ -3203,8 +3479,8 @@
             <div class="stat-lbl">Vibes</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val">${user.isPrivate ? "Private" : "Public"}</div>
-            <div class="stat-lbl">Mode</div>
+            <div class="stat-val">${user.isBanned ? "Banned" : (user.isPrivate ? "Private" : "Public")}</div>
+            <div class="stat-lbl">Status</div>
           </div>
         </div>
         ${contentHtml}
@@ -3255,17 +3531,41 @@
       const list = document.getElementById("feed-list");
       const visiblePosts = allPosts.filter(p => {
         const author = allUsersMap[p.uid];
+        if (author?.isBanned && !isCreatorAccount(currentProfile)) return false;
         if (author && !canViewUserContent(author)) return false;
+
         if (activeFeedFilter !== "All") {
           const isReel = p.mediaType === "video" || p.tag === "Reel";
-          if (activeFeedFilter === "Reel") return isReel;
-          return (p.tag || "Campus Vibe") === activeFeedFilter;
+          if (activeFeedFilter === "Reel") {
+            if (!isReel) return false;
+          } else if ((p.tag || "Campus Vibe") !== activeFeedFilter) {
+            return false;
+          }
         }
+
+        if (feedSearchQuery) {
+          const kindLabel = getPostKindLabel(p).toLowerCase();
+          const tagText = (p.tag || "").toLowerCase();
+          const captionText = (p.text || "").toLowerCase();
+          const userText = (author?.username || p.authorUsername || "").toLowerCase();
+          const nameText = (author?.name || p.authorName || "").toLowerCase();
+          const matchesSearch =
+            kindLabel.includes(feedSearchQuery) ||
+            tagText.includes(feedSearchQuery) ||
+            captionText.includes(feedSearchQuery) ||
+            userText.includes(feedSearchQuery) ||
+            nameText.includes(feedSearchQuery);
+          if (!matchesSearch) return false;
+        }
+
         return true;
       });
 
       if (!visiblePosts.length) {
-        list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No posts match "${escapeHtml(activeFeedFilter)}" yet.</div>`;
+        const desc = feedSearchQuery
+          ? `"${escapeHtml(feedSearchQuery)}" in ${escapeHtml(activeFeedFilter)}`
+          : `"${escapeHtml(activeFeedFilter)}"`;
+        list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No posts match ${desc} yet.</div>`;
         return;
       }
 
@@ -3290,7 +3590,10 @@
               <div class="post-author" onclick="openCreatorProfile('${post.uid}')">
                 ${renderAvatarHtml(author, post.authorName)}
                 <div style="min-width:0;">
-                  <div class="author-name">${escapeHtml(author.name || post.authorName || "Student")}</div>
+                  <div class="author-name-row">
+                    <span class="author-name">${escapeHtml(author.name || post.authorName || "Student")}</span>
+                    ${renderCreatorBadgeHtml(author)}
+                  </div>
                   <div class="post-time">@${escapeHtml(author.username || post.authorUsername || "student")} · ${formatTime(post.createdAt)}</div>
                 </div>
               </div>
@@ -3322,6 +3625,7 @@
       const videoPosts = allPosts.filter(p => {
         if (p.mediaType !== "video" || !p.mediaUrl) return false;
         const author = allUsersMap[p.uid];
+        if (author?.isBanned && !isCreatorAccount(currentProfile)) return false;
         return !author || canViewUserContent(author);
       });
 
@@ -3356,7 +3660,11 @@
               </div>
               <div class="reel-bottom">
                 <div class="reel-info">
-                  <div class="reel-user" onclick="openCreatorProfile('${post.uid}')">@${escapeHtml(author.username || "student")} ↗</div>
+                  <div class="reel-user" onclick="openCreatorProfile('${post.uid}')">
+                    <span>@${escapeHtml(author.username || "student")}</span>
+                    ${renderCreatorBadgeHtml(author)}
+                    <span>↗</span>
+                  </div>
                   <div class="reel-caption">${escapeHtml(post.text || "Campus Reel 🎬")}</div>
                 </div>
                 <div class="reel-sidebar">
@@ -3399,6 +3707,20 @@
       container.querySelectorAll(".reel-slide").forEach(slide => observer.observe(slide));
     }
 
+    function applyBanGate() {
+      const banned = Boolean(currentUser) && Boolean(currentProfile.isBanned) && !isCreatorAccount(currentProfile);
+      bannedView.classList.toggle("hidden", !banned);
+      appViews.classList.toggle("hidden", !currentUser || banned);
+      bottomNav.classList.toggle("hidden", !currentUser || banned);
+      authView.classList.toggle("hidden", Boolean(currentUser));
+      if (banned) {
+        document.getElementById("banned-reason-text").textContent =
+          currentProfile.banReason || "Your ID has been banned from Friendzy by a creator.";
+      }
+      updateCreatorUiState();
+      updateLeftSlotVisibility();
+    }
+
     function listenToLiveData(uid) {
       onSnapshot(collection(db, "users"), (snap) => {
         const map = {};
@@ -3409,11 +3731,13 @@
         if (map[uid]) {
           currentProfile = { ...currentProfile, ...map[uid] };
           document.getElementById("karma-pill").textContent = `⚡ ${currentProfile.karma ?? 0} Karma`;
+          applyBanGate();
         }
         renderPulseStrip();
         renderFeed();
         renderProfileView();
         renderOrbitAndRanks();
+        renderCreatorUsersList();
         if (activeGuildId) {
           const g = myGuilds.find(x => x.id === activeGuildId);
           if (g) renderGuildMemberChips(g);
@@ -3450,11 +3774,6 @@
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (user) {
-        authView.classList.add("hidden");
-        appViews.classList.remove("hidden");
-        bottomNav.classList.remove("hidden");
-        updateLeftSlotVisibility();
-
         const userRef = doc(db, "users", user.uid);
         const snap = await getDoc(userRef);
         if (!snap.exists()) {
@@ -3464,9 +3783,11 @@
             uid: user.uid,
             name: user.email.split("@")[0],
             username: defaultHandle,
-            email: user.email,
+            email: (user.email || "").toLowerCase(),
             avatarUrl: "",
             isPrivate: false,
+            isBanned: false,
+            banReason: "",
             aura: "✨ Day 1 Member",
             bio: "",
             studyPlace: "",
@@ -3482,16 +3803,49 @@
             vibes: [],
             joinedAt: serverTimestamp()
           });
+          currentProfile = {
+            ...currentProfile,
+            uid: user.uid,
+            name: user.email.split("@")[0],
+            username: defaultHandle,
+            email: (user.email || "").toLowerCase(),
+            isBanned: false,
+            karma: 11
+          };
           showCheckInToast(1);
         } else {
-          await claimDailyLoginKarma(user.uid, snap.data());
+          currentProfile = { ...currentProfile, ...snap.data(), email: snap.data().email || (user.email || "").toLowerCase() };
+          if (!currentProfile.isBanned || isCreatorAccount(currentProfile)) {
+            await claimDailyLoginKarma(user.uid, snap.data());
+          }
         }
+
+        applyBanGate();
         listenToLiveData(user.uid);
       } else {
-        appViews.classList.add("hidden");
-        bottomNav.classList.add("hidden");
-        authView.classList.remove("hidden");
-        updateLeftSlotVisibility();
+        currentProfile = {
+          name: "Student",
+          username: "student",
+          email: "",
+          avatarUrl: "",
+          isPrivate: false,
+          isBanned: false,
+          banReason: "",
+          aura: "✨ Ready",
+          bio: "",
+          studyPlace: "",
+          profession: "",
+          location: "",
+          statusNote: "",
+          statusUpdatedAt: null,
+          lastDailyCheckIn: "",
+          dailyStreak: 1,
+          karma: 0,
+          savedPosts: [],
+          friends: [],
+          vibes: []
+        };
+        applyBanGate();
         document.getElementById("karma-pill").textContent = "Invite Gate Active";
       }
     });
