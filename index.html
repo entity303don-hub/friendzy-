@@ -321,10 +321,17 @@
     .main-content {
       flex: 1;
       padding: 14px 16px 88px;
+      display: flex;
+      flex-direction: column;
     }
 
     .main-content.reels-mode {
       padding: 0 0 66px;
+    }
+
+    .main-content.chat-full-mode {
+      padding: 10px 12px 72px;
+      height: calc(100dvh - 54px);
     }
 
     .card {
@@ -902,6 +909,158 @@
       text-align: center;
     }
 
+    /* Full-Page Chat View */
+    .full-chat-page {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(20, 25, 40, 0.96), rgba(12, 15, 24, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .chat-friend-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+
+    .chat-friend-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chat-friend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chat-friend-chip.active {
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.35), rgba(34, 211, 238, 0.2));
+      border-color: var(--accent-2);
+      color: #fff;
+    }
+
+    .full-chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(18, 22, 34, 0.85);
+      flex-shrink: 0;
+    }
+
+    .full-chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .chat-bubble {
+      max-width: 82%;
+      padding: 9px 12px;
+      border-radius: 15px;
+      font-size: 0.88rem;
+      line-height: 1.35;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .chat-bubble.mine {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.36), rgba(91, 61, 245, 0.32));
+      border-color: rgba(124, 92, 255, 0.55);
+    }
+
+    .chat-media-box {
+      margin-bottom: 6px;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .chat-media-box img,
+    .chat-media-box video {
+      max-width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .chat-attach-strip {
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chat-attach-preview {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .chat-attach-preview img,
+    .chat-attach-preview video {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .full-chat-composer {
+      padding: 10px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .chat-meta {
+      font-size: 0.7rem;
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .chat-time {
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-top: 3px;
+      text-align: right;
+    }
+
     .profile-top {
       display: flex;
       align-items: center;
@@ -1031,37 +1190,6 @@
       gap: 8px;
       padding: 4px 2px 12px;
       margin-bottom: 10px;
-    }
-
-    .chat-bubble {
-      max-width: 80%;
-      padding: 9px 12px;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      line-height: 1.35;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      align-self: flex-start;
-    }
-
-    .chat-bubble.mine {
-      align-self: flex-end;
-      background: linear-gradient(135deg, rgba(124, 92, 255, 0.35), rgba(91, 61, 245, 0.3));
-      border-color: rgba(124, 92, 255, 0.55);
-    }
-
-    .chat-meta {
-      font-size: 0.7rem;
-      color: var(--accent-2);
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .chat-time {
-      font-size: 0.66rem;
-      color: var(--muted);
-      margin-top: 3px;
-      text-align: right;
     }
 
     .member-chip-list {
@@ -1325,10 +1453,6 @@
 
         <form id="signup-form" onsubmit="handleSignup(event)">
           <div class="field">
-            <label for="signup-invite">School Invite Code</label>
-            <input id="signup-invite" type="text" placeholder="Enter class invite code" required />
-          </div>
-          <div class="field">
             <label for="signup-name">Display Name</label>
             <input id="signup-name" type="text" placeholder="e.g., Aarav Sharma" required />
           </div>
@@ -1362,7 +1486,8 @@
         <div id="auth-msg" class="msg"></div>
       </section>
 
-      <div id="app-views" class="hidden">
+      <div id="app-views" class="hidden" style="height:100%;">
+        <!-- 1. FEED + SEARCH + 24H PULSE -->
         <section id="view-feed">
           <div class="pulse-strip" id="pulse-strip"></div>
 
@@ -1405,10 +1530,57 @@
           <div id="feed-list"></div>
         </section>
 
+        <!-- 2. FULL-PAGE FRIEND CHAT (TEXT, PHOTO, VIDEO, GIF) -->
+        <section id="view-chat" class="hidden" style="height:100%;">
+          <div class="full-chat-page">
+            <div class="chat-friend-bar" id="chat-friend-bar"></div>
+
+            <div class="full-chat-header" id="full-chat-header">
+              <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+                <div class="avatar" id="chat-active-avatar">💬</div>
+                <div style="min-width:0;">
+                  <div style="font-weight:800; font-size:0.94rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="chat-active-name">Select a Friend</div>
+                  <div class="handle-text" id="chat-active-handle">Tap a friend chip above or add friends in Orbit</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm hidden" id="chat-open-card-btn" onclick="openSelectedChatUserCard()">Card</button>
+            </div>
+
+            <div class="full-chat-stream" id="full-chat-stream">
+              <div style="color:var(--muted); font-size:0.86rem; text-align:center; margin:auto 0; padding:24px;">
+                Pick a friend from the bar above to open your full-page chat, or add friends in <strong>Orbit</strong>.
+              </div>
+            </div>
+
+            <div class="chat-attach-strip hidden" id="chat-attach-strip">
+              <div class="chat-attach-preview">
+                <div id="chat-attach-thumb"></div>
+                <div style="min-width:0;">
+                  <div style="font-size:0.78rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="chat-attach-name">Media attached</div>
+                  <div style="font-size:0.68rem; color:var(--accent-2);" id="chat-attach-type">Ready to send</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearChatAttachment()">✕</button>
+            </div>
+
+            <form class="full-chat-composer" onsubmit="sendFullChatMessage(event)">
+              <label class="file-label" for="chat-media-input" title="Send Photo, Video, or GIF" style="padding:9px 10px; flex-shrink:0;">
+                <span>📎</span>
+              </label>
+              <input id="chat-media-input" type="file" accept="image/*,video/*,.gif" class="hidden" onchange="handleChatMediaSelect(event)" />
+              <input id="full-chat-input" type="text" placeholder="Message, photo, video, or GIF..." />
+              <button type="submit" class="btn btn-primary btn-sm" id="chat-send-btn" style="flex-shrink:0;">Send</button>
+            </form>
+            <div id="chat-status-msg" class="msg" style="margin:0; padding:0 12px 8px;"></div>
+          </div>
+        </section>
+
+        <!-- 3. REELS -->
         <section id="view-reels" class="hidden">
           <div class="reels-container" id="reels-container"></div>
         </section>
 
+        <!-- 4. ORBIT (EASY FRIEND ADDING + GUILDS + RANKS) -->
         <section id="view-orbit" class="hidden">
           <div class="tabs tabs-3">
             <button type="button" class="tab-btn active" id="orbit-sub-friends" onclick="switchOrbitSubTab('friends')">🛰️ Friends</button>
@@ -1417,13 +1589,13 @@
           </div>
 
           <div id="orbit-pane-friends" class="card">
-            <h2 style="font-size:1.08rem; margin-bottom:4px;">🛰️ Orbit Friends & Direct Messages</h2>
+            <h2 style="font-size:1.08rem; margin-bottom:4px;">🛰️ Orbit Friends</h2>
             <p style="color:var(--muted); font-size:0.82rem; margin-bottom:10px;">
-              Add friends by @username and tap <strong>Chat</strong> for personal messaging.
+              Tap <strong>+ Add</strong> next to anyone on campus or filter by name / @handle below.
             </p>
             <div style="display:flex; gap:8px;">
-              <input id="friend-search-input" type="text" placeholder="e.g., priya_k or @priya_k" />
-              <button type="button" class="btn btn-accent btn-sm" id="add-friend-btn" onclick="addFriendByUsername()">Add</button>
+              <input id="friend-search-input" type="text" placeholder="Filter by name or @username..." oninput="renderOrbitAndRanks()" />
+              <button type="button" class="btn btn-accent btn-sm" id="add-friend-btn" onclick="addFriendByUsername()">Add Handle</button>
             </div>
             <div id="friend-msg" class="msg"></div>
 
@@ -1431,6 +1603,11 @@
               My Friends (<span id="orbit-count">0</span>)
             </div>
             <div id="orbit-list" style="margin-top:8px;"></div>
+
+            <div style="margin-top:16px; font-size:0.82rem; font-weight:700; color:var(--accent-3);">
+              Campus People (One-Tap Add)
+            </div>
+            <div id="campus-people-list" style="margin-top:8px;"></div>
           </div>
 
           <div id="orbit-pane-guilds" class="card hidden">
@@ -1451,6 +1628,7 @@
           </div>
         </section>
 
+        <!-- 5. PROFILE + EDIT PROFILE + STASH -->
         <section id="view-profile" class="hidden">
           <div class="card">
             <div class="profile-top">
@@ -1501,6 +1679,7 @@
       </div>
     </main>
 
+    <!-- CREATOR CONTROL MODAL -->
     <div id="creator-modal-panel" class="modal-backdrop hidden" onclick="if(event.target===this) closeCreatorModal()">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -1527,23 +1706,7 @@
       </div>
     </div>
 
-    <div id="dm-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeDmModal()">
-      <div class="modal-sheet">
-        <div class="modal-head">
-          <div>
-            <strong style="font-size:0.98rem;" id="dm-title">Direct Message</strong>
-            <div class="handle-text" id="dm-subtitle">@student</div>
-          </div>
-          <button type="button" class="close-btn" onclick="closeDmModal()">✕</button>
-        </div>
-        <div id="dm-messages" class="chat-box"></div>
-        <form class="comment-form" onsubmit="sendDmMessage(event)">
-          <input id="dm-input" type="text" placeholder="Send a personal message..." required />
-          <button type="submit" class="btn btn-primary btn-sm">Send</button>
-        </form>
-      </div>
-    </div>
-
+    <!-- CREATE GUILD MODAL -->
     <div id="create-guild-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCreateGuildModal()">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -1578,6 +1741,7 @@
       </div>
     </div>
 
+    <!-- GUILD CHAT & MEMBERS MODAL -->
     <div id="guild-chat-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeGuildChatModal()">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -1609,6 +1773,7 @@
       </div>
     </div>
 
+    <!-- POST / REEL THREE-DOT OPTIONS & ABOUT MODAL -->
     <div id="post-menu-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closePostMenu()">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -1619,6 +1784,7 @@
       </div>
     </div>
 
+    <!-- EDIT PROFILE MODAL -->
     <div id="edit-profile-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditProfile()">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -1695,6 +1861,7 @@
       </div>
     </div>
 
+    <!-- 24H PULSE STATUS MODAL -->
     <div id="pulse-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closePulseModal()">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -1714,6 +1881,7 @@
       </div>
     </div>
 
+    <!-- COMMENTS MODAL -->
     <div id="comments-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeComments()">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -1728,6 +1896,7 @@
       </div>
     </div>
 
+    <!-- CREATOR PROFILE MODAL -->
     <div id="creator-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCreatorProfile()">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -1742,6 +1911,9 @@
       <button type="button" class="nav-item active" onclick="switchAppTab('feed', this)">
         <span>📰</span><span>Feed</span>
       </button>
+      <button type="button" class="nav-item" onclick="switchAppTab('chat', this)">
+        <span>💬</span><span>Chat</span>
+      </button>
       <button type="button" class="nav-item" onclick="switchAppTab('reels', this)">
         <span>🎬</span><span>Reels</span>
       </button>
@@ -1750,9 +1922,6 @@
       </button>
       <button type="button" class="nav-item" onclick="switchAppTab('profile', this)">
         <span>⚡</span><span>Profile</span>
-      </button>
-      <button type="button" class="nav-item" onclick="openPulseModal()">
-        <span>✨</span><span>Status</span>
       </button>
     </nav>
   </div>
@@ -1789,7 +1958,6 @@
 
     const APP_CONFIG = {
       appName: "Friendzy",
-      inviteCode: "CAMPUS2026",
       cloudinaryCloudName: "netnlrur",
       cloudinaryUploadPreset: "friendzy_unsigned",
       creatorEmails: [
@@ -1837,6 +2005,7 @@
 
     let selectedFile = null;
     let selectedAvatarFile = null;
+    let selectedChatMediaFile = null;
     let pendingRemovePhoto = false;
     let allPosts = [];
     let allUsersMap = {};
@@ -1846,6 +2015,7 @@
     let feedSearchQuery = "";
     let activeCommentPostId = null;
     let unsubComments = null;
+    let selectedChatFriendUid = null;
     let activeDmId = null;
     let unsubDm = null;
     let activeGuildId = null;
@@ -2129,7 +2299,7 @@
     };
 
     window.jumpToGuilds = function() {
-      const orbitNav = document.querySelectorAll(".nav-item")[2];
+      const orbitNav = document.querySelectorAll(".nav-item")[3];
       switchAppTab("orbit", orbitNav);
       switchOrbitSubTab("guilds");
     };
@@ -2220,6 +2390,7 @@
       return myFriends.includes(targetUser.uid) || theirFriends.includes(currentUser.uid);
     }
 
+    // CREATOR MODE
     window.openCreatorModal = function() {
       if (!currentUser || !isCreatorAccount(currentProfile)) return;
       setMsg(document.getElementById("creator-action-msg"), "");
@@ -2321,6 +2492,7 @@
       }).join("");
     }
 
+    // AUTH (NO SCHOOL INVITE CODE)
     window.switchAuthTab = function(mode) {
       const isSignup = mode === "signup";
       document.getElementById("tab-signup").classList.toggle("active", isSignup);
@@ -2333,16 +2505,11 @@
     window.handleSignup = async function(e) {
       e.preventDefault();
       const btn = document.getElementById("signup-btn");
-      const code = document.getElementById("signup-invite").value.trim().toUpperCase();
       const name = document.getElementById("signup-name").value.trim();
       const handle = cleanHandle(document.getElementById("signup-username").value);
       const email = document.getElementById("signup-email").value.trim();
       const password = document.getElementById("signup-password").value;
 
-      if (code !== APP_CONFIG.inviteCode.toUpperCase()) {
-        setMsg(authMsg, "Invalid school invite code.", "error");
-        return;
-      }
       if (handle.length < 3) {
         setMsg(authMsg, "Username must be at least 3 characters (letters, numbers, _).", "error");
         return;
@@ -2363,9 +2530,7 @@
             finalHandle = `${handle.slice(0, 14)}_${cred.user.uid.slice(0, 4)}`;
             handleAdjusted = true;
           }
-        } catch (_) {
-          // Ignore secondary username check failure; profile doc creation below initializes the user
-        }
+        } catch (_) {}
 
         const todayKey = getLocalDateKey(0);
         await setDoc(doc(db, "users", cred.user.uid), {
@@ -2449,8 +2614,9 @@
 
       const mainEl = document.getElementById("main-content");
       mainEl.classList.toggle("reels-mode", tabName === "reels");
+      mainEl.classList.toggle("chat-full-mode", tabName === "chat");
 
-      ["feed", "reels", "orbit", "profile"].forEach(name => {
+      ["feed", "chat", "reels", "orbit", "profile"].forEach(name => {
         document.getElementById(`view-${name}`).classList.toggle("hidden", name !== tabName);
       });
 
@@ -2463,6 +2629,7 @@
         if (musicState.playing) startBackgroundMusic();
       }
 
+      if (tabName === "chat") renderFullChatPage();
       if (tabName === "profile") renderProfileView();
       if (tabName === "orbit") {
         renderOrbitAndRanks();
@@ -2505,9 +2672,10 @@
       const res = await fetch(endpoint, { method: "POST", body: formData });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error?.message || "Cloudinary upload failed.");
+      const isGif = file.type === "image/gif" || /\.gif$/i.test(file.name || "");
       return {
         url: data.secure_url,
-        mediaType: data.resource_type === "video" ? "video" : "image"
+        mediaType: data.resource_type === "video" ? "video" : (isGif ? "gif" : "image")
       };
     }
 
@@ -2859,6 +3027,20 @@
       });
     };
 
+    // EASY FRIEND ADDING (ONE-TAP + HANDLE SEARCH)
+    window.addFriendByUid = async function(targetUid) {
+      if (!currentUser || !targetUid || targetUid === currentUser.uid) return;
+      const target = allUsersMap[targetUid];
+      if (!target || target.isBanned) return;
+      const msgEl = document.getElementById("friend-msg");
+
+      await updateDoc(doc(db, "users", currentUser.uid), {
+        friends: arrayUnion(targetUid)
+      });
+      setMsg(msgEl, `Added @${target.username || "student"} to your friends!`, "success");
+      setTimeout(() => setMsg(msgEl, ""), 2200);
+    };
+
     window.addFriendByUsername = async function() {
       if (!currentUser) return;
       const raw = document.getElementById("friend-search-input").value.trim();
@@ -2866,23 +3048,24 @@
       const msgEl = document.getElementById("friend-msg");
 
       if (!handle) {
-        setMsg(msgEl, "Enter a valid @username.", "error");
+        setMsg(msgEl, "Type a name or @username to add.", "error");
         return;
       }
 
-      const target = Object.values(allUsersMap).find(u => cleanHandle(u.username) === handle);
-      if (!target || target.isBanned) {
-        setMsg(msgEl, `No active student found with @${handle}.`, "error");
-        return;
-      }
-      if (target.uid === currentUser.uid) {
-        setMsg(msgEl, "That's already your own account!", "error");
+      const target = Object.values(allUsersMap).find(u =>
+        !u.isBanned &&
+        u.uid !== currentUser.uid &&
+        (cleanHandle(u.username) === handle || (u.name || "").toLowerCase().includes(raw.toLowerCase()))
+      );
+
+      if (!target) {
+        setMsg(msgEl, `No matching student found for "${raw}".`, "error");
         return;
       }
 
       const myFriends = currentProfile.friends || [];
       if (myFriends.includes(target.uid)) {
-        setMsg(msgEl, `@${handle} is already in your Orbit.`, "success");
+        setMsg(msgEl, `@${target.username || "student"} is already your friend.`, "success");
         return;
       }
 
@@ -2890,7 +3073,8 @@
         friends: arrayUnion(target.uid)
       });
       document.getElementById("friend-search-input").value = "";
-      setMsg(msgEl, `Added @${handle} to your Campus Orbit!`, "success");
+      renderOrbitAndRanks();
+      setMsg(msgEl, `Added @${target.username || "student"}!`, "success");
       setTimeout(() => setMsg(msgEl, ""), 2500);
     };
 
@@ -2901,73 +3085,218 @@
       });
     };
 
-    window.openDmModal = function(targetUid) {
+    // FULL-PAGE CHAT WITH PHOTO, VIDEO & GIF SUPPORT
+    window.openFriendInFullChat = function(targetUid) {
       if (!currentUser || !targetUid || targetUid === currentUser.uid) return;
-      const friend = allUsersMap[targetUid] || { name: "Student", username: "student" };
-      activeDmId = [currentUser.uid, targetUid].sort().join("_");
-
-      document.getElementById("dm-title").textContent = `💬 ${friend.name || "Student"}`;
-      document.getElementById("dm-subtitle").textContent = `@${friend.username || "student"}`;
-      document.getElementById("dm-modal").classList.remove("hidden");
-
-      const box = document.getElementById("dm-messages");
-      box.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; padding:20px 0;">Loading messages...</div>`;
-
-      if (unsubDm) unsubDm();
-      const q = query(collection(db, "dm_threads", activeDmId, "messages"), orderBy("createdAt", "asc"), limit(100));
-      unsubDm = onSnapshot(q, (snap) => {
-        if (snap.empty) {
-          box.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; padding:24px 0;">No messages yet. Say hi to @${escapeHtml(friend.username || "student")}!</div>`;
-          return;
-        }
-        box.innerHTML = snap.docs.map(d => {
-          const m = d.data();
-          const isMine = m.senderUid === currentUser.uid;
-          return `
-            <div class="chat-bubble ${isMine ? "mine" : ""}">
-              <div>${escapeHtml(m.text)}</div>
-              <div class="chat-time">${formatTime(m.createdAt)}</div>
-            </div>
-          `;
-        }).join("");
-        box.scrollTop = box.scrollHeight;
-      });
+      selectedChatFriendUid = targetUid;
+      const chatNav = document.querySelectorAll(".nav-item")[1];
+      switchAppTab("chat", chatNav);
     };
 
-    window.closeDmModal = function() {
-      document.getElementById("dm-modal").classList.add("hidden");
-      activeDmId = null;
+    window.openSelectedChatUserCard = function() {
+      if (selectedChatFriendUid) openCreatorProfile(selectedChatFriendUid);
+    };
+
+    window.handleChatMediaSelect = function(e) {
+      const file = e.target.files[0];
+      if (!file) {
+        clearChatAttachment();
+        return;
+      }
+      if (file.size > 40 * 1024 * 1024) {
+        setMsg(document.getElementById("chat-status-msg"), "Keep chat media under 40MB.", "error");
+        e.target.value = "";
+        return;
+      }
+      selectedChatMediaFile = file;
+      const url = URL.createObjectURL(file);
+      const isVideo = file.type.startsWith("video/");
+      const isGif = file.type === "image/gif" || /\.gif$/i.test(file.name || "");
+
+      document.getElementById("chat-attach-strip").classList.remove("hidden");
+      document.getElementById("chat-attach-name").textContent = file.name || "Attachment";
+      document.getElementById("chat-attach-type").textContent = isVideo ? "🎬 Video" : (isGif ? "🎞️ GIF" : "🖼️ Photo");
+      document.getElementById("chat-attach-thumb").innerHTML = isVideo
+        ? `<video src="${url}" muted playsinline></video>`
+        : `<img src="${url}" alt="Attachment" />`;
+      setMsg(document.getElementById("chat-status-msg"), "");
+    };
+
+    window.clearChatAttachment = function() {
+      selectedChatMediaFile = null;
+      const input = document.getElementById("chat-media-input");
+      if (input) input.value = "";
+      document.getElementById("chat-attach-strip").classList.add("hidden");
+      document.getElementById("chat-attach-thumb").innerHTML = "";
+    };
+
+    function subscribeToFullChatThread(targetUid) {
+      const stream = document.getElementById("full-chat-stream");
       if (unsubDm) {
         unsubDm();
         unsubDm = null;
       }
+
+      if (!currentUser || !targetUid) {
+        activeDmId = null;
+        stream.innerHTML = `<div style="color:var(--muted); font-size:0.86rem; text-align:center; margin:auto 0; padding:24px;">Add a friend in <strong>Orbit</strong> to start a full-page chat with photos, videos, and GIFs.</div>`;
+        return;
+      }
+
+      const friend = allUsersMap[targetUid] || { name: "Student", username: "student" };
+      activeDmId = [currentUser.uid, targetUid].sort().join("_");
+      stream.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; margin:auto 0;">Loading chat...</div>`;
+
+      const q = query(collection(db, "dm_threads", activeDmId, "messages"), orderBy("createdAt", "asc"), limit(120));
+      unsubDm = onSnapshot(q, (snap) => {
+        if (snap.empty) {
+          stream.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; margin:auto 0; padding:24px;">Say hi to @${escapeHtml(friend.username || "student")} or tap 📎 to send a photo, video, or GIF!</div>`;
+          return;
+        }
+        stream.innerHTML = snap.docs.map(d => {
+          const m = d.data();
+          const isMine = m.senderUid === currentUser.uid;
+          let mediaHtml = "";
+          if (m.mediaUrl) {
+            if (m.mediaType === "video") {
+              mediaHtml = `<div class="chat-media-box"><video src="${escapeHtml(m.mediaUrl)}" controls playsinline preload="metadata"></video></div>`;
+            } else {
+              mediaHtml = `<div class="chat-media-box"><img src="${escapeHtml(m.mediaUrl)}" loading="lazy" alt="${escapeHtml(m.mediaType || "media")}" /></div>`;
+            }
+          }
+          return `
+            <div class="chat-bubble ${isMine ? "mine" : ""}">
+              ${mediaHtml}
+              ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
+              <div class="chat-time">${formatTime(m.createdAt)}</div>
+            </div>
+          `;
+        }).join("");
+        stream.scrollTop = stream.scrollHeight;
+      });
+    }
+
+    function renderFullChatPage() {
+      if (!currentUser) return;
+      const friends = (currentProfile.friends || []).filter(uid => !allUsersMap[uid]?.isBanned);
+      const bar = document.getElementById("chat-friend-bar");
+      const cardBtn = document.getElementById("chat-open-card-btn");
+
+      if (!friends.length) {
+        selectedChatFriendUid = null;
+        bar.innerHTML = `<button type="button" class="chat-friend-chip active" onclick="switchAppTab('orbit', document.querySelectorAll('.nav-item')[3])">+ Add friends in Orbit</button>`;
+        document.getElementById("chat-active-avatar").innerHTML = "💬";
+        document.getElementById("chat-active-name").textContent = "No Friends Yet";
+        document.getElementById("chat-active-handle").textContent = "Go to Orbit to add friends with 1 tap";
+        cardBtn.classList.add("hidden");
+        subscribeToFullChatThread(null);
+        return;
+      }
+
+      if (!selectedChatFriendUid || !friends.includes(selectedChatFriendUid)) {
+        selectedChatFriendUid = friends[0];
+      }
+
+      bar.innerHTML = friends.map(uid => {
+        const u = allUsersMap[uid] || { uid, name: "Student", username: "student" };
+        const active = uid === selectedChatFriendUid;
+        return `
+          <button type="button" class="chat-friend-chip ${active ? "active" : ""}" onclick="selectChatFriend('${uid}')">
+            <span>${escapeHtml((u.name || u.username || "S")[0].toUpperCase())}</span>
+            <span>${escapeHtml(u.name || u.username || "Student")}</span>
+          </button>
+        `;
+      }).join("");
+
+      const activeFriend = allUsersMap[selectedChatFriendUid] || { name: "Student", username: "student" };
+      const avatarBox = document.getElementById("chat-active-avatar");
+      if (activeFriend.avatarUrl) {
+        avatarBox.innerHTML = `<img src="${escapeHtml(activeFriend.avatarUrl)}" alt="Friend" />`;
+      } else {
+        avatarBox.textContent = (activeFriend.name || activeFriend.username || "S")[0].toUpperCase();
+      }
+      document.getElementById("chat-active-name").textContent = activeFriend.name || "Student";
+      document.getElementById("chat-active-handle").textContent = `@${activeFriend.username || "student"}`;
+      cardBtn.classList.remove("hidden");
+
+      subscribeToFullChatThread(selectedChatFriendUid);
+    }
+
+    window.selectChatFriend = function(uid) {
+      selectedChatFriendUid = uid;
+      renderFullChatPage();
     };
 
-    window.sendDmMessage = async function(e) {
+    window.sendFullChatMessage = async function(e) {
       e.preventDefault();
       if (!currentUser || !activeDmId) return;
-      const input = document.getElementById("dm-input");
+      const input = document.getElementById("full-chat-input");
+      const statusEl = document.getElementById("chat-status-msg");
+      const sendBtn = document.getElementById("chat-send-btn");
       const text = input.value.trim();
-      if (!text) return;
-      input.value = "";
 
-      await addDoc(collection(db, "dm_threads", activeDmId, "messages"), {
-        senderUid: currentUser.uid,
-        senderUsername: currentProfile.username || "student",
-        text,
-        createdAt: serverTimestamp()
-      });
+      if (!text && !selectedChatMediaFile) {
+        setMsg(statusEl, "Type a message or pick a photo, video, or GIF.", "error");
+        return;
+      }
+
+      sendBtn.disabled = true;
+      if (selectedChatMediaFile) setMsg(statusEl, "Uploading media...");
+
+      try {
+        let mediaUrl = "";
+        let mediaType = "none";
+
+        if (selectedChatMediaFile) {
+          const uploaded = await uploadToCloudinary(selectedChatMediaFile);
+          mediaUrl = uploaded.url;
+          mediaType = uploaded.mediaType;
+        }
+
+        await addDoc(collection(db, "dm_threads", activeDmId, "messages"), {
+          senderUid: currentUser.uid,
+          senderUsername: currentProfile.username || "student",
+          text,
+          mediaUrl,
+          mediaType,
+          createdAt: serverTimestamp()
+        });
+
+        input.value = "";
+        clearChatAttachment();
+        setMsg(statusEl, "");
+      } catch (err) {
+        setMsg(statusEl, err.message || "Could not send message.", "error");
+      } finally {
+        sendBtn.disabled = false;
+      }
     };
 
     function renderOrbitAndRanks() {
       const myFriends = (currentProfile.friends || []).filter(uid => !allUsersMap[uid]?.isBanned);
       document.getElementById("orbit-count").textContent = myFriends.length;
 
+      const filterText = (document.getElementById("friend-search-input")?.value || "").trim().toLowerCase();
+      const filterHandle = cleanHandle(filterText);
+
+      const matchesFilter = (u) => {
+        if (!filterText) return true;
+        const nameMatch = (u.name || "").toLowerCase().includes(filterText);
+        const handleMatch = (u.username || "").toLowerCase().includes(filterText) ||
+          (filterHandle && cleanHandle(u.username).includes(filterHandle));
+        return nameMatch || handleMatch;
+      };
+
+      const filteredFriends = myFriends.filter(uid => {
+        const u = allUsersMap[uid];
+        return !u || matchesFilter(u);
+      });
+
       const orbitList = document.getElementById("orbit-list");
-      if (!myFriends.length) {
-        orbitList.innerHTML = `<div style="color:var(--muted); font-size:0.82rem; padding:6px 0;">No friends in your Orbit yet. Search a @username above!</div>`;
+      if (!filteredFriends.length) {
+        orbitList.innerHTML = `<div style="color:var(--muted); font-size:0.82rem; padding:6px 0;">${myFriends.length ? "No friends match that filter." : "No friends yet — tap + Add on anyone below!"}</div>`;
       } else {
-        orbitList.innerHTML = myFriends.map(uid => {
+        orbitList.innerHTML = filteredFriends.map(uid => {
           const u = allUsersMap[uid] || { uid, name: "Student", username: "student", aura: "✨ Ready" };
           return `
             <div class="user-row">
@@ -2982,12 +3311,40 @@
                 </div>
               </div>
               <div style="display:flex; gap:6px; flex-shrink:0;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="openDmModal('${u.uid}')">💬 Chat</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openFriendInFullChat('${u.uid}')">💬 Chat</button>
                 <button type="button" class="btn btn-secondary btn-sm" onclick="removeFriend('${u.uid}')">✕</button>
               </div>
             </div>
           `;
         }).join("");
+      }
+
+      const everyoneElse = Object.values(allUsersMap).filter(u =>
+        u.uid !== currentUser?.uid &&
+        !u.isBanned &&
+        !myFriends.includes(u.uid) &&
+        matchesFilter(u)
+      );
+
+      const peopleList = document.getElementById("campus-people-list");
+      if (!everyoneElse.length) {
+        peopleList.innerHTML = `<div style="color:var(--muted); font-size:0.82rem; padding:6px 0;">No other campus members to add right now.</div>`;
+      } else {
+        peopleList.innerHTML = everyoneElse.map(u => `
+          <div class="user-row">
+            <div style="display:flex; align-items:center; gap:10px; cursor:pointer; min-width:0;" onclick="openCreatorProfile('${u.uid}')">
+              ${renderAvatarHtml(u)}
+              <div style="min-width:0;">
+                <div class="author-name-row">
+                  <span style="font-weight:700; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(u.name || "Student")}</span>
+                  ${renderCreatorBadgeHtml(u)}
+                </div>
+                <div class="handle-text">@${escapeHtml(u.username || "student")}</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-accent btn-sm" onclick="addFriendByUid('${u.uid}')">+ Add</button>
+          </div>
+        `).join("");
       }
 
       const sortedUsers = Object.values(allUsersMap)
@@ -3013,6 +3370,7 @@
       `).join("");
     }
 
+    // GUILDS
     window.openCreateGuildModal = function() {
       document.getElementById("create-guild-modal").classList.remove("hidden");
     };
@@ -3207,6 +3565,7 @@
       });
     };
 
+    // PROFILE EDITING & VIEWING
     window.openEditProfile = function() {
       selectedAvatarFile = null;
       pendingRemovePhoto = false;
@@ -3424,7 +3783,7 @@
           </div>
           ${!isMe ? `
             <div style="display:flex; gap:6px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="closeCreatorProfile(); openDmModal('${targetUid}');">💬</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeCreatorProfile(); openFriendInFullChat('${targetUid}');">💬</button>
               <button type="button" class="btn btn-sm ${vibedByMe ? "btn-secondary" : "btn-primary"}" onclick="toggleVibe('${targetUid}')">
                 ${vibedByMe ? "⚡ Vibed" : "⚡ Vibe"}
               </button>
@@ -3705,6 +4064,7 @@
         renderProfileView();
         renderOrbitAndRanks();
         renderCreatorUsersList();
+        if (!document.getElementById("view-chat").classList.contains("hidden")) renderFullChatPage();
         if (activeGuildId) {
           const g = myGuilds.find(x => x.id === activeGuildId);
           if (g) renderGuildMemberChips(g);
@@ -3813,7 +4173,7 @@
           vibes: []
         };
         applyBanGate();
-        document.getElementById("karma-pill").textContent = "Invite Gate Active";
+        document.getElementById("karma-pill").textContent = "Ready";
       }
     });
   </script>
