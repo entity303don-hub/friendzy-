@@ -25,6 +25,7 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -40,7 +41,7 @@
       width: 100%;
       max-width: 480px;
       min-height: 100dvh;
-      background: rgba(9, 11, 16, 0.95);
+      background: rgba(9, 11, 16, 0.96);
       display: flex;
       flex-direction: column;
       position: relative;
@@ -53,8 +54,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(9, 11, 16, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(9, 11, 16, 0.94);
       border-bottom: 1px solid var(--border);
       padding: 11px 14px;
       display: flex;
@@ -110,9 +110,9 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 70;
-      background: linear-gradient(135deg, rgba(25, 31, 48, 0.98), rgba(18, 22, 34, 0.99));
+      background: var(--surface-2);
       border: 1px solid rgba(34, 211, 238, 0.65);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
       color: var(--text);
       padding: 9px 15px;
       border-radius: 999px;
@@ -166,13 +166,13 @@
       left: max(0px, calc(50% - 240px));
       width: min(335px, 88vw);
       height: 100dvh;
-      background: linear-gradient(180deg, #141928 0%, #0d1019 100%);
+      background: #121622;
       border-right: 1px solid var(--border);
       z-index: 45;
       padding: 16px 14px 28px;
       overflow-y: auto;
       transform: translateX(-104%);
-      transition: transform 0.2s ease;
+      transition: transform 0.18s ease;
     }
 
     .left-slot-drawer.open {
@@ -326,7 +326,7 @@
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(22, 27, 42, 0.96), rgba(16, 20, 32, 0.98));
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 15px;
@@ -899,12 +899,11 @@
       text-align: center;
     }
 
-    /* Unified Group + 1-on-1 Chat Studio */
     .group-chat-page {
       display: flex;
       flex-direction: column;
       height: 100%;
-      background: linear-gradient(180deg, rgba(20, 25, 40, 0.98), rgba(12, 15, 24, 0.99));
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       overflow: hidden;
@@ -981,7 +980,7 @@
       gap: 8px;
       padding: 10px 13px;
       border-bottom: 1px solid var(--border);
-      background: rgba(18, 22, 34, 0.9);
+      background: var(--surface);
       flex-shrink: 0;
     }
 
@@ -1007,12 +1006,11 @@
 
     .chat-bubble.unread-msg {
       border-color: rgba(244, 114, 182, 0.65);
-      box-shadow: 0 0 0 1px rgba(244, 114, 182, 0.2);
     }
 
     .chat-bubble.mine {
       align-self: flex-end;
-      background: linear-gradient(135deg, rgba(124, 92, 255, 0.36), rgba(91, 61, 245, 0.32));
+      background: rgba(124, 92, 255, 0.28);
       border-color: rgba(124, 92, 255, 0.55);
     }
 
@@ -1381,7 +1379,7 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: rgba(18, 22, 34, 0.96);
+      background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -1703,7 +1701,7 @@
           <div class="reels-container" id="reels-container"></div>
         </section>
 
-        <!-- 4. ORBIT (FRIENDS + 1-ON-1 CHAT + INDIVIDUAL FRIEND NOTIFICATIONS + RANKS) -->
+        <!-- 4. ORBIT -->
         <section id="view-orbit" class="hidden">
           <div class="tabs">
             <button type="button" class="tab-btn active" id="orbit-sub-friends" onclick="switchOrbitSubTab('friends')">🛰️ Friends &amp; Alerts</button>
@@ -1738,7 +1736,7 @@
           </div>
         </section>
 
-        <!-- 5. PROFILE (VIBES REMOVED) -->
+        <!-- 5. PROFILE -->
         <section id="view-profile" class="hidden">
           <div class="card">
             <div class="profile-top">
@@ -2080,16 +2078,22 @@
     let allUsersMap = {};
     let myGuilds = [];
     let isMuted = false;
+    let activeTab = "feed";
     let activeFeedFilter = "All";
     let feedSearchQuery = "";
     let searchDebounceTimer = null;
+    let renderDebounceTimer = null;
     let activeCommentPostId = null;
+
+    let unsubUsers = null;
+    let unsubPosts = null;
+    let unsubGuilds = null;
     let unsubComments = null;
+    let unsubChatMsgs = null;
 
     let chatMode = "group"; // "group" or "dm"
     let activeGuildId = null;
     let activeDmFriendUid = null;
-    let unsubChatMsgs = null;
     let activeChatMessages = [];
 
     let activeProfileTab = "posts";
@@ -2111,6 +2115,34 @@
     const bannedView = document.getElementById("banned-view");
     const bottomNav = document.getElementById("bottom-nav");
     const authMsg = document.getElementById("auth-msg");
+
+    function cleanupFirestoreListeners() {
+      [unsubUsers, unsubPosts, unsubGuilds, unsubComments, unsubChatMsgs].forEach(fn => {
+        if (typeof fn === "function") {
+          try { fn(); } catch (_) {}
+        }
+      });
+      unsubUsers = null;
+      unsubPosts = null;
+      unsubGuilds = null;
+      unsubComments = null;
+      unsubChatMsgs = null;
+      initialSnapshotDone = false;
+    }
+
+    function scheduleActiveViewRender() {
+      clearTimeout(renderDebounceTimer);
+      renderDebounceTimer = setTimeout(() => {
+        renderPulseStrip();
+        if (activeTab === "feed") renderFeed();
+        else if (activeTab === "orbit") renderOrbitAndRanks();
+        else if (activeTab === "profile") renderProfileView();
+        else if (activeTab === "chat") {
+          updateActiveChatHeaderUI();
+          renderChatInfoDrawer();
+        } else if (activeTab === "reels") renderReels();
+      }, 90);
+    }
 
     function isCreatorAccount(userObj = {}) {
       const email = (userObj.email || currentUser?.email || "").trim().toLowerCase();
@@ -2417,7 +2449,7 @@
       toast.textContent = text;
       toast.classList.remove("hidden");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toast.classList.add("hidden"), 4200);
+      showToast._t = setTimeout(() => toast.classList.add("hidden"), 3800);
     }
 
     function maybeTriggerBrowserNotification(title, body) {
@@ -2519,7 +2551,7 @@
     function renderAvatarHtml(userObj = {}, fallbackName = "S") {
       const initial = (userObj.name || userObj.username || fallbackName || "S")[0].toUpperCase();
       if (userObj.avatarUrl) {
-        return `<div class="avatar"><img src="${escapeHtml(userObj.avatarUrl)}" alt="Avatar" /></div>`;
+        return `<div class="avatar"><img src="${escapeHtml(userObj.avatarUrl)}" loading="lazy" alt="Avatar" /></div>`;
       }
       return `<div class="avatar">${escapeHtml(initial)}</div>`;
     }
@@ -2609,7 +2641,7 @@
 
     function renderCreatorUsersList() {
       const container = document.getElementById("creator-users-list");
-      if (!container) return;
+      if (!container || document.getElementById("creator-modal-panel").classList.contains("hidden")) return;
       const list = Object.values(allUsersMap);
       container.innerHTML = list.map(u => {
         const isCreator = isCreatorAccount(u);
@@ -2724,17 +2756,19 @@
       stopBackgroundMusic(false);
       toggleLeftSlot(false);
       closeCreatorModal();
+      cleanupFirestoreListeners();
       await signOut(auth);
     };
 
     function updateLeftSlotVisibility() {
       const slotTab = document.getElementById("left-slot-tab");
-      const isFeedActive = Boolean(currentUser) && !currentProfile.isBanned && !document.getElementById("view-feed").classList.contains("hidden");
+      const isFeedActive = Boolean(currentUser) && !currentProfile.isBanned && activeTab === "feed";
       slotTab.classList.toggle("hidden", !isFeedActive);
       if (!isFeedActive) toggleLeftSlot(false);
     }
 
     window.switchAppTab = function(tabName, el) {
+      activeTab = tabName;
       document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
       if (el) el.classList.add("active");
 
@@ -2751,8 +2785,12 @@
       if (tabName === "reels") {
         if (musicState.playing) stopBackgroundMusic(true);
         renderReels();
-      } else if (musicState.playing) {
-        startBackgroundMusic();
+      } else {
+        if (unsubChatMsgs && tabName !== "chat") {
+          unsubChatMsgs();
+          unsubChatMsgs = null;
+        }
+        if (musicState.playing) startBackgroundMusic();
       }
 
       if (tabName === "chat") renderChatPage();
@@ -2779,7 +2817,7 @@
       searchDebounceTimer = setTimeout(() => {
         feedSearchQuery = (val || "").trim().toLowerCase();
         renderFeed();
-      }, 120);
+      }, 140);
     };
 
     window.clearFeedSearch = function() {
@@ -2865,7 +2903,7 @@
       const cw = swapped ? img.naturalHeight : img.naturalWidth;
       const ch = swapped ? img.naturalWidth : img.naturalHeight;
       const canvas = document.createElement("canvas");
-      canvas.width = Math.min(cw, 1920);
+      canvas.width = Math.min(cw, 1600);
       const scale = canvas.width / cw;
       canvas.height = Math.round(ch * scale);
 
@@ -2880,7 +2918,7 @@
       ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
 
       return await new Promise((resolve) => {
-        canvas.toBlob((blob) => resolve(blob || file), "image/jpeg", 0.9);
+        canvas.toBlob((blob) => resolve(blob || file), "image/jpeg", 0.88);
       });
     }
 
@@ -3062,7 +3100,7 @@
             </button>
           ` : ""}
           ${creatorModeActive && !isMine && !targetIsCreator ? `
-            <button type="button" class="menu-action-item danger" onclick="closePostMenu(); toggleBanUser('${post.uid}', ${Boolean(author.isBanned)}).then(() => openCreatorModal());">
+            <button type="button" class="menu-action-item danger" onclick="closePostMenu(); window.toggleBanUser('${post.uid}', ${Boolean(author.isBanned)}).then(() => openCreatorModal());">
               <span>🚫 ${author.isBanned ? "Unban Author ID" : "Ban Author ID"}</span>
               <span>Creator</span>
             </button>
@@ -3130,6 +3168,7 @@
 
     function renderPulseStrip() {
       const strip = document.getElementById("pulse-strip");
+      if (!strip) return;
       const now = Date.now();
       const dayMs = 86400000;
       const activeUsers = Object.values(allUsersMap).filter(u =>
@@ -3372,6 +3411,7 @@
       document.getElementById("mode-btn-group").classList.toggle("active", chatMode === "group");
       document.getElementById("mode-btn-dm").classList.toggle("active", chatMode === "dm");
       document.getElementById("group-info-drawer").classList.add("hidden");
+      setMsg(document.getElementById("chat-status-msg"), "");
       renderChatPage();
     };
 
@@ -3548,6 +3588,7 @@
       chatMode = "group";
       activeGuildId = guildId;
       document.getElementById("group-info-drawer").classList.add("hidden");
+      setMsg(document.getElementById("chat-status-msg"), "");
       renderChatSwitcherBar();
     };
 
@@ -3555,6 +3596,7 @@
       chatMode = "dm";
       activeDmFriendUid = friendUid;
       document.getElementById("group-info-drawer").classList.add("hidden");
+      setMsg(document.getElementById("chat-status-msg"), "");
       renderChatSwitcherBar();
     };
 
@@ -3580,29 +3622,37 @@
       const q = query(colRef, orderBy("createdAt", "asc"), limit(120));
       const streamScope = chatMode === "dm" ? `dm_${getDirectChatId(currentUser.uid, activeDmFriendUid)}` : `guild_${activeGuildId}`;
 
-      unsubChatMsgs = onSnapshot(q, (snap) => {
-        const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      unsubChatMsgs = onSnapshot(
+        q,
+        (snap) => {
+          const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
 
-        if (initialSnapshotDone && chatMode === "group" && activeGuildId) {
-          const notifiedGroups = currentProfile.notifiedGroups || [];
-          if (notifiedGroups.includes(activeGuildId)) {
-            msgs.forEach(m => {
-              const key = `${streamScope}_${m.id}`;
-              if (m.senderUid !== currentUser.uid && !seenMsgKeys.has(key)) {
-                seenMsgKeys.add(key);
-                const g = myGuilds.find(x => x.id === activeGuildId);
-                const label = `💬 @${m.senderUsername || "member"} in ${g?.name || "Group"}`;
-                showToast(label);
-                maybeTriggerBrowserNotification(label, m.text || "Sent media");
-              }
-            });
+          if (initialSnapshotDone && chatMode === "group" && activeGuildId) {
+            const notifiedGroups = currentProfile.notifiedGroups || [];
+            if (notifiedGroups.includes(activeGuildId)) {
+              msgs.forEach(m => {
+                const key = `${streamScope}_${m.id}`;
+                if (m.senderUid !== currentUser.uid && !seenMsgKeys.has(key)) {
+                  seenMsgKeys.add(key);
+                  const g = myGuilds.find(x => x.id === activeGuildId);
+                  const label = `💬 @${m.senderUsername || "member"} in ${g?.name || "Group"}`;
+                  showToast(label);
+                  maybeTriggerBrowserNotification(label, m.text || "Sent media");
+                }
+              });
+            }
           }
-        }
-        msgs.forEach(m => seenMsgKeys.add(`${streamScope}_${m.id}`));
+          msgs.forEach(m => seenMsgKeys.add(`${streamScope}_${m.id}`));
 
-        activeChatMessages = msgs;
-        renderChatMessagesList();
-      });
+          activeChatMessages = msgs;
+          renderChatMessagesList();
+        },
+        (err) => {
+          stream.innerHTML = `<div style="color:#fda4af; font-size:0.82rem; text-align:center; margin:auto 0; padding:18px;">
+            Could not load chat: ${escapeHtml(err.message || "Permission denied. Check Firestore Rules.")}
+          </div>`;
+        }
+      );
     }
 
     function renderChatMessagesList() {
@@ -3667,6 +3717,7 @@
           </div>
         `;
       }).join("");
+      stream.scrollTop = stream.scrollHeight;
     }
 
     window.markSingleMessageSeen = async function(msgId) {
@@ -3743,12 +3794,12 @@
     window.sendChatMessage = async function(e) {
       e.preventDefault();
       const colRef = getCurrentChatCollectionRef();
+      const statusEl = document.getElementById("chat-status-msg");
       if (!currentUser || !colRef) {
-        return setMsg(document.getElementById("chat-status-msg"), "Select a group or friend first.", "error");
+        return setMsg(statusEl, "Select a group or friend first.", "error");
       }
 
       const input = document.getElementById("group-chat-input");
-      const statusEl = document.getElementById("chat-status-msg");
       const sendBtn = document.getElementById("group-send-btn");
       const text = input.value.trim();
 
@@ -3757,7 +3808,7 @@
       }
 
       sendBtn.disabled = true;
-      if (selectedChatMediaFile) setMsg(statusEl, "Uploading media...");
+      setMsg(statusEl, selectedChatMediaFile ? "Uploading media..." : "Sending...");
 
       try {
         let mediaUrl = "";
@@ -4045,7 +4096,7 @@
               <button type="button" class="btn btn-primary btn-sm" onclick="closeCreatorProfile(); openDirectChatWithFriend('${targetUid}');">💬 DM</button>
               <button type="button" class="btn btn-sm ${alertOn ? "btn-accent" : "btn-secondary"}" onclick="toggleFriendNotification('${targetUid}'); openCreatorProfile('${targetUid}')">${alertOn ? "🔔" : "🔕"}</button>
               ${creatorModeActive && !targetIsCreator ? `
-                <button type="button" class="btn btn-sm ${user.isBanned ? "btn-accent" : "btn-danger"}" onclick="toggleBanUser('${targetUid}', ${Boolean(user.isBanned)}).then(() => openCreatorProfile('${targetUid}'))">${user.isBanned ? "Unban" : "Ban"}</button>
+                <button type="button" class="btn btn-sm ${user.isBanned ? "btn-accent" : "btn-danger"}" onclick="window.toggleBanUser('${targetUid}', ${Boolean(user.isBanned)}).then(() => openCreatorProfile('${targetUid}'))">${user.isBanned ? "Unban" : "Ban"}</button>
               ` : ""}
             </div>
           ` : `<button type="button" class="btn btn-secondary btn-sm" onclick="closeCreatorProfile(); openEditProfile();">✏️ Edit</button>`}
@@ -4085,6 +4136,7 @@
 
     function renderFeed() {
       const list = document.getElementById("feed-list");
+      if (!list) return;
       const visiblePosts = allPosts.filter(p => {
         const author = allUsersMap[p.uid];
         if (author?.isBanned && !isCreatorAccount(currentProfile)) return false;
@@ -4252,7 +4304,9 @@
     }
 
     function listenToLiveData(uid) {
-      onSnapshot(collection(db, "users"), (snap) => {
+      cleanupFirestoreListeners();
+
+      unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
         const map = {};
         snap.docs.forEach(d => { map[d.id] = { uid: d.id, ...d.data() }; });
         allUsersMap = map;
@@ -4261,20 +4315,12 @@
           document.getElementById("karma-pill").textContent = `⚡ ${currentProfile.karma ?? 0} Karma`;
           applyBanGate();
         }
-        renderPulseStrip();
-        renderFeed();
-        renderProfileView();
-        renderOrbitAndRanks();
         renderCreatorUsersList();
-        if (!document.getElementById("view-chat").classList.contains("hidden")) {
-          updateActiveChatHeaderUI();
-          renderChatInfoDrawer();
-        }
-        if (!document.getElementById("view-reels").classList.contains("hidden")) renderReels();
+        scheduleActiveViewRender();
       });
 
-      const postsQ = query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(50));
-      onSnapshot(postsQ, (snap) => {
+      const postsQ = query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(40));
+      unsubPosts = onSnapshot(postsQ, (snap) => {
         const nextPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         if (initialSnapshotDone) {
           const notifiedFriends = currentProfile.notifiedFriends || [];
@@ -4291,15 +4337,15 @@
         initialSnapshotDone = true;
 
         allPosts = nextPosts;
-        renderFeed();
-        renderProfileGrid();
-        if (!document.getElementById("view-reels").classList.contains("hidden")) renderReels();
+        if (activeTab === "feed") renderFeed();
+        if (activeTab === "profile") renderProfileGrid();
+        if (activeTab === "reels") renderReels();
       });
 
       const guildsQ = query(collection(db, "guilds"), where("members", "array-contains", uid));
-      onSnapshot(guildsQ, (snap) => {
+      unsubGuilds = onSnapshot(guildsQ, (snap) => {
         myGuilds = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        if (!document.getElementById("view-chat").classList.contains("hidden")) {
+        if (activeTab === "chat" && chatMode === "group") {
           renderChatPage();
         }
       });
@@ -4359,6 +4405,7 @@
         applyBanGate();
         listenToLiveData(user.uid);
       } else {
+        cleanupFirestoreListeners();
         applyBanGate();
         document.getElementById("karma-pill").textContent = "Ready";
       }
