@@ -899,7 +899,7 @@
       text-align: center;
     }
 
-    /* Group Chat Studio */
+    /* Unified Group + 1-on-1 Chat Studio */
     .group-chat-page {
       display: flex;
       flex-direction: column;
@@ -908,6 +908,32 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       overflow: hidden;
+    }
+
+    .chat-mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 8px 10px 0;
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .chat-mode-btn {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chat-mode-btn.active {
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.35), rgba(34, 211, 238, 0.22));
+      border-color: var(--accent-2);
+      color: #fff;
     }
 
     .group-bar {
@@ -1457,7 +1483,7 @@
         <div class="slot-title"><span>⚡ Quick Campus Controls</span></div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
           <button type="button" class="btn btn-secondary btn-sm" onclick="toggleLeftSlot(false); openPulseModal();">✨ 24h Status</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleLeftSlot(false); jumpToGroupsTab();">👥 Groups</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleLeftSlot(false); jumpToChatsTab('group');">👥 Groups &amp; DMs</button>
         </div>
       </div>
     </aside>
@@ -1603,9 +1629,14 @@
           <div id="feed-list"></div>
         </section>
 
-        <!-- 2. CHAT AREA (GROUPS ONLY) -->
+        <!-- 2. CHAT AREA (BOTH GROUPS AND 1-ON-1 FRIEND DMs) -->
         <section id="view-chat" class="hidden" style="height:100%;">
           <div class="group-chat-page">
+            <div class="chat-mode-bar">
+              <button type="button" class="chat-mode-btn active" id="mode-btn-group" onclick="switchChatMode('group')">👥 Groups</button>
+              <button type="button" class="chat-mode-btn" id="mode-btn-dm" onclick="switchChatMode('dm')">💬 Friends (1-on-1)</button>
+            </div>
+
             <div class="group-bar" id="group-switcher-bar"></div>
 
             <div class="group-header">
@@ -1613,32 +1644,34 @@
                 <div class="guild-icon-box" id="active-group-icon">👥</div>
                 <div style="min-width:0;">
                   <div style="font-weight:800; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="active-group-name">Select or Create a Group</div>
-                  <div style="font-size:0.72rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="active-group-meta">Group chatting space</div>
+                  <div style="font-size:0.72rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="active-group-meta">Group &amp; 1-on-1 chatting space</div>
                 </div>
               </div>
               <div style="display:flex; gap:5px; flex-shrink:0;">
-                <button type="button" class="btn btn-secondary btn-sm hidden" id="group-notif-btn" title="Group Notifications" onclick="toggleActiveGroupNotif()">🔔</button>
+                <button type="button" class="btn btn-secondary btn-sm hidden" id="group-notif-btn" title="Notifications" onclick="toggleActiveChatNotif()">🔔</button>
                 <button type="button" class="btn btn-secondary btn-sm hidden" id="group-members-toggle-btn" onclick="toggleGroupInfoDrawer()">Info</button>
-                <button type="button" class="btn btn-accent btn-sm" onclick="openCreateGuildModal()">+ Group</button>
+                <button type="button" class="btn btn-accent btn-sm" id="new-group-header-btn" onclick="openCreateGuildModal()">+ Group</button>
               </div>
             </div>
 
             <div id="group-info-drawer" class="hidden" style="padding:10px 13px; background:var(--surface-2); border-bottom:1px solid var(--border); flex-shrink:0;">
-              <div style="display:flex; gap:7px; margin-bottom:8px;">
-                <input id="group-add-member-input" type="text" placeholder="Add member by @username" style="padding:7px 10px; font-size:0.8rem;" />
-                <button type="button" class="btn btn-accent btn-sm" onclick="addMemberToActiveGroup()">Add</button>
+              <div id="group-manage-controls">
+                <div style="display:flex; gap:7px; margin-bottom:8px;">
+                  <input id="group-add-member-input" type="text" placeholder="Add member by @username" style="padding:7px 10px; font-size:0.8rem;" />
+                  <button type="button" class="btn btn-accent btn-sm" onclick="addMemberToActiveGroup()">Add</button>
+                </div>
+                <div id="group-member-msg" class="msg" style="margin-top:0; margin-bottom:6px;"></div>
+                <div id="group-member-chips" class="member-chip-list"></div>
               </div>
-              <div id="group-member-msg" class="msg" style="margin-top:0; margin-bottom:6px;"></div>
-              <div id="group-member-chips" class="member-chip-list"></div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <button type="button" class="btn btn-secondary btn-sm" id="mark-all-seen-btn" onclick="markAllActiveGroupSeen()">✓ Mark All Seen</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="mark-all-seen-btn" onclick="markAllActiveChatSeen()">✓ Mark All Seen</button>
                 <button type="button" class="btn btn-danger btn-sm" id="group-leave-btn" onclick="leaveOrDeleteActiveGroup()">Leave Group</button>
               </div>
             </div>
 
             <div class="group-stream" id="group-chat-stream">
               <div style="color:var(--muted); font-size:0.85rem; text-align:center; margin:auto 0; padding:24px;">
-                Create or pick a <strong>Group</strong> above to start chatting, share photos/videos/GIFs, and manage seen/unseen messages.
+                Pick a <strong>Group</strong> or switch to <strong>💬 Friends (1-on-1)</strong> to chat individually with a friend.
               </div>
             </div>
 
@@ -1653,12 +1686,12 @@
               <button type="button" class="btn btn-danger btn-sm" onclick="clearChatAttachment()">✕</button>
             </div>
 
-            <form class="group-composer" onsubmit="sendGroupChatMessage(event)">
+            <form class="group-composer" onsubmit="sendChatMessage(event)">
               <label class="file-label" for="chat-media-input" title="Send Photo, Video, or GIF" style="padding:8px 10px; flex-shrink:0;">
                 <span>📎</span>
               </label>
               <input id="chat-media-input" type="file" accept="image/*,video/*,.gif" class="hidden" onchange="handleChatMediaSelect(event)" />
-              <input id="group-chat-input" type="text" placeholder="Message group..." style="padding:9px 11px; font-size:0.86rem;" />
+              <input id="group-chat-input" type="text" placeholder="Write a message..." style="padding:9px 11px; font-size:0.86rem;" />
               <button type="submit" class="btn btn-primary btn-sm" id="group-send-btn" style="flex-shrink:0;">Send</button>
             </form>
             <div id="chat-status-msg" class="msg" style="margin:0; padding:0 12px 7px;"></div>
@@ -1670,7 +1703,7 @@
           <div class="reels-container" id="reels-container"></div>
         </section>
 
-        <!-- 4. ORBIT (FRIENDS + INDIVIDUAL FRIEND NOTIFICATIONS + RANKS) -->
+        <!-- 4. ORBIT (FRIENDS + 1-ON-1 CHAT + INDIVIDUAL FRIEND NOTIFICATIONS + RANKS) -->
         <section id="view-orbit" class="hidden">
           <div class="tabs">
             <button type="button" class="tab-btn active" id="orbit-sub-friends" onclick="switchOrbitSubTab('friends')">🛰️ Friends &amp; Alerts</button>
@@ -1678,9 +1711,9 @@
           </div>
 
           <div id="orbit-pane-friends" class="card">
-            <h2 style="font-size:1.06rem; margin-bottom:4px;">🛰️ Friends &amp; Individual Notifications</h2>
+            <h2 style="font-size:1.06rem; margin-bottom:4px;">🛰️ Friends, DMs &amp; Notifications</h2>
             <p style="color:var(--muted); font-size:0.8rem; margin-bottom:10px;">
-              Tap <strong>+ Add</strong> to add friends, and tap <strong>🔔 / 🔕</strong> per friend to get notified when they post.
+              Tap <strong>💬 DM</strong> to chat 1-on-1 with a friend, or <strong>🔔 / 🔕</strong> for post alerts.
             </p>
             <div style="display:flex; gap:8px;">
               <input id="friend-search-input" type="text" placeholder="Filter by name or @username..." oninput="renderOrbitAndRanks()" />
@@ -1947,7 +1980,7 @@
         <span>📰</span><span>Feed</span>
       </button>
       <button type="button" class="nav-item" onclick="switchAppTab('chat', this)">
-        <span>👥</span><span>Groups</span>
+        <span>👥</span><span>Chats</span>
       </button>
       <button type="button" class="nav-item" onclick="switchAppTab('reels', this)">
         <span>🎬</span><span>Reels</span>
@@ -2052,12 +2085,16 @@
     let searchDebounceTimer = null;
     let activeCommentPostId = null;
     let unsubComments = null;
+
+    let chatMode = "group"; // "group" or "dm"
     let activeGuildId = null;
-    let unsubGuildMsgs = null;
-    let activeGuildMessages = [];
+    let activeDmFriendUid = null;
+    let unsubChatMsgs = null;
+    let activeChatMessages = [];
+
     let activeProfileTab = "posts";
     let seenPostIds = new Set();
-    let seenGuildMsgKeys = new Set();
+    let seenMsgKeys = new Set();
     let initialSnapshotDone = false;
 
     let mediaEditState = {
@@ -2369,7 +2406,8 @@
       backdrop.classList.toggle("hidden", !shouldOpen);
     };
 
-    window.jumpToGroupsTab = function() {
+    window.jumpToChatsTab = function(mode = "group") {
+      chatMode = mode;
       const chatNav = document.querySelectorAll(".nav-item")[1];
       switchAppTab("chat", chatNav);
     };
@@ -2399,20 +2437,28 @@
       await updateDoc(doc(db, "users", currentUser.uid), {
         notifiedFriends: enabled ? arrayRemove(targetUid) : arrayUnion(targetUid)
       });
+      if (chatMode === "dm" && activeDmFriendUid === targetUid) {
+        updateActiveChatHeaderUI();
+      }
       showToast(enabled ? "🔕 Post alerts off for this friend" : "🔔 Post alerts on for this friend");
     };
 
-    window.toggleActiveGroupNotif = async function() {
-      if (!currentUser || !activeGuildId) return;
+    window.toggleActiveChatNotif = async function() {
+      if (!currentUser) return;
       if ("Notification" in window && Notification.permission === "default") {
         Notification.requestPermission().catch(() => {});
       }
+      if (chatMode === "dm" && activeDmFriendUid) {
+        await toggleFriendNotification(activeDmFriendUid);
+        return;
+      }
+      if (!activeGuildId) return;
       const list = currentProfile.notifiedGroups || [];
       const enabled = list.includes(activeGuildId);
       await updateDoc(doc(db, "users", currentUser.uid), {
         notifiedGroups: enabled ? arrayRemove(activeGuildId) : arrayUnion(activeGuildId)
       });
-      updateActiveGroupHeaderUI();
+      updateActiveChatHeaderUI();
       showToast(enabled ? "🔕 Group notifications muted" : "🔔 Group notifications enabled");
     };
 
@@ -2709,7 +2755,7 @@
         startBackgroundMusic();
       }
 
-      if (tabName === "chat") renderGroupChatPage();
+      if (tabName === "chat") renderChatPage();
       if (tabName === "profile") renderProfileView();
       if (tabName === "orbit") renderOrbitAndRanks();
     };
@@ -3009,6 +3055,12 @@
             <span>🪪 View @${escapeHtml(author.username || "student")}'s Card</span>
             <span>›</span>
           </button>
+          ${!isMine ? `
+            <button type="button" class="menu-action-item" onclick="closePostMenu(); openDirectChatWithFriend('${post.uid}');">
+              <span>💬 Message @${escapeHtml(author.username || "student")}</span>
+              <span>1-on-1</span>
+            </button>
+          ` : ""}
           ${creatorModeActive && !isMine && !targetIsCreator ? `
             <button type="button" class="menu-action-item danger" onclick="closePostMenu(); toggleBanUser('${post.uid}', ${Boolean(author.isBanned)}).then(() => openCreatorModal());">
               <span>🚫 ${author.isBanned ? "Unban Author ID" : "Ban Author ID"}</span>
@@ -3244,6 +3296,7 @@
                 </div>
               </div>
               <div style="display:flex; gap:5px; flex-shrink:0;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openDirectChatWithFriend('${u.uid}')">💬 DM</button>
                 <button type="button" class="btn btn-sm ${alertOn ? "btn-accent" : "btn-secondary"}" title="Toggle post notifications for this friend" onclick="toggleFriendNotification('${u.uid}')">
                   ${alertOn ? "🔔" : "🔕"}
                 </button>
@@ -3270,7 +3323,10 @@
                 <div class="handle-text">@${escapeHtml(u.username || "student")}</div>
               </div>
             </div>
-            <button type="button" class="btn btn-accent btn-sm" onclick="addFriendByUid('${u.uid}')">+ Add</button>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openDirectChatWithFriend('${u.uid}')">💬 DM</button>
+              <button type="button" class="btn btn-accent btn-sm" onclick="addFriendByUid('${u.uid}')">+ Add</button>
+            </div>
           </div>
         `).join("")
         : `<div style="color:var(--muted); font-size:0.82rem; padding:6px 0;">No other members to add right now.</div>`;
@@ -3297,6 +3353,37 @@
         </div>
       `).join("");
     }
+
+    function getDirectChatId(uidA, uidB) {
+      return [uidA, uidB].sort().join("_");
+    }
+
+    function getCurrentChatCollectionRef() {
+      if (chatMode === "dm") {
+        if (!activeDmFriendUid || !currentUser) return null;
+        return collection(db, "directChats", getDirectChatId(currentUser.uid, activeDmFriendUid), "messages");
+      }
+      if (!activeGuildId) return null;
+      return collection(db, "guilds", activeGuildId, "messages");
+    }
+
+    window.switchChatMode = function(mode) {
+      chatMode = mode === "dm" ? "dm" : "group";
+      document.getElementById("mode-btn-group").classList.toggle("active", chatMode === "group");
+      document.getElementById("mode-btn-dm").classList.toggle("active", chatMode === "dm");
+      document.getElementById("group-info-drawer").classList.add("hidden");
+      renderChatPage();
+    };
+
+    window.openDirectChatWithFriend = function(friendUid) {
+      if (!currentUser || !friendUid || friendUid === currentUser.uid) return;
+      chatMode = "dm";
+      activeDmFriendUid = friendUid;
+      document.getElementById("mode-btn-group").classList.toggle("active", false);
+      document.getElementById("mode-btn-dm").classList.toggle("active", true);
+      const chatNav = document.querySelectorAll(".nav-item")[1];
+      switchAppTab("chat", chatNav);
+    };
 
     window.openCreateGuildModal = function() {
       document.getElementById("create-guild-modal").classList.remove("hidden");
@@ -3338,16 +3425,41 @@
       document.getElementById("guild-desc").value = "";
       document.getElementById("guild-initial-members").value = "";
       closeCreateGuildModal();
+      chatMode = "group";
       activeGuildId = guildRef.id;
-      jumpToGroupsTab();
-      renderGroupChatPage();
+      jumpToChatsTab("group");
+      renderChatPage();
     };
 
-    function updateActiveGroupHeaderUI() {
-      const guild = myGuilds.find(g => g.id === activeGuildId);
+    function updateActiveChatHeaderUI() {
       const notifBtn = document.getElementById("group-notif-btn");
       const infoBtn = document.getElementById("group-members-toggle-btn");
+      const newGroupBtn = document.getElementById("new-group-header-btn");
 
+      if (chatMode === "dm") {
+        newGroupBtn.classList.add("hidden");
+        const friend = activeDmFriendUid ? allUsersMap[activeDmFriendUid] : null;
+        if (!friend) {
+          document.getElementById("active-group-icon").textContent = "💬";
+          document.getElementById("active-group-name").textContent = "Pick a Friend for 1-on-1 Chat";
+          document.getElementById("active-group-meta").textContent = "Select a friend above or from Orbit";
+          notifBtn.classList.add("hidden");
+          infoBtn.classList.add("hidden");
+          return;
+        }
+        document.getElementById("active-group-icon").textContent = "💬";
+        document.getElementById("active-group-name").textContent = friend.name || "Friend";
+        document.getElementById("active-group-meta").textContent = `@${friend.username || "friend"} · Private 1-on-1 Chat`;
+        notifBtn.classList.remove("hidden");
+        infoBtn.classList.remove("hidden");
+        const isAlertOn = (currentProfile.notifiedFriends || []).includes(activeDmFriendUid);
+        notifBtn.textContent = isAlertOn ? "🔔" : "🔕";
+        notifBtn.className = `btn btn-sm ${isAlertOn ? "btn-accent" : "btn-secondary"}`;
+        return;
+      }
+
+      newGroupBtn.classList.remove("hidden");
+      const guild = myGuilds.find(g => g.id === activeGuildId);
       if (!guild) {
         document.getElementById("active-group-icon").textContent = "👥";
         document.getElementById("active-group-name").textContent = "Select or Create a Group";
@@ -3369,13 +3481,48 @@
       notifBtn.className = `btn btn-sm ${isAlertOn ? "btn-accent" : "btn-secondary"}`;
     }
 
-    function renderGroupSwitcherBar() {
+    function renderChatSwitcherBar() {
       const bar = document.getElementById("group-switcher-bar");
+
+      if (chatMode === "dm") {
+        const friendUids = Array.from(new Set([
+          ...(currentProfile.friends || []),
+          ...(activeDmFriendUid ? [activeDmFriendUid] : [])
+        ])).filter(uid => uid && uid !== currentUser?.uid && !allUsersMap[uid]?.isBanned);
+
+        if (!friendUids.length) {
+          activeDmFriendUid = null;
+          bar.innerHTML = `<button type="button" class="group-chip active" onclick="switchAppTab('orbit', document.querySelectorAll('.nav-item')[3])">+ Add friends in Orbit to DM</button>`;
+          updateActiveChatHeaderUI();
+          subscribeToChatStream();
+          return;
+        }
+
+        if (!activeDmFriendUid || !friendUids.includes(activeDmFriendUid)) {
+          activeDmFriendUid = friendUids[0];
+        }
+
+        bar.innerHTML = friendUids.map(uid => {
+          const u = allUsersMap[uid] || { name: "Friend", username: "friend" };
+          const active = uid === activeDmFriendUid;
+          return `
+            <button type="button" class="group-chip ${active ? "active" : ""}" onclick="selectDmFriend('${uid}')">
+              <span>💬</span>
+              <span>${escapeHtml(u.name || u.username || "Friend")}</span>
+            </button>
+          `;
+        }).join("");
+
+        updateActiveChatHeaderUI();
+        subscribeToChatStream();
+        return;
+      }
+
       if (!myGuilds.length) {
         activeGuildId = null;
         bar.innerHTML = `<button type="button" class="group-chip active" onclick="openCreateGuildModal()">+ Create your first group</button>`;
-        updateActiveGroupHeaderUI();
-        subscribeToGroupStream(null);
+        updateActiveChatHeaderUI();
+        subscribeToChatStream();
         return;
       }
 
@@ -3393,43 +3540,57 @@
         `;
       }).join("");
 
-      updateActiveGroupHeaderUI();
-      subscribeToGroupStream(activeGuildId);
+      updateActiveChatHeaderUI();
+      subscribeToChatStream();
     }
 
     window.selectActiveGroup = function(guildId) {
+      chatMode = "group";
       activeGuildId = guildId;
       document.getElementById("group-info-drawer").classList.add("hidden");
-      renderGroupSwitcherBar();
+      renderChatSwitcherBar();
     };
 
-    function subscribeToGroupStream(guildId) {
-      const stream = document.getElementById("group-chat-stream");
-      if (unsubGuildMsgs) {
-        unsubGuildMsgs();
-        unsubGuildMsgs = null;
-      }
-      activeGuildMessages = [];
+    window.selectDmFriend = function(friendUid) {
+      chatMode = "dm";
+      activeDmFriendUid = friendUid;
+      document.getElementById("group-info-drawer").classList.add("hidden");
+      renderChatSwitcherBar();
+    };
 
-      if (!currentUser || !guildId) {
-        stream.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; margin:auto 0; padding:24px;">Tap <strong>+ Group</strong> above to create a group chat.</div>`;
+    function subscribeToChatStream() {
+      const stream = document.getElementById("group-chat-stream");
+      if (unsubChatMsgs) {
+        unsubChatMsgs();
+        unsubChatMsgs = null;
+      }
+      activeChatMessages = [];
+
+      const colRef = getCurrentChatCollectionRef();
+      if (!currentUser || !colRef) {
+        stream.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; margin:auto 0; padding:24px;">${
+          chatMode === "dm"
+            ? "Select or add a friend to start a private 1-on-1 chat."
+            : "Tap <strong>+ Group</strong> above to create a group chat."
+        }</div>`;
         return;
       }
 
-      stream.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; margin:auto 0;">Loading group messages...</div>`;
-      const q = query(collection(db, "guilds", guildId, "messages"), orderBy("createdAt", "asc"), limit(120));
+      stream.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; margin:auto 0;">Loading messages...</div>`;
+      const q = query(colRef, orderBy("createdAt", "asc"), limit(120));
+      const streamScope = chatMode === "dm" ? `dm_${getDirectChatId(currentUser.uid, activeDmFriendUid)}` : `guild_${activeGuildId}`;
 
-      unsubGuildMsgs = onSnapshot(q, (snap) => {
+      unsubChatMsgs = onSnapshot(q, (snap) => {
         const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
 
-        if (initialSnapshotDone) {
+        if (initialSnapshotDone && chatMode === "group" && activeGuildId) {
           const notifiedGroups = currentProfile.notifiedGroups || [];
-          if (notifiedGroups.includes(guildId)) {
+          if (notifiedGroups.includes(activeGuildId)) {
             msgs.forEach(m => {
-              const key = `${guildId}_${m.id}`;
-              if (m.senderUid !== currentUser.uid && !seenGuildMsgKeys.has(key)) {
-                seenGuildMsgKeys.add(key);
-                const g = myGuilds.find(x => x.id === guildId);
+              const key = `${streamScope}_${m.id}`;
+              if (m.senderUid !== currentUser.uid && !seenMsgKeys.has(key)) {
+                seenMsgKeys.add(key);
+                const g = myGuilds.find(x => x.id === activeGuildId);
                 const label = `💬 @${m.senderUsername || "member"} in ${g?.name || "Group"}`;
                 showToast(label);
                 maybeTriggerBrowserNotification(label, m.text || "Sent media");
@@ -3437,21 +3598,23 @@
             });
           }
         }
-        msgs.forEach(m => seenGuildMsgKeys.add(`${guildId}_${m.id}`));
+        msgs.forEach(m => seenMsgKeys.add(`${streamScope}_${m.id}`));
 
-        activeGuildMessages = msgs;
-        renderGroupMessagesList();
+        activeChatMessages = msgs;
+        renderChatMessagesList();
       });
     }
 
-    function renderGroupMessagesList() {
+    function renderChatMessagesList() {
       const stream = document.getElementById("group-chat-stream");
-      if (!activeGuildMessages.length) {
-        stream.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; margin:auto 0; padding:24px;">No messages yet. Send a message, photo, video, or GIF!</div>`;
+      if (!activeChatMessages.length) {
+        stream.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; margin:auto 0; padding:24px;">${
+          chatMode === "dm" ? "Say hi in your 1-on-1 chat!" : "No messages yet. Send a message, photo, video, or GIF!"
+        }</div>`;
         return;
       }
 
-      stream.innerHTML = activeGuildMessages.map(m => {
+      stream.innerHTML = activeChatMessages.map(m => {
         const isMine = m.senderUid === currentUser.uid;
         const seenBy = Array.isArray(m.seenBy) ? m.seenBy : [];
         const isSeenByMe = isMine || seenBy.includes(currentUser.uid);
@@ -3479,7 +3642,7 @@
         }
 
         const seenStatusText = isMine
-          ? (seenBy.filter(u => u !== currentUser.uid).length > 0 ? `✓✓ Seen (${seenBy.filter(u => u !== currentUser.uid).length})` : `✓ Sent`)
+          ? (seenBy.filter(u => u !== currentUser.uid).length > 0 ? `✓✓ Seen` : `✓ Sent`)
           : (isSeenByMe ? `✓ Seen` : `● Unseen`);
 
         return `
@@ -3496,8 +3659,8 @@
               <span>${formatTime(m.createdAt)} · ${seenStatusText}</span>
               ${isMine ? `
                 <span class="msg-mini-actions">
-                  <button type="button" class="msg-link-btn" onclick="editGroupMessage('${m.id}')">Edit</button>
-                  <button type="button" class="msg-link-btn danger" onclick="deleteGroupMessage('${m.id}')">Delete</button>
+                  <button type="button" class="msg-link-btn" onclick="editChatMessage('${m.id}')">Edit</button>
+                  <button type="button" class="msg-link-btn danger" onclick="deleteChatMessage('${m.id}')">Delete</button>
                 </span>
               ` : ""}
             </div>
@@ -3507,41 +3670,45 @@
     }
 
     window.markSingleMessageSeen = async function(msgId) {
-      if (!currentUser || !activeGuildId || !msgId) return;
-      await updateDoc(doc(db, "guilds", activeGuildId, "messages", msgId), {
+      const colRef = getCurrentChatCollectionRef();
+      if (!currentUser || !colRef || !msgId) return;
+      await updateDoc(doc(colRef, msgId), {
         seenBy: arrayUnion(currentUser.uid)
       });
     };
 
-    window.markAllActiveGroupSeen = async function() {
-      if (!currentUser || !activeGuildId) return;
-      const unseen = activeGuildMessages.filter(m => m.senderUid !== currentUser.uid && !(m.seenBy || []).includes(currentUser.uid));
+    window.markAllActiveChatSeen = async function() {
+      const colRef = getCurrentChatCollectionRef();
+      if (!currentUser || !colRef) return;
+      const unseen = activeChatMessages.filter(m => m.senderUid !== currentUser.uid && !(m.seenBy || []).includes(currentUser.uid));
       await Promise.all(unseen.map(m =>
-        updateDoc(doc(db, "guilds", activeGuildId, "messages", m.id), { seenBy: arrayUnion(currentUser.uid) })
+        updateDoc(doc(colRef, m.id), { seenBy: arrayUnion(currentUser.uid) })
       ));
       showToast("✓ Marked all messages as seen");
     };
 
-    window.editGroupMessage = async function(msgId) {
-      if (!currentUser || !activeGuildId) return;
-      const msg = activeGuildMessages.find(x => x.id === msgId);
+    window.editChatMessage = async function(msgId) {
+      const colRef = getCurrentChatCollectionRef();
+      if (!currentUser || !colRef) return;
+      const msg = activeChatMessages.find(x => x.id === msgId);
       if (!msg || msg.senderUid !== currentUser.uid) return;
       const updated = prompt("Edit your message:", msg.text || "");
       if (updated === null) return;
       const trimmed = updated.trim();
       if (!trimmed && !msg.mediaUrl) return;
-      await updateDoc(doc(db, "guilds", activeGuildId, "messages", msgId), {
+      await updateDoc(doc(colRef, msgId), {
         text: trimmed,
         edited: true
       });
     };
 
-    window.deleteGroupMessage = async function(msgId) {
-      if (!currentUser || !activeGuildId) return;
-      const msg = activeGuildMessages.find(x => x.id === msgId);
+    window.deleteChatMessage = async function(msgId) {
+      const colRef = getCurrentChatCollectionRef();
+      if (!currentUser || !colRef) return;
+      const msg = activeChatMessages.find(x => x.id === msgId);
       if (!msg || msg.senderUid !== currentUser.uid) return;
       if (!confirm("Delete this message?")) return;
-      await deleteDoc(doc(db, "guilds", activeGuildId, "messages", msgId));
+      await deleteDoc(doc(colRef, msgId));
     };
 
     window.handleChatMediaSelect = function(e) {
@@ -3573,9 +3740,13 @@
       document.getElementById("chat-attach-thumb").innerHTML = "";
     };
 
-    window.sendGroupChatMessage = async function(e) {
+    window.sendChatMessage = async function(e) {
       e.preventDefault();
-      if (!currentUser || !activeGuildId) return;
+      const colRef = getCurrentChatCollectionRef();
+      if (!currentUser || !colRef) {
+        return setMsg(document.getElementById("chat-status-msg"), "Select a group or friend first.", "error");
+      }
+
       const input = document.getElementById("group-chat-input");
       const statusEl = document.getElementById("chat-status-msg");
       const sendBtn = document.getElementById("group-send-btn");
@@ -3597,7 +3768,7 @@
           mediaType = uploaded.mediaType;
         }
 
-        await addDoc(collection(db, "guilds", activeGuildId, "messages"), {
+        await addDoc(colRef, {
           senderUid: currentUser.uid,
           senderUsername: currentProfile.username || "student",
           text,
@@ -3618,20 +3789,37 @@
       }
     };
 
-    function renderGroupInfoDrawer(guild) {
+    function renderChatInfoDrawer() {
+      const manageBox = document.getElementById("group-manage-controls");
+      const leaveBtn = document.getElementById("group-leave-btn");
+      if (chatMode === "dm") {
+        manageBox.classList.add("hidden");
+        leaveBtn.textContent = "Remove Friend";
+        leaveBtn.onclick = async () => {
+          if (activeDmFriendUid) {
+            await removeFriend(activeDmFriendUid);
+            document.getElementById("group-info-drawer").classList.add("hidden");
+            renderChatPage();
+          }
+        };
+        return;
+      }
+
+      manageBox.classList.remove("hidden");
+      const guild = myGuilds.find(g => g.id === activeGuildId);
       if (!guild) return;
       document.getElementById("group-member-chips").innerHTML = (guild.members || []).map(uid => {
         const u = allUsersMap[uid] || { username: "student" };
         return `<span class="member-chip">@${escapeHtml(u.username || "student")}${uid === guild.ownerUid ? " ★" : ""}</span>`;
       }).join("");
-      document.getElementById("group-leave-btn").textContent = guild.ownerUid === currentUser?.uid ? "Delete Group" : "Leave Group";
+      leaveBtn.textContent = guild.ownerUid === currentUser?.uid ? "Delete Group" : "Leave Group";
+      leaveBtn.onclick = leaveOrDeleteActiveGroup;
     }
 
     window.toggleGroupInfoDrawer = function() {
       const drawer = document.getElementById("group-info-drawer");
       drawer.classList.toggle("hidden");
-      const guild = myGuilds.find(g => g.id === activeGuildId);
-      if (guild) renderGroupInfoDrawer(guild);
+      renderChatInfoDrawer();
     };
 
     window.addMemberToActiveGroup = async function() {
@@ -3660,10 +3848,11 @@
       document.getElementById("group-info-drawer").classList.add("hidden");
     };
 
-    function renderGroupChatPage() {
-      renderGroupSwitcherBar();
-      const guild = myGuilds.find(g => g.id === activeGuildId);
-      if (guild) renderGroupInfoDrawer(guild);
+    function renderChatPage() {
+      document.getElementById("mode-btn-group").classList.toggle("active", chatMode === "group");
+      document.getElementById("mode-btn-dm").classList.toggle("active", chatMode === "dm");
+      renderChatSwitcherBar();
+      renderChatInfoDrawer();
     }
 
     window.openEditProfile = function() {
@@ -3853,6 +4042,7 @@
           </div>
           ${!isMe ? `
             <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="closeCreatorProfile(); openDirectChatWithFriend('${targetUid}');">💬 DM</button>
               <button type="button" class="btn btn-sm ${alertOn ? "btn-accent" : "btn-secondary"}" onclick="toggleFriendNotification('${targetUid}'); openCreatorProfile('${targetUid}')">${alertOn ? "🔔" : "🔕"}</button>
               ${creatorModeActive && !targetIsCreator ? `
                 <button type="button" class="btn btn-sm ${user.isBanned ? "btn-accent" : "btn-danger"}" onclick="toggleBanUser('${targetUid}', ${Boolean(user.isBanned)}).then(() => openCreatorProfile('${targetUid}'))">${user.isBanned ? "Unban" : "Ban"}</button>
@@ -4077,9 +4267,8 @@
         renderOrbitAndRanks();
         renderCreatorUsersList();
         if (!document.getElementById("view-chat").classList.contains("hidden")) {
-          updateActiveGroupHeaderUI();
-          const g = myGuilds.find(x => x.id === activeGuildId);
-          if (g) renderGroupInfoDrawer(g);
+          updateActiveChatHeaderUI();
+          renderChatInfoDrawer();
         }
         if (!document.getElementById("view-reels").classList.contains("hidden")) renderReels();
       });
@@ -4111,7 +4300,7 @@
       onSnapshot(guildsQ, (snap) => {
         myGuilds = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         if (!document.getElementById("view-chat").classList.contains("hidden")) {
-          renderGroupChatPage();
+          renderChatPage();
         }
       });
     }
