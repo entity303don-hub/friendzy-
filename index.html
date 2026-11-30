@@ -40,7 +40,7 @@
       width: 100%;
       max-width: 480px;
       min-height: 100dvh;
-      background: rgba(9, 11, 16, 0.92);
+      background: rgba(9, 11, 16, 0.95);
       display: flex;
       flex-direction: column;
       position: relative;
@@ -53,10 +53,10 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(9, 11, 16, 0.88);
-      backdrop-filter: blur(14px);
+      background: rgba(9, 11, 16, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -106,28 +106,22 @@
 
     .checkin-toast {
       position: fixed;
-      top: 62px;
+      top: 60px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 60;
-      background: linear-gradient(135deg, rgba(25, 31, 48, 0.96), rgba(18, 22, 34, 0.98));
-      border: 1px solid rgba(34, 211, 238, 0.55);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      z-index: 70;
+      background: linear-gradient(135deg, rgba(25, 31, 48, 0.98), rgba(18, 22, 34, 0.99));
+      border: 1px solid rgba(34, 211, 238, 0.65);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       color: var(--text);
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      max-width: 92vw;
       white-space: nowrap;
-      animation: slideDown 0.25s ease;
-    }
-
-    @keyframes slideDown {
-      from { opacity: 0; transform: translate(-50%, -10px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .left-slot-tab {
@@ -150,7 +144,6 @@
       box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.45);
       font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
     }
 
     .left-slot-tab .slot-label {
@@ -171,7 +164,7 @@
       position: fixed;
       top: 0;
       left: max(0px, calc(50% - 240px));
-      width: min(325px, 86vw);
+      width: min(335px, 88vw);
       height: 100dvh;
       background: linear-gradient(180deg, #141928 0%, #0d1019 100%);
       border-right: 1px solid var(--border);
@@ -179,8 +172,7 @@
       padding: 16px 14px 28px;
       overflow-y: auto;
       transform: translateX(-104%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease;
     }
 
     .left-slot-drawer.open {
@@ -196,7 +188,7 @@
     }
 
     .slot-title {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       color: var(--accent-2);
       text-transform: uppercase;
@@ -216,7 +208,7 @@
     }
 
     .now-playing-name {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
@@ -224,7 +216,7 @@
     }
 
     .now-playing-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -268,7 +260,7 @@
       justify-content: space-between;
       gap: 8px;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     .track-item.active {
@@ -277,7 +269,6 @@
     }
 
     .search-box-wrap {
-      position: relative;
       margin-bottom: 10px;
     }
 
@@ -303,7 +294,7 @@
     .filter-chip {
       padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -331,16 +322,15 @@
 
     .main-content.chat-full-mode {
       padding: 10px 12px 72px;
-      height: calc(100dvh - 54px);
+      height: calc(100dvh - 52px);
     }
 
     .card {
       background: linear-gradient(180deg, rgba(22, 27, 42, 0.96), rgba(16, 20, 32, 0.98));
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
     }
 
     .tabs {
@@ -353,10 +343,6 @@
       margin-bottom: 14px;
     }
 
-    .tabs-3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
     .tab-btn {
       border: none;
       background: transparent;
@@ -364,7 +350,7 @@
       padding: 9px 6px;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
 
@@ -387,18 +373,18 @@
 
     input, textarea, select {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
     }
 
     textarea {
       resize: none;
-      min-height: 68px;
+      min-height: 66px;
     }
 
     input:focus, textarea:focus, select:focus {
@@ -407,17 +393,12 @@
 
     .btn {
       width: 100%;
-      padding: 12px 16px;
+      padding: 11px 15px;
       border: none;
       border-radius: 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
     }
 
     .btn:disabled {
@@ -449,15 +430,15 @@
 
     .btn-sm {
       width: auto;
-      padding: 7px 11px;
-      font-size: 0.78rem;
+      padding: 6px 10px;
+      font-size: 0.76rem;
       border-radius: 10px;
     }
 
     .msg {
-      margin-top: 9px;
-      font-size: 0.82rem;
-      line-height: 1.4;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      line-height: 1.35;
     }
 
     .msg.error { color: var(--danger); }
@@ -465,15 +446,15 @@
     .hidden { display: none !important; }
 
     .avatar {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: #fff;
       flex-shrink: 0;
       overflow: hidden;
@@ -490,23 +471,20 @@
     .creator-crown-badge {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
       background: rgba(245, 158, 11, 0.16);
       border: 1px solid rgba(245, 158, 11, 0.55);
       color: #fbbf24;
-      vertical-align: middle;
     }
 
     .banned-tag {
       display: inline-flex;
-      align-items: center;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
       background: rgba(244, 63, 94, 0.18);
       border: 1px solid rgba(244, 63, 94, 0.5);
@@ -514,26 +492,26 @@
     }
 
     .guild-icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: linear-gradient(135deg, rgba(124, 92, 255, 0.25), rgba(34, 211, 238, 0.2));
       border: 1px solid rgba(124, 92, 255, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       flex-shrink: 0;
     }
 
     .handle-text {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--accent-2);
       font-weight: 600;
     }
 
     .privacy-pill {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
@@ -550,7 +528,7 @@
 
     .pulse-strip {
       display: flex;
-      gap: 10px;
+      gap: 9px;
       overflow-x: auto;
       padding-bottom: 6px;
       margin-bottom: 10px;
@@ -562,17 +540,17 @@
     }
 
     .pulse-bubble {
-      min-width: 118px;
-      max-width: 145px;
+      min-width: 115px;
+      max-width: 140px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px;
+      border-radius: 15px;
+      padding: 9px;
       flex-shrink: 0;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .pulse-bubble.mine {
@@ -580,16 +558,9 @@
       border-color: var(--accent-2);
     }
 
-    .pulse-top {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     .pulse-note {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       line-height: 1.3;
-      color: var(--text);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -598,7 +569,7 @@
 
     .composer-tools {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
       margin-top: 10px;
       flex-wrap: wrap;
@@ -607,13 +578,13 @@
     .file-label {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       margin: 0;
@@ -621,8 +592,8 @@
 
     .tag-select {
       width: auto;
-      padding: 8px 10px;
-      font-size: 0.8rem;
+      padding: 7px 9px;
+      font-size: 0.78rem;
       border-radius: 10px;
     }
 
@@ -636,9 +607,30 @@
 
     .media-preview img, .media-preview video {
       width: 100%;
-      max-height: 250px;
+      max-height: 240px;
       object-fit: cover;
       display: block;
+    }
+
+    .editor-panel {
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .filter-grid {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .filter-grid::-webkit-scrollbar {
+      display: none;
     }
 
     .post-header {
@@ -666,14 +658,14 @@
 
     .author-name {
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .post-time {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
     }
 
@@ -685,9 +677,9 @@
     }
 
     .tag-badge {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
       background: rgba(124, 92, 255, 0.16);
       color: #c4b5fd;
@@ -695,13 +687,13 @@
     }
 
     .dots-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -710,8 +702,8 @@
     }
 
     .post-caption {
-      font-size: 0.92rem;
-      line-height: 1.45;
+      font-size: 0.9rem;
+      line-height: 1.42;
       margin-bottom: 10px;
       white-space: pre-wrap;
     }
@@ -723,11 +715,12 @@
       margin-bottom: 10px;
       background: #000;
       border: 1px solid var(--border);
+      cursor: pointer;
     }
 
     .post-media img, .post-media video {
       width: 100%;
-      max-height: 390px;
+      max-height: 360px;
       object-fit: cover;
       display: block;
     }
@@ -746,7 +739,7 @@
       color: var(--text);
       padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -767,14 +760,14 @@
     }
 
     .reels-container {
-      height: calc(100dvh - 116px);
+      height: calc(100dvh - 114px);
       overflow-y: scroll;
       scroll-snap-type: y mandatory;
       background: #000;
     }
 
     .reel-slide {
-      height: calc(100dvh - 116px);
+      height: calc(100dvh - 114px);
       width: 100%;
       scroll-snap-align: start;
       position: relative;
@@ -794,7 +787,7 @@
     .reel-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 45%, rgba(0,0,0,0.38) 100%);
+      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, transparent 45%, rgba(0,0,0,0.35) 100%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -814,26 +807,24 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(18, 22, 34, 0.75);
+      background: rgba(18, 22, 34, 0.78);
       border: 1px solid rgba(255,255,255,0.18);
       color: #fff;
-      backdrop-filter: blur(8px);
     }
 
     .reel-dots-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: rgba(18, 22, 34, 0.78);
+      background: rgba(18, 22, 34, 0.8);
       border: 1px solid rgba(255,255,255,0.22);
       color: #fff;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      backdrop-filter: blur(8px);
     }
 
     .reel-bottom {
@@ -850,7 +841,7 @@
 
     .reel-user {
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       margin-bottom: 4px;
       display: inline-flex;
       align-items: center;
@@ -860,7 +851,7 @@
     }
 
     .reel-caption {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: #e2e8f0;
       line-height: 1.35;
       display: -webkit-box;
@@ -873,19 +864,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       pointer-events: auto;
     }
 
     .reel-action-btn {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(20, 24, 36, 0.78);
-      backdrop-filter: blur(8px);
+      background: rgba(20, 24, 36, 0.8);
       color: #fff;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -903,89 +893,95 @@
     }
 
     .reel-action-count {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       margin-top: 2px;
       text-align: center;
     }
 
-    /* Full-Page Chat View */
-    .full-chat-page {
+    /* Group Chat Studio */
+    .group-chat-page {
       display: flex;
       flex-direction: column;
       height: 100%;
-      background: linear-gradient(180deg, rgba(20, 25, 40, 0.96), rgba(12, 15, 24, 0.98));
+      background: linear-gradient(180deg, rgba(20, 25, 40, 0.98), rgba(12, 15, 24, 0.99));
       border: 1px solid var(--border);
       border-radius: 20px;
       overflow: hidden;
     }
 
-    .chat-friend-bar {
+    .group-bar {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding: 10px 12px;
+      padding: 9px 11px;
       background: var(--surface-2);
       border-bottom: 1px solid var(--border);
       scrollbar-width: none;
       flex-shrink: 0;
+      align-items: center;
     }
 
-    .chat-friend-bar::-webkit-scrollbar {
+    .group-bar::-webkit-scrollbar {
       display: none;
     }
 
-    .chat-friend-chip {
+    .group-chip {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       padding: 6px 11px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .chat-friend-chip.active {
-      background: linear-gradient(135deg, rgba(124, 92, 255, 0.35), rgba(34, 211, 238, 0.2));
+    .group-chip.active {
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.35), rgba(34, 211, 238, 0.22));
       border-color: var(--accent-2);
       color: #fff;
     }
 
-    .full-chat-header {
+    .group-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
+      gap: 8px;
+      padding: 10px 13px;
       border-bottom: 1px solid var(--border);
-      background: rgba(18, 22, 34, 0.85);
+      background: rgba(18, 22, 34, 0.9);
       flex-shrink: 0;
     }
 
-    .full-chat-stream {
+    .group-stream {
       flex: 1;
       overflow-y: auto;
-      padding: 12px 14px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
 
     .chat-bubble {
-      max-width: 82%;
+      max-width: 85%;
       padding: 9px 12px;
       border-radius: 15px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       line-height: 1.35;
       background: var(--surface-2);
       border: 1px solid var(--border);
       align-self: flex-start;
+    }
+
+    .chat-bubble.unread-msg {
+      border-color: rgba(244, 114, 182, 0.65);
+      box-shadow: 0 0 0 1px rgba(244, 114, 182, 0.2);
     }
 
     .chat-bubble.mine {
@@ -999,19 +995,61 @@
       border-radius: 11px;
       overflow: hidden;
       background: #000;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.14);
+      cursor: pointer;
     }
 
     .chat-media-box img,
     .chat-media-box video {
       max-width: 100%;
-      max-height: 240px;
+      max-height: 210px;
       object-fit: cover;
       display: block;
     }
 
+    .chat-meta {
+      font-size: 0.7rem;
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chat-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+
+    .msg-mini-actions {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .msg-link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-2);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .msg-link-btn.danger {
+      color: #fda4af;
+    }
+
     .chat-attach-strip {
-      padding: 8px 12px;
+      padding: 7px 12px;
       background: var(--surface-2);
       border-top: 1px solid var(--border);
       display: flex;
@@ -1030,35 +1068,21 @@
 
     .chat-attach-preview img,
     .chat-attach-preview video {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 8px;
       object-fit: cover;
       flex-shrink: 0;
     }
 
-    .full-chat-composer {
-      padding: 10px 12px;
+    .group-composer {
+      padding: 9px 11px;
       background: var(--surface);
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
-    }
-
-    .chat-meta {
-      font-size: 0.7rem;
-      color: var(--accent-2);
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .chat-time {
-      font-size: 0.66rem;
-      color: var(--muted);
-      margin-top: 3px;
-      text-align: right;
     }
 
     .profile-top {
@@ -1075,41 +1099,36 @@
     }
 
     .about-chip {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--text);
     }
 
     .stat-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 12px;
-    }
-
-    .stat-row-3 {
       grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
     }
 
     .stat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 4px;
+      padding: 10px 6px;
       text-align: center;
     }
 
     .stat-val {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--accent-2);
     }
 
     .stat-lbl {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -1149,7 +1168,7 @@
       position: absolute;
       top: 5px;
       right: 5px;
-      background: rgba(0,0,0,0.7);
+      background: rgba(0,0,0,0.72);
       padding: 2px 5px;
       border-radius: 6px;
       font-size: 0.68rem;
@@ -1159,7 +1178,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding: 10px 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -1181,22 +1200,11 @@
       flex-shrink: 0;
     }
 
-    .chat-box {
-      max-height: 48dvh;
-      min-height: 220px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 4px 2px 12px;
-      margin-bottom: 10px;
-    }
-
     .member-chip-list {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin: 8px 0 12px;
+      margin: 8px 0 10px;
     }
 
     .member-chip {
@@ -1212,11 +1220,16 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      z-index: 50;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 60;
       display: flex;
       justify-content: center;
       align-items: flex-end;
+    }
+
+    .modal-backdrop.center {
+      align-items: center;
+      padding: 14px;
     }
 
     .modal-sheet {
@@ -1228,6 +1241,11 @@
       border-radius: 22px 22px 0 0;
       padding: 16px;
       overflow-y: auto;
+    }
+
+    .modal-backdrop.center .modal-sheet {
+      border-radius: 20px;
+      border: 1px solid var(--border);
     }
 
     .modal-head {
@@ -1263,7 +1281,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       text-align: left;
       cursor: pointer;
@@ -1290,7 +1308,7 @@
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       padding: 6px 0;
       border-bottom: 1px solid rgba(37, 46, 70, 0.55);
     }
@@ -1338,7 +1356,6 @@
       width: 100%;
       max-width: 480px;
       background: rgba(18, 22, 34, 0.96);
-      backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -1378,31 +1395,31 @@
 
     <div id="checkin-toast" class="checkin-toast hidden"></div>
 
-    <button type="button" class="left-slot-tab hidden" id="left-slot-tab" aria-label="Open Sound & Feed Slot" onclick="toggleLeftSlot(true)">
+    <button type="button" class="left-slot-tab hidden" id="left-slot-tab" aria-label="Open Sound Slot" onclick="toggleLeftSlot(true)">
       <span>🎵</span>
       <span class="slot-label">SOUND SLOT</span>
     </button>
 
     <div id="left-slot-backdrop" class="left-slot-backdrop hidden" onclick="toggleLeftSlot(false)"></div>
 
-    <aside id="left-slot-drawer" class="left-slot-drawer" aria-label="Background Music & Feed Slot">
+    <aside id="left-slot-drawer" class="left-slot-drawer" aria-label="Background Music Slot">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
         <div>
-          <strong style="font-size:1rem;">🎛️ Sound & Feed Slot</strong>
-          <div style="font-size:0.72rem; color:var(--muted);">Customize background audio & feed</div>
+          <strong style="font-size:1rem;">🎛️ Sound &amp; Music Slot</strong>
+          <div style="font-size:0.72rem; color:var(--muted);">Upload audio or add from online</div>
         </div>
         <button type="button" class="close-btn" onclick="toggleLeftSlot(false)">✕</button>
       </div>
 
       <div class="slot-section">
         <div class="slot-title">
-          <span>🎧 Background Music</span>
+          <span>🎧 Now Playing</span>
           <span style="font-size:0.68rem; color:var(--muted);" id="audio-status-label">Paused</span>
         </div>
 
         <div class="now-playing-box">
           <div class="now-playing-name" id="now-playing-title">🌙 Midnight Study Lofi</div>
-          <div class="now-playing-sub" id="now-playing-sub">Built-in Ambient Synth · Loop Ready</div>
+          <div class="now-playing-sub" id="now-playing-sub">Warm Synth · Loop Ready</div>
         </div>
 
         <div class="player-controls-row">
@@ -1418,10 +1435,20 @@
           <input id="music-volume-slider" type="range" min="0" max="100" value="60" oninput="setMusicVolume(this.value)" />
         </div>
 
-        <label class="file-label" for="custom-audio-input" style="width:100%; justify-content:center;">
-          <span>📂 Add Your Own Audio File</span>
+        <label class="file-label" for="custom-audio-input" style="width:100%; justify-content:center; margin-bottom:8px;">
+          <span>📂 Upload Your Audio File</span>
         </label>
         <input id="custom-audio-input" type="file" accept="audio/*" class="hidden" onchange="handleCustomAudioUpload(event)" />
+
+        <div style="border-top:1px solid var(--border); padding-top:8px; margin-top:4px;">
+          <label for="online-music-title" style="font-size:0.72rem;">🌐 Add Music From Online (Audio/MP3 URL)</label>
+          <input id="online-music-title" type="text" placeholder="Song / Track name (optional)" style="margin-bottom:6px; padding:8px 10px; font-size:0.8rem;" />
+          <div style="display:flex; gap:6px;">
+            <input id="online-music-url" type="url" placeholder="https://example.com/track.mp3" style="padding:8px 10px; font-size:0.8rem;" />
+            <button type="button" class="btn btn-accent btn-sm" onclick="addOnlineMusicTrack()">Add &amp; Play</button>
+          </div>
+          <div id="online-music-msg" class="msg"></div>
+        </div>
 
         <div class="track-list" id="preset-track-list"></div>
       </div>
@@ -1430,7 +1457,7 @@
         <div class="slot-title"><span>⚡ Quick Campus Controls</span></div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
           <button type="button" class="btn btn-secondary btn-sm" onclick="toggleLeftSlot(false); openPulseModal();">✨ 24h Status</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleLeftSlot(false); jumpToGuilds();">🛡️ Guilds</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleLeftSlot(false); jumpToGroupsTab();">👥 Groups</button>
         </div>
       </div>
     </aside>
@@ -1487,13 +1514,13 @@
       </section>
 
       <div id="app-views" class="hidden" style="height:100%;">
-        <!-- 1. FEED + SEARCH + 24H PULSE -->
+        <!-- 1. FEED + PHOTO/VIDEO EDITOR + SEARCH -->
         <section id="view-feed">
           <div class="pulse-strip" id="pulse-strip"></div>
 
           <div class="search-box-wrap">
             <div class="search-input-row">
-              <input id="feed-search-input" type="text" placeholder="Search content type (Reel, Meme, Study SOS), caption, or @user..." oninput="setFeedSearchQuery(this.value)" />
+              <input id="feed-search-input" type="text" placeholder="Search content type (Reel, Meme, Study SOS), caption, or @user..." oninput="handleFeedSearchInput(this.value)" />
               <button type="button" class="btn btn-secondary btn-sm" id="clear-search-btn" onclick="clearFeedSearch()">Clear</button>
             </div>
           </div>
@@ -1509,6 +1536,52 @@
           <div class="card">
             <textarea id="post-text" placeholder="Drop a campus update, reel, or meme... (+15 Karma for Reels, +5 for Posts)"></textarea>
             <div id="media-preview-box" class="media-preview hidden"></div>
+
+            <div id="media-editor-box" class="editor-panel hidden">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong style="font-size:0.78rem; color:var(--accent-2);">🎨 Media Edit Studio</strong>
+                <button type="button" class="msg-link-btn" onclick="resetMediaEdits()">Reset</button>
+              </div>
+
+              <div class="filter-grid" id="media-filter-chips">
+                <button type="button" class="filter-chip active" data-preset="normal" onclick="applyMediaFilterPreset('normal', this)">Normal</button>
+                <button type="button" class="filter-chip" data-preset="vivid" onclick="applyMediaFilterPreset('vivid', this)">Vivid</button>
+                <button type="button" class="filter-chip" data-preset="warm" onclick="applyMediaFilterPreset('warm', this)">Warm</button>
+                <button type="button" class="filter-chip" data-preset="cool" onclick="applyMediaFilterPreset('cool', this)">Cool</button>
+                <button type="button" class="filter-chip" data-preset="bw" onclick="applyMediaFilterPreset('bw', this)">B&amp;W</button>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                <div>
+                  <div style="font-size:0.7rem; color:var(--muted);">Brightness: <span id="edit-bright-val">100%</span></div>
+                  <input id="edit-bright" type="range" min="60" max="150" value="100" oninput="updateMediaAdjustments()" />
+                </div>
+                <div>
+                  <div style="font-size:0.7rem; color:var(--muted);">Contrast: <span id="edit-contrast-val">100%</span></div>
+                  <input id="edit-contrast" type="range" min="60" max="150" value="100" oninput="updateMediaAdjustments()" />
+                </div>
+              </div>
+
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="rotateMediaEdit()">↻ Rotate 90°</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="flipMediaEdit()">⇄ Flip</button>
+              </div>
+
+              <div id="video-trim-controls" class="hidden" style="border-top:1px solid var(--border); padding-top:8px; margin-top:6px;">
+                <div style="font-size:0.72rem; color:var(--accent-3); font-weight:700; margin-bottom:4px;">✂️ Video Trim</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <div>
+                    <label for="trim-start" style="font-size:0.7rem;">Start (sec)</label>
+                    <input id="trim-start" type="number" min="0" step="0.5" value="0" style="padding:6px 8px; font-size:0.8rem;" />
+                  </div>
+                  <div>
+                    <label for="trim-end" style="font-size:0.7rem;">End (sec, 0 = full)</label>
+                    <input id="trim-end" type="number" min="0" step="0.5" value="0" style="padding:6px 8px; font-size:0.8rem;" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <div class="composer-tools">
               <label class="file-label" for="media-input">
                 <span>🎬 Photo / Reel</span>
@@ -1530,25 +1603,42 @@
           <div id="feed-list"></div>
         </section>
 
-        <!-- 2. FULL-PAGE FRIEND CHAT (TEXT, PHOTO, VIDEO, GIF) -->
+        <!-- 2. CHAT AREA (GROUPS ONLY) -->
         <section id="view-chat" class="hidden" style="height:100%;">
-          <div class="full-chat-page">
-            <div class="chat-friend-bar" id="chat-friend-bar"></div>
+          <div class="group-chat-page">
+            <div class="group-bar" id="group-switcher-bar"></div>
 
-            <div class="full-chat-header" id="full-chat-header">
+            <div class="group-header">
               <div style="display:flex; align-items:center; gap:9px; min-width:0;">
-                <div class="avatar" id="chat-active-avatar">💬</div>
+                <div class="guild-icon-box" id="active-group-icon">👥</div>
                 <div style="min-width:0;">
-                  <div style="font-weight:800; font-size:0.94rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="chat-active-name">Select a Friend</div>
-                  <div class="handle-text" id="chat-active-handle">Tap a friend chip above or add friends in Orbit</div>
+                  <div style="font-weight:800; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="active-group-name">Select or Create a Group</div>
+                  <div style="font-size:0.72rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="active-group-meta">Group chatting space</div>
                 </div>
               </div>
-              <button type="button" class="btn btn-secondary btn-sm hidden" id="chat-open-card-btn" onclick="openSelectedChatUserCard()">Card</button>
+              <div style="display:flex; gap:5px; flex-shrink:0;">
+                <button type="button" class="btn btn-secondary btn-sm hidden" id="group-notif-btn" title="Group Notifications" onclick="toggleActiveGroupNotif()">🔔</button>
+                <button type="button" class="btn btn-secondary btn-sm hidden" id="group-members-toggle-btn" onclick="toggleGroupInfoDrawer()">Info</button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="openCreateGuildModal()">+ Group</button>
+              </div>
             </div>
 
-            <div class="full-chat-stream" id="full-chat-stream">
-              <div style="color:var(--muted); font-size:0.86rem; text-align:center; margin:auto 0; padding:24px;">
-                Pick a friend from the bar above to open your full-page chat, or add friends in <strong>Orbit</strong>.
+            <div id="group-info-drawer" class="hidden" style="padding:10px 13px; background:var(--surface-2); border-bottom:1px solid var(--border); flex-shrink:0;">
+              <div style="display:flex; gap:7px; margin-bottom:8px;">
+                <input id="group-add-member-input" type="text" placeholder="Add member by @username" style="padding:7px 10px; font-size:0.8rem;" />
+                <button type="button" class="btn btn-accent btn-sm" onclick="addMemberToActiveGroup()">Add</button>
+              </div>
+              <div id="group-member-msg" class="msg" style="margin-top:0; margin-bottom:6px;"></div>
+              <div id="group-member-chips" class="member-chip-list"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="mark-all-seen-btn" onclick="markAllActiveGroupSeen()">✓ Mark All Seen</button>
+                <button type="button" class="btn btn-danger btn-sm" id="group-leave-btn" onclick="leaveOrDeleteActiveGroup()">Leave Group</button>
+              </div>
+            </div>
+
+            <div class="group-stream" id="group-chat-stream">
+              <div style="color:var(--muted); font-size:0.85rem; text-align:center; margin:auto 0; padding:24px;">
+                Create or pick a <strong>Group</strong> above to start chatting, share photos/videos/GIFs, and manage seen/unseen messages.
               </div>
             </div>
 
@@ -1563,15 +1653,15 @@
               <button type="button" class="btn btn-danger btn-sm" onclick="clearChatAttachment()">✕</button>
             </div>
 
-            <form class="full-chat-composer" onsubmit="sendFullChatMessage(event)">
-              <label class="file-label" for="chat-media-input" title="Send Photo, Video, or GIF" style="padding:9px 10px; flex-shrink:0;">
+            <form class="group-composer" onsubmit="sendGroupChatMessage(event)">
+              <label class="file-label" for="chat-media-input" title="Send Photo, Video, or GIF" style="padding:8px 10px; flex-shrink:0;">
                 <span>📎</span>
               </label>
               <input id="chat-media-input" type="file" accept="image/*,video/*,.gif" class="hidden" onchange="handleChatMediaSelect(event)" />
-              <input id="full-chat-input" type="text" placeholder="Message, photo, video, or GIF..." />
-              <button type="submit" class="btn btn-primary btn-sm" id="chat-send-btn" style="flex-shrink:0;">Send</button>
+              <input id="group-chat-input" type="text" placeholder="Message group..." style="padding:9px 11px; font-size:0.86rem;" />
+              <button type="submit" class="btn btn-primary btn-sm" id="group-send-btn" style="flex-shrink:0;">Send</button>
             </form>
-            <div id="chat-status-msg" class="msg" style="margin:0; padding:0 12px 8px;"></div>
+            <div id="chat-status-msg" class="msg" style="margin:0; padding:0 12px 7px;"></div>
           </div>
         </section>
 
@@ -1580,22 +1670,21 @@
           <div class="reels-container" id="reels-container"></div>
         </section>
 
-        <!-- 4. ORBIT (EASY FRIEND ADDING + GUILDS + RANKS) -->
+        <!-- 4. ORBIT (FRIENDS + INDIVIDUAL FRIEND NOTIFICATIONS + RANKS) -->
         <section id="view-orbit" class="hidden">
-          <div class="tabs tabs-3">
-            <button type="button" class="tab-btn active" id="orbit-sub-friends" onclick="switchOrbitSubTab('friends')">🛰️ Friends</button>
-            <button type="button" class="tab-btn" id="orbit-sub-guilds" onclick="switchOrbitSubTab('guilds')">🛡️ Guilds</button>
+          <div class="tabs">
+            <button type="button" class="tab-btn active" id="orbit-sub-friends" onclick="switchOrbitSubTab('friends')">🛰️ Friends &amp; Alerts</button>
             <button type="button" class="tab-btn" id="orbit-sub-ranks" onclick="switchOrbitSubTab('ranks')">🏆 Ranks</button>
           </div>
 
           <div id="orbit-pane-friends" class="card">
-            <h2 style="font-size:1.08rem; margin-bottom:4px;">🛰️ Orbit Friends</h2>
-            <p style="color:var(--muted); font-size:0.82rem; margin-bottom:10px;">
-              Tap <strong>+ Add</strong> next to anyone on campus or filter by name / @handle below.
+            <h2 style="font-size:1.06rem; margin-bottom:4px;">🛰️ Friends &amp; Individual Notifications</h2>
+            <p style="color:var(--muted); font-size:0.8rem; margin-bottom:10px;">
+              Tap <strong>+ Add</strong> to add friends, and tap <strong>🔔 / 🔕</strong> per friend to get notified when they post.
             </p>
             <div style="display:flex; gap:8px;">
               <input id="friend-search-input" type="text" placeholder="Filter by name or @username..." oninput="renderOrbitAndRanks()" />
-              <button type="button" class="btn btn-accent btn-sm" id="add-friend-btn" onclick="addFriendByUsername()">Add Handle</button>
+              <button type="button" class="btn btn-accent btn-sm" id="add-friend-btn" onclick="addFriendByUsername()">Add</button>
             </div>
             <div id="friend-msg" class="msg"></div>
 
@@ -1605,42 +1694,30 @@
             <div id="orbit-list" style="margin-top:8px;"></div>
 
             <div style="margin-top:16px; font-size:0.82rem; font-weight:700; color:var(--accent-3);">
-              Campus People (One-Tap Add)
+              Campus People
             </div>
             <div id="campus-people-list" style="margin-top:8px;"></div>
           </div>
 
-          <div id="orbit-pane-guilds" class="card hidden">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-              <div>
-                <h2 style="font-size:1.08rem;">🛡️ Campus Guilds</h2>
-                <p style="color:var(--muted); font-size:0.8rem;">Create private study squads, club groups, or friend circles.</p>
-              </div>
-              <button type="button" class="btn btn-primary btn-sm" onclick="openCreateGuildModal()">+ New Guild</button>
-            </div>
-
-            <div id="guilds-list" style="margin-top:10px;"></div>
-          </div>
-
           <div id="orbit-pane-ranks" class="card hidden">
-            <h2 style="font-size:1.08rem; margin-bottom:10px;">🏆 Campus Karma Ranks</h2>
+            <h2 style="font-size:1.06rem; margin-bottom:10px;">🏆 Campus Karma Ranks</h2>
             <div id="leaderboard-list"></div>
           </div>
         </section>
 
-        <!-- 5. PROFILE + EDIT PROFILE + STASH -->
+        <!-- 5. PROFILE (VIBES REMOVED) -->
         <section id="view-profile" class="hidden">
           <div class="card">
             <div class="profile-top">
-              <div class="avatar" id="my-avatar" style="width:56px; height:56px; font-size:1.25rem;">F</div>
+              <div class="avatar" id="my-avatar" style="width:54px; height:54px; font-size:1.2rem;">F</div>
               <div style="flex:1; min-width:0;">
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <h2 id="welcome-heading" style="font-size:1.18rem;">Student</h2>
+                  <h2 id="welcome-heading" style="font-size:1.15rem;">Student</h2>
                   <span id="my-creator-badge"></span>
                   <span class="privacy-pill" id="my-privacy-badge">🌐 Public</span>
                 </div>
                 <div class="handle-text" id="my-handle">@student</div>
-                <div style="font-size:0.78rem; color:var(--muted);" id="my-aura-sub">✨ Ready</div>
+                <div style="font-size:0.76rem; color:var(--muted);" id="my-aura-sub">✨ Ready</div>
               </div>
               <button type="button" class="btn btn-secondary btn-sm" onclick="openEditProfile()">✏️ Edit</button>
             </div>
@@ -1661,10 +1738,6 @@
                 <div class="stat-val" id="orbit-stat-val">0</div>
                 <div class="stat-lbl">Friends</div>
               </div>
-              <div class="stat-box">
-                <div class="stat-val" id="vibes-val">0</div>
-                <div class="stat-lbl">Vibes</div>
-              </div>
             </div>
 
             <div class="tabs" style="margin-top:14px; margin-bottom:8px;">
@@ -1679,17 +1752,28 @@
       </div>
     </main>
 
+    <!-- FULL-SIZE MEDIA LIGHTBOX VIEWER -->
+    <div id="media-lightbox-modal" class="modal-backdrop center hidden" onclick="if(event.target===this) closeMediaLightbox()">
+      <div class="modal-sheet" style="max-height:92dvh;">
+        <div class="modal-head">
+          <strong style="font-size:0.94rem;" id="lightbox-title">Media Preview</strong>
+          <button type="button" class="close-btn" onclick="closeMediaLightbox()">✕</button>
+        </div>
+        <div id="lightbox-body" style="display:flex; justify-content:center; align-items:center; background:#000; border-radius:14px; overflow:hidden; min-height:220px;"></div>
+        <p id="lightbox-caption" style="font-size:0.84rem; color:var(--muted); margin-top:10px; line-height:1.35;"></p>
+      </div>
+    </div>
+
     <!-- CREATOR CONTROL MODAL -->
     <div id="creator-modal-panel" class="modal-backdrop hidden" onclick="if(event.target===this) closeCreatorModal()">
       <div class="modal-sheet">
         <div class="modal-head">
           <div>
             <strong style="font-size:0.98rem; color:#fbbf24;">👑 Creator Control Room</strong>
-            <div style="font-size:0.72rem; color:var(--muted);">Ban/unban IDs & moderate campus posts</div>
+            <div style="font-size:0.72rem; color:var(--muted);">Ban/unban IDs</div>
           </div>
           <button type="button" class="close-btn" onclick="closeCreatorModal()">✕</button>
         </div>
-
         <div class="field">
           <label for="ban-target-input">Ban ID by @username, Email, or User UID</label>
           <div style="display:flex; gap:8px;">
@@ -1698,82 +1782,46 @@
           </div>
           <div id="creator-action-msg" class="msg"></div>
         </div>
-
-        <div style="font-size:0.8rem; font-weight:700; color:var(--accent-2); margin-top:12px; margin-bottom:8px;">
-          Campus Members & Ban Controls
-        </div>
         <div id="creator-users-list"></div>
       </div>
     </div>
 
-    <!-- CREATE GUILD MODAL -->
+    <!-- CREATE GROUP MODAL -->
     <div id="create-guild-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCreateGuildModal()">
       <div class="modal-sheet">
         <div class="modal-head">
-          <strong style="font-size:0.98rem;">🛡️ Create a Campus Guild</strong>
+          <strong style="font-size:0.98rem;">👥 Create a Group</strong>
           <button type="button" class="close-btn" onclick="closeCreateGuildModal()">✕</button>
         </div>
         <form onsubmit="createGuild(event)">
           <div class="field">
-            <label for="guild-icon">Guild Badge</label>
+            <label for="guild-icon">Group Icon</label>
             <select id="guild-icon">
-              <option value="🛡️">🛡️ Squad Shield</option>
+              <option value="👥">👥 Squad</option>
               <option value="📚">📚 Study Group</option>
               <option value="🎬">🎬 Creator Crew</option>
               <option value="⚡">⚡ Inner Circle</option>
-              <option value="🎮">🎮 Gaming Guild</option>
+              <option value="🎮">🎮 Gaming Group</option>
             </select>
           </div>
           <div class="field">
-            <label for="guild-name">Guild Name</label>
-            <input id="guild-name" type="text" maxlength="40" placeholder="e.g., Class 10 Physics Squad" required />
+            <label for="guild-name">Group Name</label>
+            <input id="guild-name" type="text" maxlength="40" placeholder="e.g., Exam Prep Squad" required />
           </div>
           <div class="field">
-            <label for="guild-desc">Guild Description (Optional)</label>
-            <input id="guild-desc" type="text" maxlength="90" placeholder="What is this guild for?" />
+            <label for="guild-desc">Description (Optional)</label>
+            <input id="guild-desc" type="text" maxlength="90" placeholder="What is this group about?" />
           </div>
           <div class="field">
             <label for="guild-initial-members">Invite Friends by @username (Optional, comma-separated)</label>
             <input id="guild-initial-members" type="text" placeholder="e.g., priya_k, rohan_07" />
           </div>
-          <button type="submit" class="btn btn-primary">Launch Guild</button>
+          <button type="submit" class="btn btn-primary">Create Group</button>
         </form>
       </div>
     </div>
 
-    <!-- GUILD CHAT & MEMBERS MODAL -->
-    <div id="guild-chat-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeGuildChatModal()">
-      <div class="modal-sheet">
-        <div class="modal-head">
-          <div>
-            <strong style="font-size:0.98rem;" id="guild-chat-title">🛡️ Guild</strong>
-            <div style="font-size:0.74rem; color:var(--muted);" id="guild-chat-desc"></div>
-          </div>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleGuildMembersDrawer()">Members</button>
-            <button type="button" class="close-btn" onclick="closeGuildChatModal()">✕</button>
-          </div>
-        </div>
-
-        <div id="guild-members-drawer" class="hidden" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
-          <div style="display:flex; gap:8px; margin-bottom:8px;">
-            <input id="guild-add-member-input" type="text" placeholder="Add member by @username" />
-            <button type="button" class="btn btn-accent btn-sm" onclick="addMemberToActiveGuild()">Add</button>
-          </div>
-          <div id="guild-member-msg" class="msg" style="margin-top:0; margin-bottom:6px;"></div>
-          <div id="guild-member-chips" class="member-chip-list"></div>
-          <button type="button" class="btn btn-danger btn-sm" id="guild-leave-btn" onclick="leaveOrDeleteActiveGuild()">Leave Guild</button>
-        </div>
-
-        <div id="guild-messages" class="chat-box"></div>
-        <form class="comment-form" onsubmit="sendGuildMessage(event)">
-          <input id="guild-input" type="text" placeholder="Message the guild..." required />
-          <button type="submit" class="btn btn-primary btn-sm">Send</button>
-        </form>
-      </div>
-    </div>
-
-    <!-- POST / REEL THREE-DOT OPTIONS & ABOUT MODAL -->
+    <!-- POST / REEL OPTIONS MODAL -->
     <div id="post-menu-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closePostMenu()">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -1788,39 +1836,34 @@
     <div id="edit-profile-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditProfile()">
       <div class="modal-sheet">
         <div class="modal-head">
-          <strong style="font-size:0.98rem;">✏️ Customize Campus Profile</strong>
+          <strong style="font-size:0.98rem;">✏️ Customize Profile</strong>
           <button type="button" class="close-btn" onclick="closeEditProfile()">✕</button>
         </div>
-
         <form id="edit-profile-form" onsubmit="saveProfileChanges(event)">
           <div class="field">
             <label>Profile Picture (Optional)</label>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div class="avatar" id="edit-avatar-preview" style="width:46px; height:46px;">F</div>
+              <div class="avatar" id="edit-avatar-preview" style="width:44px; height:44px;">F</div>
               <label class="file-label" for="avatar-input">📷 Choose Photo</label>
               <input id="avatar-input" type="file" accept="image/*" class="hidden" onchange="handleAvatarSelect(event)" />
-              <button type="button" class="btn btn-danger btn-sm" onclick="removeProfilePhoto()">Remove Photo</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeProfilePhoto()">Remove</button>
             </div>
           </div>
-
           <div class="field">
             <label for="edit-name">Display Name</label>
             <input id="edit-name" type="text" required />
           </div>
-
           <div class="field">
             <label for="edit-username">Username (@handle)</label>
             <input id="edit-username" type="text" required />
           </div>
-
           <div class="field">
             <label for="edit-privacy">Account Visibility</label>
             <select id="edit-privacy">
-              <option value="public">🌐 Public — Anyone on campus can view your drops & card</option>
-              <option value="private">🔒 Private Locker — Only your Orbit friends can view your drops & card</option>
+              <option value="public">🌐 Public</option>
+              <option value="private">🔒 Private Locker (Friends only)</option>
             </select>
           </div>
-
           <div class="field">
             <label for="edit-aura">Current Vibe / Aura</label>
             <select id="edit-aura">
@@ -1831,50 +1874,42 @@
               <option value="⚡ High Energy">⚡ High Energy</option>
             </select>
           </div>
-
           <div class="field">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <label for="edit-bio" style="margin:0;">About You / Bio (Optional)</label>
-              <button type="button" class="pill" style="padding:2px 8px; font-size:0.7rem;" onclick="document.getElementById('edit-bio').value=''">Clear</button>
-            </div>
-            <textarea id="edit-bio" placeholder="Write whatever you want about yourself..."></textarea>
+            <label for="edit-bio">Bio (Optional)</label>
+            <textarea id="edit-bio" placeholder="Write something about yourself..."></textarea>
           </div>
-
           <div class="field">
-            <label for="edit-study">Where You Study / School (Optional)</label>
+            <label for="edit-study">School / Study (Optional)</label>
             <input id="edit-study" type="text" placeholder="Optional" />
           </div>
-
           <div class="field">
-            <label for="edit-work">Profession or Role (Optional)</label>
+            <label for="edit-work">Role / Profession (Optional)</label>
             <input id="edit-work" type="text" placeholder="Optional" />
           </div>
-
           <div class="field">
-            <label for="edit-place">From / Where You Live (Optional)</label>
+            <label for="edit-place">Location (Optional)</label>
             <input id="edit-place" type="text" placeholder="Optional" />
           </div>
-
           <button type="submit" class="btn btn-primary" id="save-profile-btn">Save Profile</button>
           <div id="edit-profile-msg" class="msg"></div>
         </form>
       </div>
     </div>
 
-    <!-- 24H PULSE STATUS MODAL -->
+    <!-- 24H PULSE MODAL -->
     <div id="pulse-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closePulseModal()">
       <div class="modal-sheet">
         <div class="modal-head">
-          <strong style="font-size:0.98rem;">✨ Drop a 24h Campus Pulse</strong>
+          <strong style="font-size:0.98rem;">✨ 24h Campus Status</strong>
           <button type="button" class="close-btn" onclick="closePulseModal()">✕</button>
         </div>
         <form onsubmit="savePulseStatus(event)">
           <div class="field">
-            <label for="pulse-input">What's your quick status right now?</label>
-            <input id="pulse-input" type="text" maxlength="90" placeholder="e.g., Surviving physics lab, canteen coffee run..." required />
+            <label for="pulse-input">Status Note</label>
+            <input id="pulse-input" type="text" maxlength="90" placeholder="e.g., Study session in library..." required />
           </div>
           <div style="display:flex; gap:8px;">
-            <button type="submit" class="btn btn-primary">Update 24h Status</button>
+            <button type="submit" class="btn btn-primary">Update Status</button>
             <button type="button" class="btn btn-danger btn-sm" onclick="clearMyPulse(); closePulseModal();">Clear</button>
           </div>
         </form>
@@ -1885,7 +1920,7 @@
     <div id="comments-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeComments()">
       <div class="modal-sheet">
         <div class="modal-head">
-          <strong style="font-size:0.98rem;">💬 Campus Comments</strong>
+          <strong style="font-size:0.98rem;">💬 Comments</strong>
           <button type="button" class="close-btn" onclick="closeComments()">✕</button>
         </div>
         <div id="comment-list" class="comment-list"></div>
@@ -1896,7 +1931,7 @@
       </div>
     </div>
 
-    <!-- CREATOR PROFILE MODAL -->
+    <!-- CAMPUS CARD MODAL -->
     <div id="creator-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCreatorProfile()">
       <div class="modal-sheet">
         <div class="modal-head">
@@ -1912,7 +1947,7 @@
         <span>📰</span><span>Feed</span>
       </button>
       <button type="button" class="nav-item" onclick="switchAppTab('chat', this)">
-        <span>💬</span><span>Chat</span>
+        <span>👥</span><span>Groups</span>
       </button>
       <button type="button" class="nav-item" onclick="switchAppTab('reels', this)">
         <span>🎬</span><span>Reels</span>
@@ -2000,7 +2035,8 @@
       karma: 0,
       savedPosts: [],
       friends: [],
-      vibes: []
+      notifiedFriends: [],
+      notifiedGroups: []
     };
 
     let selectedFile = null;
@@ -2013,14 +2049,25 @@
     let isMuted = false;
     let activeFeedFilter = "All";
     let feedSearchQuery = "";
+    let searchDebounceTimer = null;
     let activeCommentPostId = null;
     let unsubComments = null;
-    let selectedChatFriendUid = null;
-    let activeDmId = null;
-    let unsubDm = null;
     let activeGuildId = null;
     let unsubGuildMsgs = null;
+    let activeGuildMessages = [];
     let activeProfileTab = "posts";
+    let seenPostIds = new Set();
+    let seenGuildMsgKeys = new Set();
+    let initialSnapshotDone = false;
+
+    let mediaEditState = {
+      preset: "normal",
+      brightness: 100,
+      contrast: 100,
+      rotate: 0,
+      flipX: false,
+      isVideo: false
+    };
 
     const authView = document.getElementById("auth-view");
     const appViews = document.getElementById("app-views");
@@ -2047,9 +2094,9 @@
     }
 
     const PRESET_TRACKS = [
-      { id: "lofi", title: "🌙 Midnight Study Lofi", sub: "Warm Rhodes & Chill Chords", notes: [261.63, 329.63, 392.00, 493.88, 293.66, 349.23, 440.00, 523.25], tempoMs: 650 },
-      { id: "synthwave", title: "⚡ Neon Campus Pulse", sub: "Bright Synth Arpeggio", notes: [220.00, 277.18, 329.63, 440.00, 246.94, 311.13, 369.99, 493.88], tempoMs: 420 },
-      { id: "zen", title: "🍃 Morning Breeze", sub: "Soft Calm Harmonic Pad", notes: [196.00, 246.94, 293.66, 392.00, 220.00, 261.63, 329.63, 440.00], tempoMs: 820 }
+      { id: "lofi", title: "🌙 Midnight Study Lofi", sub: "Warm Synth · Loop Ready", notes: [261.63, 329.63, 392.00, 493.88, 293.66, 349.23, 440.00, 523.25], tempoMs: 650 },
+      { id: "synthwave", title: "⚡ Neon Campus Pulse", sub: "Bright Synth · Loop Ready", notes: [220.00, 277.18, 329.63, 440.00, 246.94, 311.13, 369.99, 493.88], tempoMs: 420 },
+      { id: "zen", title: "🍃 Morning Breeze", sub: "Soft Pad · Loop Ready", notes: [196.00, 246.94, 293.66, 392.00, 220.00, 261.63, 329.63, 440.00], tempoMs: 820 }
     ];
 
     let musicState = {
@@ -2057,16 +2104,17 @@
       loop: true,
       volume: 0.6,
       trackId: "lofi",
-      customUrl: "",
-      customName: ""
+      streamUrl: "",
+      streamTitle: "",
+      streamSource: ""
     };
 
     let audioCtx = null;
     let masterGain = null;
     let synthTimer = null;
     let synthStep = 0;
-    let customAudioEl = new Audio();
-    customAudioEl.loop = true;
+    let streamAudioEl = new Audio();
+    streamAudioEl.loop = true;
 
     function loadSavedMusicPrefs() {
       try {
@@ -2075,13 +2123,17 @@
           const parsed = JSON.parse(raw);
           musicState.loop = parsed.loop !== undefined ? Boolean(parsed.loop) : true;
           musicState.volume = typeof parsed.volume === "number" ? Math.min(1, Math.max(0, parsed.volume)) : 0.6;
-          if (PRESET_TRACKS.some(t => t.id === parsed.trackId)) {
-            musicState.trackId = parsed.trackId;
+          if (PRESET_TRACKS.some(t => t.id === parsed.trackId)) musicState.trackId = parsed.trackId;
+          if (parsed.streamUrl) {
+            musicState.streamUrl = parsed.streamUrl;
+            musicState.streamTitle = parsed.streamTitle || "Online Track";
+            musicState.streamSource = parsed.streamSource || "Online Audio";
+            streamAudioEl.src = musicState.streamUrl;
           }
         }
       } catch (_) {}
-      customAudioEl.volume = musicState.volume;
-      customAudioEl.loop = musicState.loop;
+      streamAudioEl.volume = musicState.volume;
+      streamAudioEl.loop = musicState.loop;
       document.getElementById("music-volume-slider").value = Math.round(musicState.volume * 100);
       document.getElementById("volume-pct-label").textContent = `${Math.round(musicState.volume * 100)}%`;
       document.getElementById("slot-loop-btn").classList.toggle("active", musicState.loop);
@@ -2094,7 +2146,10 @@
         localStorage.setItem("friendzy_music_prefs", JSON.stringify({
           loop: musicState.loop,
           volume: musicState.volume,
-          trackId: musicState.trackId
+          trackId: musicState.trackId,
+          streamUrl: musicState.streamSource === "Online Audio" ? musicState.streamUrl : "",
+          streamTitle: musicState.streamSource === "Online Audio" ? musicState.streamTitle : "",
+          streamSource: musicState.streamSource === "Online Audio" ? musicState.streamSource : ""
         }));
       } catch (_) {}
     }
@@ -2107,16 +2162,13 @@
         masterGain.gain.value = musicState.volume * 0.14;
         masterGain.connect(audioCtx.destination);
       }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
     }
 
     function playSynthStep() {
-      if (!musicState.playing || musicState.customUrl) return;
+      if (!musicState.playing || musicState.streamUrl) return;
       ensureAudioContext();
       const track = PRESET_TRACKS.find(t => t.id === musicState.trackId) || PRESET_TRACKS[0];
-
       if (synthStep >= track.notes.length) {
         if (!musicState.loop) {
           stopBackgroundMusic(false);
@@ -2124,20 +2176,16 @@
         }
         synthStep = 0;
       }
-
       const freq = track.notes[synthStep % track.notes.length];
       synthStep += 1;
-
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const noteGain = audioCtx.createGain();
       osc.type = musicState.trackId === "synthwave" ? "triangle" : "sine";
       osc.frequency.setValueAtTime(freq, now);
-
       noteGain.gain.setValueAtTime(0.001, now);
       noteGain.gain.exponentialRampToValueAtTime(0.85, now + 0.06);
       noteGain.gain.exponentialRampToValueAtTime(0.001, now + (track.tempoMs / 1000) * 0.92);
-
       osc.connect(noteGain);
       noteGain.connect(masterGain);
       osc.start(now);
@@ -2146,12 +2194,12 @@
 
     function startBackgroundMusic() {
       musicState.playing = true;
-      if (musicState.customUrl) {
-        customAudioEl.loop = musicState.loop;
-        customAudioEl.volume = musicState.volume;
-        customAudioEl.play().catch(() => {});
+      if (musicState.streamUrl) {
+        streamAudioEl.loop = musicState.loop;
+        streamAudioEl.volume = musicState.volume;
+        streamAudioEl.play().catch(() => {});
       } else {
-        customAudioEl.pause();
+        streamAudioEl.pause();
         ensureAudioContext();
         if (masterGain) masterGain.gain.value = musicState.volume * 0.14;
         if (synthTimer) clearInterval(synthTimer);
@@ -2169,21 +2217,18 @@
         clearInterval(synthTimer);
         synthTimer = null;
       }
-      customAudioEl.pause();
+      streamAudioEl.pause();
       updateMusicPlayerUI();
     }
 
     window.toggleBackgroundMusic = function() {
-      if (musicState.playing) {
-        stopBackgroundMusic(false);
-      } else {
-        startBackgroundMusic();
-      }
+      if (musicState.playing) stopBackgroundMusic(false);
+      else startBackgroundMusic();
     };
 
     window.toggleMusicLoop = function() {
       musicState.loop = !musicState.loop;
-      customAudioEl.loop = musicState.loop;
+      streamAudioEl.loop = musicState.loop;
       document.getElementById("slot-loop-btn").classList.toggle("active", musicState.loop);
       saveMusicPrefs();
       updateMusicPlayerUI();
@@ -2192,7 +2237,7 @@
     window.setMusicVolume = function(val) {
       const pct = Math.max(0, Math.min(100, Number(val)));
       musicState.volume = pct / 100;
-      customAudioEl.volume = musicState.volume;
+      streamAudioEl.volume = musicState.volume;
       if (masterGain && audioCtx) {
         masterGain.gain.setTargetAtTime(musicState.volume * 0.14, audioCtx.currentTime, 0.04);
       }
@@ -2201,8 +2246,9 @@
     };
 
     window.selectPresetTrack = function(trackId) {
-      musicState.customUrl = "";
-      musicState.customName = "";
+      musicState.streamUrl = "";
+      musicState.streamTitle = "";
+      musicState.streamSource = "";
       musicState.trackId = trackId;
       saveMusicPrefs();
       renderPresetTrackList();
@@ -2212,20 +2258,45 @@
     window.handleCustomAudioUpload = function(e) {
       const file = e.target.files[0];
       if (!file) return;
-      if (musicState.customUrl) {
-        URL.revokeObjectURL(musicState.customUrl);
+      if (musicState.streamUrl && musicState.streamSource === "Uploaded File") {
+        URL.revokeObjectURL(musicState.streamUrl);
       }
       const objectUrl = URL.createObjectURL(file);
-      musicState.customUrl = objectUrl;
-      musicState.customName = file.name.replace(/\.[^/.]+$/, "");
-      customAudioEl.src = objectUrl;
-      customAudioEl.loop = musicState.loop;
-      customAudioEl.volume = musicState.volume;
+      musicState.streamUrl = objectUrl;
+      musicState.streamTitle = file.name.replace(/\.[^/.]+$/, "");
+      musicState.streamSource = "Uploaded File";
+      streamAudioEl.src = objectUrl;
       renderPresetTrackList();
       startBackgroundMusic();
     };
 
-    customAudioEl.addEventListener("ended", () => {
+    window.addOnlineMusicTrack = function() {
+      const titleInput = document.getElementById("online-music-title");
+      const urlInput = document.getElementById("online-music-url");
+      const msgEl = document.getElementById("online-music-msg");
+      const rawUrl = (urlInput.value || "").trim();
+
+      if (!/^https?:\/\/.+/i.test(rawUrl)) {
+        setMsg(msgEl, "Enter a valid http/https audio URL.", "error");
+        return;
+      }
+
+      const customTitle = (titleInput.value || "").trim();
+      const fallbackName = decodeURIComponent(rawUrl.split("/").pop()?.split("?")[0] || "Online Track");
+      musicState.streamUrl = rawUrl;
+      musicState.streamTitle = customTitle || fallbackName.slice(0, 36);
+      musicState.streamSource = "Online Audio";
+      streamAudioEl.src = rawUrl;
+      saveMusicPrefs();
+      renderPresetTrackList();
+      startBackgroundMusic();
+      urlInput.value = "";
+      titleInput.value = "";
+      setMsg(msgEl, "Added & playing online track!", "success");
+      setTimeout(() => setMsg(msgEl, ""), 2500);
+    };
+
+    streamAudioEl.addEventListener("ended", () => {
       if (!musicState.loop) {
         musicState.playing = false;
         updateMusicPlayerUI();
@@ -2235,19 +2306,19 @@
     function renderPresetTrackList() {
       const list = document.getElementById("preset-track-list");
       let html = "";
-      if (musicState.customUrl) {
+      if (musicState.streamUrl) {
         html += `
           <div class="track-item active" onclick="startBackgroundMusic()">
             <div style="min-width:0;">
-              <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🎶 ${escapeHtml(musicState.customName || "Custom Audio")}</div>
-              <div style="font-size:0.68rem; color:var(--accent-2);">Uploaded Device Audio</div>
+              <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🎶 ${escapeHtml(musicState.streamTitle || "Track")}</div>
+              <div style="font-size:0.68rem; color:var(--accent-2);">${escapeHtml(musicState.streamSource || "Audio")}</div>
             </div>
             <span>▶</span>
           </div>
         `;
       }
       html += PRESET_TRACKS.map(t => {
-        const isAct = !musicState.customUrl && musicState.trackId === t.id;
+        const isAct = !musicState.streamUrl && musicState.trackId === t.id;
         return `
           <div class="track-item ${isAct ? "active" : ""}" onclick="selectPresetTrack('${t.id}')">
             <div style="min-width:0;">
@@ -2268,9 +2339,9 @@
       const titleEl = document.getElementById("now-playing-title");
       const subEl = document.getElementById("now-playing-sub");
 
-      if (musicState.customUrl) {
-        titleEl.textContent = `🎶 ${musicState.customName || "Custom Audio"}`;
-        subEl.textContent = `Custom File · ${musicState.loop ? "Loop ON" : "Play Once"}`;
+      if (musicState.streamUrl) {
+        titleEl.textContent = `🎶 ${musicState.streamTitle || "Track"}`;
+        subEl.textContent = `${musicState.streamSource} · ${musicState.loop ? "Loop ON" : "Play Once"}`;
       } else {
         const track = PRESET_TRACKS.find(t => t.id === musicState.trackId) || PRESET_TRACKS[0];
         titleEl.textContent = track.title;
@@ -2298,45 +2369,72 @@
       backdrop.classList.toggle("hidden", !shouldOpen);
     };
 
-    window.jumpToGuilds = function() {
-      const orbitNav = document.querySelectorAll(".nav-item")[3];
-      switchAppTab("orbit", orbitNav);
-      switchOrbitSubTab("guilds");
+    window.jumpToGroupsTab = function() {
+      const chatNav = document.querySelectorAll(".nav-item")[1];
+      switchAppTab("chat", chatNav);
+    };
+
+    function showToast(text) {
+      const toast = document.getElementById("checkin-toast");
+      toast.textContent = text;
+      toast.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.add("hidden"), 4200);
+    }
+
+    function maybeTriggerBrowserNotification(title, body) {
+      if (!("Notification" in window)) return;
+      if (Notification.permission === "granted" && document.hidden) {
+        try { new Notification(title, { body }); } catch (_) {}
+      }
+    }
+
+    window.toggleFriendNotification = async function(targetUid) {
+      if (!currentUser || !targetUid) return;
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+      const list = currentProfile.notifiedFriends || [];
+      const enabled = list.includes(targetUid);
+      await updateDoc(doc(db, "users", currentUser.uid), {
+        notifiedFriends: enabled ? arrayRemove(targetUid) : arrayUnion(targetUid)
+      });
+      showToast(enabled ? "🔕 Post alerts off for this friend" : "🔔 Post alerts on for this friend");
+    };
+
+    window.toggleActiveGroupNotif = async function() {
+      if (!currentUser || !activeGuildId) return;
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+      const list = currentProfile.notifiedGroups || [];
+      const enabled = list.includes(activeGuildId);
+      await updateDoc(doc(db, "users", currentUser.uid), {
+        notifiedGroups: enabled ? arrayRemove(activeGuildId) : arrayUnion(activeGuildId)
+      });
+      updateActiveGroupHeaderUI();
+      showToast(enabled ? "🔕 Group notifications muted" : "🔔 Group notifications enabled");
     };
 
     function getLocalDateKey(offsetDays = 0) {
       const d = new Date(Date.now() + offsetDays * 86400000);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
-    }
-
-    function showCheckInToast(streak) {
-      const toast = document.getElementById("checkin-toast");
-      toast.textContent = `⚡ +1 Daily Check-In Karma (${streak}d Streak)`;
-      toast.classList.remove("hidden");
-      setTimeout(() => toast.classList.add("hidden"), 4000);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     async function claimDailyLoginKarma(uid, userData) {
       const todayKey = getLocalDateKey(0);
       if (userData.lastDailyCheckIn === todayKey) return;
-
       const yesterdayKey = getLocalDateKey(-1);
-      const nextStreak = userData.lastDailyCheckIn === yesterdayKey
-        ? (userData.dailyStreak || 1) + 1
-        : 1;
-
+      const nextStreak = userData.lastDailyCheckIn === yesterdayKey ? (userData.dailyStreak || 1) + 1 : 1;
       try {
         await updateDoc(doc(db, "users", uid), {
           lastDailyCheckIn: todayKey,
           dailyStreak: nextStreak,
           karma: increment(1)
         });
-        showCheckInToast(nextStreak);
+        showToast(`⚡ +1 Daily Check-In Karma (${nextStreak}d Streak)`);
       } catch (err) {
-        console.error("Daily check-in error:", err);
+        console.error(err);
       }
     }
 
@@ -2390,7 +2488,24 @@
       return myFriends.includes(targetUser.uid) || theirFriends.includes(currentUser.uid);
     }
 
-    // CREATOR MODE
+    window.openMediaLightbox = function(url, mediaType = "image", title = "Media", caption = "") {
+      if (!url) return;
+      document.getElementById("lightbox-title").textContent = title;
+      document.getElementById("lightbox-caption").textContent = caption || "";
+      const body = document.getElementById("lightbox-body");
+      if (mediaType === "video") {
+        body.innerHTML = `<video src="${escapeHtml(url)}" controls autoplay playsinline style="width:100%; max-height:72dvh; object-fit:contain;"></video>`;
+      } else {
+        body.innerHTML = `<img src="${escapeHtml(url)}" alt="Full view" style="width:100%; max-height:72dvh; object-fit:contain;" />`;
+      }
+      document.getElementById("media-lightbox-modal").classList.remove("hidden");
+    };
+
+    window.closeMediaLightbox = function() {
+      document.getElementById("media-lightbox-modal").classList.add("hidden");
+      document.getElementById("lightbox-body").innerHTML = "";
+    };
+
     window.openCreatorModal = function() {
       if (!currentUser || !isCreatorAccount(currentProfile)) return;
       setMsg(document.getElementById("creator-action-msg"), "");
@@ -2404,17 +2519,12 @@
 
     async function setUserBanStatus(targetUid, banned, reason = "Suspended by a Friendzy creator.") {
       if (!currentUser || !isCreatorAccount(currentProfile) || !targetUid) return;
-      if (targetUid === currentUser.uid) {
-        throw new Error("You cannot ban your own creator account.");
-      }
+      if (targetUid === currentUser.uid) throw new Error("You cannot ban your own creator account.");
       const targetUser = allUsersMap[targetUid];
-      if (targetUser && isCreatorAccount(targetUser)) {
-        throw new Error("Creator accounts cannot be banned.");
-      }
-
+      if (targetUser && isCreatorAccount(targetUser)) throw new Error("Creator accounts cannot be banned.");
       await updateDoc(doc(db, "users", targetUid), {
         isBanned: Boolean(banned),
-        banReason: banned ? (reason || "Suspended by a Friendzy creator.") : ""
+        banReason: banned ? reason : ""
       });
     }
 
@@ -2432,11 +2542,7 @@
     window.banUserFromInput = async function() {
       const raw = document.getElementById("ban-target-input").value.trim();
       const msgEl = document.getElementById("creator-action-msg");
-      if (!raw) {
-        setMsg(msgEl, "Enter a @username, email, or user UID.", "error");
-        return;
-      }
-
+      if (!raw) return setMsg(msgEl, "Enter a @username, email, or user UID.", "error");
       const lowerRaw = raw.toLowerCase();
       const handle = cleanHandle(raw);
       const target = Object.values(allUsersMap).find(u =>
@@ -2444,12 +2550,7 @@
         (u.email && u.email.toLowerCase() === lowerRaw) ||
         (handle && cleanHandle(u.username) === handle)
       );
-
-      if (!target) {
-        setMsg(msgEl, "No matching user ID found in campus users.", "error");
-        return;
-      }
-
+      if (!target) return setMsg(msgEl, "No matching user ID found.", "error");
       try {
         await setUserBanStatus(target.uid, true);
         document.getElementById("ban-target-input").value = "";
@@ -2464,11 +2565,6 @@
       const container = document.getElementById("creator-users-list");
       if (!container) return;
       const list = Object.values(allUsersMap);
-      if (!list.length) {
-        container.innerHTML = `<div style="color:var(--muted); font-size:0.82rem;">No users found.</div>`;
-        return;
-      }
-
       container.innerHTML = list.map(u => {
         const isCreator = isCreatorAccount(u);
         const isSelf = currentUser && u.uid === currentUser.uid;
@@ -2476,11 +2572,11 @@
           <div class="user-row">
             <div style="min-width:0;">
               <div class="author-name-row">
-                <strong style="font-size:0.88rem;">${escapeHtml(u.name || "Student")}</strong>
+                <strong style="font-size:0.86rem;">${escapeHtml(u.name || "Student")}</strong>
                 ${renderCreatorBadgeHtml(u)}
                 ${u.isBanned ? `<span class="banned-tag">BANNED</span>` : ""}
               </div>
-              <div class="handle-text">@${escapeHtml(u.username || "student")} · <span style="color:var(--muted); font-size:0.7rem;">UID: ${escapeHtml(u.uid)}</span></div>
+              <div class="handle-text">@${escapeHtml(u.username || "student")}</div>
             </div>
             ${!isCreator && !isSelf ? `
               <button type="button" class="btn btn-sm ${u.isBanned ? "btn-accent" : "btn-danger"}" onclick="toggleBanUser('${u.uid}', ${Boolean(u.isBanned)})">
@@ -2492,7 +2588,6 @@
       }).join("");
     }
 
-    // AUTH (NO SCHOOL INVITE CODE)
     window.switchAuthTab = function(mode) {
       const isSignup = mode === "signup";
       document.getElementById("tab-signup").classList.toggle("active", isSignup);
@@ -2511,26 +2606,19 @@
       const password = document.getElementById("signup-password").value;
 
       if (handle.length < 3) {
-        setMsg(authMsg, "Username must be at least 3 characters (letters, numbers, _).", "error");
-        return;
+        return setMsg(authMsg, "Username must be at least 3 characters (letters, numbers, _).", "error");
       }
 
       btn.disabled = true;
-      setMsg(authMsg, "Creating campus account...");
+      setMsg(authMsg, "Creating account...");
 
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, password);
         let finalHandle = handle;
-        let handleAdjusted = false;
-
-        try {
-          const existing = await getDocs(query(collection(db, "users"), where("username", "==", handle)));
-          const takenByOther = existing.docs.some(d => d.id !== cred.user.uid);
-          if (takenByOther) {
-            finalHandle = `${handle.slice(0, 14)}_${cred.user.uid.slice(0, 4)}`;
-            handleAdjusted = true;
-          }
-        } catch (_) {}
+        const existing = await getDocs(query(collection(db, "users"), where("username", "==", handle)));
+        if (existing.docs.some(d => d.id !== cred.user.uid)) {
+          finalHandle = `${handle.slice(0, 14)}_${cred.user.uid.slice(0, 4)}`;
+        }
 
         const todayKey = getLocalDateKey(0);
         await setDoc(doc(db, "users", cred.user.uid), {
@@ -2554,18 +2642,12 @@
           karma: 11,
           savedPosts: [],
           friends: [],
-          vibes: [],
+          notifiedFriends: [],
+          notifiedGroups: [],
           joinedAt: serverTimestamp()
         });
 
-        showCheckInToast(1);
-        setMsg(
-          authMsg,
-          handleAdjusted
-            ? `Account created! @${handle} was taken, so we set your handle to @${finalHandle}.`
-            : "Account created! Welcome to Friendzy.",
-          "success"
-        );
+        showToast("⚡ +1 Daily Check-In Karma (1d Streak)");
         document.getElementById("signup-form").reset();
       } catch (err) {
         setMsg(authMsg, err.message || "Could not create account.", "error");
@@ -2579,10 +2661,8 @@
       const btn = document.getElementById("login-btn");
       const email = document.getElementById("login-email").value.trim();
       const password = document.getElementById("login-password").value;
-
       btn.disabled = true;
       setMsg(authMsg, "Logging in...");
-
       try {
         await signInWithEmailAndPassword(auth, email, password);
         setMsg(authMsg, "");
@@ -2625,24 +2705,20 @@
       if (tabName === "reels") {
         if (musicState.playing) stopBackgroundMusic(true);
         renderReels();
-      } else {
-        if (musicState.playing) startBackgroundMusic();
+      } else if (musicState.playing) {
+        startBackgroundMusic();
       }
 
-      if (tabName === "chat") renderFullChatPage();
+      if (tabName === "chat") renderGroupChatPage();
       if (tabName === "profile") renderProfileView();
-      if (tabName === "orbit") {
-        renderOrbitAndRanks();
-        renderGuildsList();
-      }
+      if (tabName === "orbit") renderOrbitAndRanks();
     };
 
     window.switchOrbitSubTab = function(sub) {
-      ["friends", "guilds", "ranks"].forEach(name => {
+      ["friends", "ranks"].forEach(name => {
         document.getElementById(`orbit-sub-${name}`).classList.toggle("active", name === sub);
         document.getElementById(`orbit-pane-${name}`).classList.toggle("hidden", name !== sub);
       });
-      if (sub === "guilds") renderGuildsList();
     };
 
     window.setFeedFilter = function(filterName, el) {
@@ -2652,27 +2728,125 @@
       renderFeed();
     };
 
-    window.setFeedSearchQuery = function(val) {
-      feedSearchQuery = (val || "").trim().toLowerCase();
-      renderFeed();
+    window.handleFeedSearchInput = function(val) {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        feedSearchQuery = (val || "").trim().toLowerCase();
+        renderFeed();
+      }, 120);
     };
 
     window.clearFeedSearch = function() {
+      clearTimeout(searchDebounceTimer);
       feedSearchQuery = "";
       document.getElementById("feed-search-input").value = "";
       renderFeed();
     };
 
-    async function uploadToCloudinary(file) {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("upload_preset", APP_CONFIG.cloudinaryUploadPreset);
+    function getCssFilterString() {
+      let base = `brightness(${mediaEditState.brightness}%) contrast(${mediaEditState.contrast}%)`;
+      if (mediaEditState.preset === "vivid") base += " saturate(1.45)";
+      else if (mediaEditState.preset === "warm") base += " sepia(0.28) saturate(1.25)";
+      else if (mediaEditState.preset === "cool") base += " hue-rotate(15deg) saturate(1.15)";
+      else if (mediaEditState.preset === "bw") base += " grayscale(1)";
+      return base;
+    }
 
+    function applyMediaEditorStyles() {
+      const previewBox = document.getElementById("media-preview-box");
+      const mediaEl = previewBox.querySelector("img, video");
+      if (!mediaEl) return;
+      const scaleX = mediaEditState.flipX ? -1 : 1;
+      mediaEl.style.filter = getCssFilterString();
+      mediaEl.style.transform = `rotate(${mediaEditState.rotate}deg) scaleX(${scaleX})`;
+    }
+
+    window.applyMediaFilterPreset = function(preset, btn) {
+      mediaEditState.preset = preset;
+      document.querySelectorAll("#media-filter-chips .filter-chip").forEach(c => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      applyMediaEditorStyles();
+    };
+
+    window.updateMediaAdjustments = function() {
+      const b = Number(document.getElementById("edit-bright").value);
+      const c = Number(document.getElementById("edit-contrast").value);
+      mediaEditState.brightness = b;
+      mediaEditState.contrast = c;
+      document.getElementById("edit-bright-val").textContent = `${b}%`;
+      document.getElementById("edit-contrast-val").textContent = `${c}%`;
+      applyMediaEditorStyles();
+    };
+
+    window.rotateMediaEdit = function() {
+      mediaEditState.rotate = (mediaEditState.rotate + 90) % 360;
+      applyMediaEditorStyles();
+    };
+
+    window.flipMediaEdit = function() {
+      mediaEditState.flipX = !mediaEditState.flipX;
+      applyMediaEditorStyles();
+    };
+
+    window.resetMediaEdits = function() {
+      mediaEditState.preset = "normal";
+      mediaEditState.brightness = 100;
+      mediaEditState.contrast = 100;
+      mediaEditState.rotate = 0;
+      mediaEditState.flipX = false;
+      document.getElementById("edit-bright").value = 100;
+      document.getElementById("edit-contrast").value = 100;
+      document.getElementById("edit-bright-val").textContent = "100%";
+      document.getElementById("edit-contrast-val").textContent = "100%";
+      document.getElementById("trim-start").value = 0;
+      document.getElementById("trim-end").value = 0;
+      document.querySelectorAll("#media-filter-chips .filter-chip").forEach((chip, i) => {
+        chip.classList.toggle("active", i === 0);
+      });
+      applyMediaEditorStyles();
+    };
+
+    async function renderEditedImageBlob(file) {
+      const img = await new Promise((resolve, reject) => {
+        const i = new Image();
+        const url = URL.createObjectURL(file);
+        i.onload = () => { URL.revokeObjectURL(url); resolve(i); };
+        i.onerror = reject;
+        i.src = url;
+      });
+
+      const swapped = mediaEditState.rotate % 180 !== 0;
+      const cw = swapped ? img.naturalHeight : img.naturalWidth;
+      const ch = swapped ? img.naturalWidth : img.naturalHeight;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.min(cw, 1920);
+      const scale = canvas.width / cw;
+      canvas.height = Math.round(ch * scale);
+
+      const ctx = canvas.getContext("2d");
+      ctx.filter = getCssFilterString();
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.rotate((mediaEditState.rotate * Math.PI) / 180);
+      ctx.scale(mediaEditState.flipX ? -1 : 1, 1);
+
+      const drawW = (swapped ? img.naturalHeight : img.naturalWidth) * scale;
+      const drawH = (swapped ? img.naturalWidth : img.naturalHeight) * scale;
+      ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+
+      return await new Promise((resolve) => {
+        canvas.toBlob((blob) => resolve(blob || file), "image/jpeg", 0.9);
+      });
+    }
+
+    async function uploadToCloudinary(fileOrBlob, filename = "media") {
+      const formData = new FormData();
+      formData.append("file", fileOrBlob, filename);
+      formData.append("upload_preset", APP_CONFIG.cloudinaryUploadPreset);
       const endpoint = `https://api.cloudinary.com/v1_1/${APP_CONFIG.cloudinaryCloudName}/auto/upload`;
       const res = await fetch(endpoint, { method: "POST", body: formData });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error?.message || "Cloudinary upload failed.");
-      const isGif = file.type === "image/gif" || /\.gif$/i.test(file.name || "");
+      const isGif = (fileOrBlob.type === "image/gif") || /\.gif$/i.test(filename || "");
       return {
         url: data.secure_url,
         mediaType: data.resource_type === "video" ? "video" : (isGif ? "gif" : "image")
@@ -2682,10 +2856,14 @@
     window.handleFileSelect = function(e) {
       const file = e.target.files[0];
       const previewBox = document.getElementById("media-preview-box");
+      const editorBox = document.getElementById("media-editor-box");
+      const trimBox = document.getElementById("video-trim-controls");
+
       if (!file) {
         selectedFile = null;
         previewBox.classList.add("hidden");
         previewBox.innerHTML = "";
+        editorBox.classList.add("hidden");
         return;
       }
       if (file.size > 40 * 1024 * 1024) {
@@ -2693,16 +2871,24 @@
         e.target.value = "";
         return;
       }
+
       selectedFile = file;
+      resetMediaEdits();
       const url = URL.createObjectURL(file);
       const isVideo = file.type.startsWith("video/");
+      mediaEditState.isVideo = isVideo;
+
       if (isVideo) {
         document.getElementById("post-tag").value = "Reel";
         previewBox.innerHTML = `<video src="${url}" controls muted playsinline></video>`;
+        trimBox.classList.remove("hidden");
       } else {
         previewBox.innerHTML = `<img src="${url}" alt="Preview" />`;
+        trimBox.classList.add("hidden");
       }
+
       previewBox.classList.remove("hidden");
+      editorBox.classList.remove("hidden");
       setMsg(document.getElementById("post-msg"), "");
     };
 
@@ -2714,21 +2900,35 @@
       const btn = document.getElementById("publish-btn");
 
       if (!text && !selectedFile) {
-        setMsg(postMsg, "Write something or pick a photo/video first!", "error");
-        return;
+        return setMsg(postMsg, "Write something or pick a photo/video first!", "error");
       }
 
       btn.disabled = true;
-      setMsg(postMsg, selectedFile ? "Uploading to Cloudinary..." : "Publishing...");
+      setMsg(postMsg, selectedFile ? "Preparing & uploading media..." : "Publishing...");
 
       try {
         let mediaUrl = "";
         let mediaType = "none";
+        let finalTag = tag;
 
         if (selectedFile) {
-          const uploaded = await uploadToCloudinary(selectedFile);
-          mediaUrl = uploaded.url;
-          mediaType = uploaded.mediaType;
+          if (selectedFile.type.startsWith("image/") && selectedFile.type !== "image/gif") {
+            const editedBlob = await renderEditedImageBlob(selectedFile);
+            const uploaded = await uploadToCloudinary(editedBlob, selectedFile.name || "photo.jpg");
+            mediaUrl = uploaded.url;
+            mediaType = uploaded.mediaType;
+          } else {
+            const trimStart = Math.max(0, Number(document.getElementById("trim-start").value) || 0);
+            const trimEnd = Math.max(0, Number(document.getElementById("trim-end").value) || 0);
+            const uploaded = await uploadToCloudinary(selectedFile, selectedFile.name || "reel.mp4");
+            mediaUrl = uploaded.url;
+            mediaType = uploaded.mediaType;
+            if (mediaType === "video" && (trimStart > 0 || trimEnd > trimStart) && mediaUrl.includes("/upload/")) {
+              const trimSeg = trimEnd > trimStart ? `so_${trimStart},eo_${trimEnd}` : `so_${trimStart}`;
+              mediaUrl = mediaUrl.replace("/upload/", `/upload/${trimSeg}/`);
+            }
+            if (mediaType === "video") finalTag = "Reel";
+          }
         }
 
         const karmaEarned = mediaType === "video" ? 15 : 5;
@@ -2738,7 +2938,7 @@
           authorName: currentProfile.name || "Student",
           authorUsername: currentProfile.username || "student",
           text,
-          tag: mediaType === "video" ? "Reel" : tag,
+          tag: finalTag,
           mediaUrl,
           mediaType,
           likes: [],
@@ -2754,10 +2954,12 @@
         document.getElementById("media-input").value = "";
         document.getElementById("media-preview-box").classList.add("hidden");
         document.getElementById("media-preview-box").innerHTML = "";
+        document.getElementById("media-editor-box").classList.add("hidden");
         selectedFile = null;
+        resetMediaEdits();
 
-        setMsg(postMsg, `Posted! +${karmaEarned} Campus Karma earned.`, "success");
-        setTimeout(() => setMsg(postMsg, ""), 3000);
+        setMsg(postMsg, `Posted! +${karmaEarned} Karma earned.`, "success");
+        setTimeout(() => setMsg(postMsg, ""), 2800);
       } catch (err) {
         setMsg(postMsg, err.message || "Could not publish post.", "error");
       } finally {
@@ -2769,22 +2971,15 @@
       if (!currentUser) return;
       const post = allPosts.find(p => p.id === postId);
       if (!post) return;
-      const canDelete = post.uid === currentUser.uid || isCreatorAccount(currentProfile);
-      if (!canDelete) return;
+      if (post.uid !== currentUser.uid && !isCreatorAccount(currentProfile)) return;
       if (!confirm("Delete this post or reel permanently?")) return;
-
       closePostMenu();
-      try {
-        await deleteDoc(doc(db, "posts", postId));
-      } catch (err) {
-        console.error("Delete error:", err);
-      }
+      await deleteDoc(doc(db, "posts", postId));
     };
 
     window.openPostMenu = function(postId) {
       const post = allPosts.find(p => p.id === postId);
       if (!post) return;
-
       const author = allUsersMap[post.uid] || { name: post.authorName, username: post.authorUsername, uid: post.uid };
       const isMine = currentUser && post.uid === currentUser.uid;
       const creatorModeActive = Boolean(currentUser) && isCreatorAccount(currentProfile);
@@ -2796,8 +2991,14 @@
       document.getElementById("post-menu-title").textContent = `${kind} Options`;
       document.getElementById("post-menu-content").innerHTML = `
         <div class="menu-action-list">
+          ${post.mediaUrl ? `
+            <button type="button" class="menu-action-item" onclick="closePostMenu(); openMediaLightbox('${escapeHtml(post.mediaUrl)}', '${escapeHtml(post.mediaType)}', '${escapeHtml(kind)}', '${escapeHtml(post.text || "")}')">
+              <span>🔍 Open Full Media</span>
+              <span>›</span>
+            </button>
+          ` : ""}
           <button type="button" class="menu-action-item" onclick="showPostAbout('${post.id}')">
-            <span>ℹ️ About ${escapeHtml(kind)} & Description</span>
+            <span>ℹ️ About ${escapeHtml(kind)}</span>
             <span>›</span>
           </button>
           <button type="button" class="menu-action-item" onclick="toggleSave('${post.id}'); openPostMenu('${post.id}');">
@@ -2810,60 +3011,39 @@
           </button>
           ${creatorModeActive && !isMine && !targetIsCreator ? `
             <button type="button" class="menu-action-item danger" onclick="closePostMenu(); toggleBanUser('${post.uid}', ${Boolean(author.isBanned)}).then(() => openCreatorModal());">
-              <span>🚫 ${author.isBanned ? "Unban Author ID" : "Ban Author ID (@" + escapeHtml(author.username || "student") + ")"}</span>
+              <span>🚫 ${author.isBanned ? "Unban Author ID" : "Ban Author ID"}</span>
               <span>Creator</span>
             </button>
           ` : ""}
           ${canDelete ? `
             <button type="button" class="menu-action-item danger" onclick="deletePost('${post.id}')">
-              <span>🗑 Delete ${escapeHtml(kind)}${!isMine ? " (Creator)" : ""}</span>
+              <span>🗑 Delete ${escapeHtml(kind)}</span>
               <span>Remove</span>
             </button>
           ` : ""}
         </div>
       `;
-
       document.getElementById("post-menu-modal").classList.remove("hidden");
     };
 
     window.showPostAbout = function(postId) {
       const post = allPosts.find(p => p.id === postId);
       if (!post) return;
-
       const author = allUsersMap[post.uid] || { name: post.authorName, username: post.authorUsername };
       const kind = getPostKindLabel(post);
-
       document.getElementById("post-menu-title").textContent = `About ${kind}`;
       document.getElementById("post-menu-content").innerHTML = `
         <div class="about-detail-box">
-          <div style="font-size:0.75rem; font-weight:700; color:var(--accent-2); margin-bottom:4px;">Description / Caption</div>
-          <p style="font-size:0.88rem; line-height:1.45; color:var(--text); white-space:pre-wrap;">${escapeHtml(post.text || "No description provided.")}</p>
+          <div style="font-size:0.75rem; font-weight:700; color:var(--accent-2); margin-bottom:4px;">Description</div>
+          <p style="font-size:0.86rem; line-height:1.45; white-space:pre-wrap;">${escapeHtml(post.text || "No description provided.")}</p>
         </div>
-
         <div class="about-detail-box">
-          <div class="about-row">
-            <span style="color:var(--muted);">Content Type</span>
-            <strong>${escapeHtml(kind)}</strong>
-          </div>
-          <div class="about-row">
-            <span style="color:var(--muted);">Topic Tag</span>
-            <strong>${escapeHtml(post.tag || "Campus Vibe")}</strong>
-          </div>
-          <div class="about-row">
-            <span style="color:var(--muted);">Creator</span>
-            <strong>${escapeHtml(author.name || post.authorName || "Student")} (@${escapeHtml(author.username || post.authorUsername || "student")})</strong>
-          </div>
-          <div class="about-row">
-            <span style="color:var(--muted);">Posted</span>
-            <strong>${formatTime(post.createdAt)}</strong>
-          </div>
-          <div class="about-row">
-            <span style="color:var(--muted);">Engagement</span>
-            <strong>${(post.likes || []).length} Likes · ${post.commentCount ?? 0} Comments</strong>
-          </div>
+          <div class="about-row"><span style="color:var(--muted);">Type</span><strong>${escapeHtml(kind)}</strong></div>
+          <div class="about-row"><span style="color:var(--muted);">Tag</span><strong>${escapeHtml(post.tag || "Campus Vibe")}</strong></div>
+          <div class="about-row"><span style="color:var(--muted);">By</span><strong>${escapeHtml(author.name || "Student")} (@${escapeHtml(author.username || "student")})</strong></div>
+          <div class="about-row"><span style="color:var(--muted);">Posted</span><strong>${formatTime(post.createdAt)}</strong></div>
         </div>
-
-        <button type="button" class="btn btn-secondary" style="margin-top:12px;" onclick="openPostMenu('${post.id}')">← Back to Options</button>
+        <button type="button" class="btn btn-secondary" style="margin-top:12px;" onclick="openPostMenu('${post.id}')">← Back</button>
       `;
     };
 
@@ -2884,9 +3064,8 @@
     window.savePulseStatus = async function(e) {
       e.preventDefault();
       if (!currentUser) return;
-      const note = document.getElementById("pulse-input").value.trim();
       await updateDoc(doc(db, "users", currentUser.uid), {
-        statusNote: note,
+        statusNote: document.getElementById("pulse-input").value.trim(),
         statusUpdatedAt: Date.now()
       });
       closePulseModal();
@@ -2894,44 +3073,29 @@
 
     window.clearMyPulse = async function() {
       if (!currentUser) return;
-      await updateDoc(doc(db, "users", currentUser.uid), {
-        statusNote: "",
-        statusUpdatedAt: null
-      });
+      await updateDoc(doc(db, "users", currentUser.uid), { statusNote: "", statusUpdatedAt: null });
     };
 
     function renderPulseStrip() {
       const strip = document.getElementById("pulse-strip");
       const now = Date.now();
-      const dayMs = 24 * 60 * 60 * 1000;
-
+      const dayMs = 86400000;
       const activeUsers = Object.values(allUsersMap).filter(u =>
-        u.uid !== currentUser?.uid &&
-        !u.isBanned &&
-        u.statusNote &&
-        u.statusUpdatedAt &&
-        (now - u.statusUpdatedAt < dayMs)
+        u.uid !== currentUser?.uid && !u.isBanned && u.statusNote && u.statusUpdatedAt && (now - u.statusUpdatedAt < dayMs)
       );
 
       let html = `
         <div class="pulse-bubble mine" onclick="openPulseModal()">
-          <div class="pulse-top">
-            <span style="font-size:0.9rem;">✨</span>
-            <strong style="font-size:0.78rem; color:var(--accent-2);">Your Pulse</strong>
-          </div>
-          <div class="pulse-note">${escapeHtml(currentProfile.statusNote || "Tap to set a 24h status...")}</div>
+          <strong style="font-size:0.76rem; color:var(--accent-2);">✨ Your Pulse</strong>
+          <div class="pulse-note">${escapeHtml(currentProfile.statusNote || "Set 24h status...")}</div>
         </div>
       `;
-
       html += activeUsers.map(u => `
         <div class="pulse-bubble" onclick="openCreatorProfile('${u.uid}')">
-          <div class="pulse-top">
-            <strong style="font-size:0.78rem;">@${escapeHtml(u.username || "student")}</strong>
-          </div>
+          <strong style="font-size:0.76rem;">@${escapeHtml(u.username || "student")}</strong>
           <div class="pulse-note">${escapeHtml(u.statusNote)}</div>
         </div>
       `).join("");
-
       strip.innerHTML = html;
     }
 
@@ -2942,28 +3106,18 @@
       const likes = post.likes || [];
       const alreadyLiked = likes.includes(currentUser.uid);
       const postRef = doc(db, "posts", postId);
-
-      try {
-        if (alreadyLiked) {
-          await updateDoc(postRef, { likes: arrayRemove(currentUser.uid) });
-          if (authorUid && authorUid !== currentUser.uid) {
-            await updateDoc(doc(db, "users", authorUid), { karma: increment(-2) });
-          }
-        } else {
-          await updateDoc(postRef, { likes: arrayUnion(currentUser.uid) });
-          if (authorUid && authorUid !== currentUser.uid) {
-            await updateDoc(doc(db, "users", authorUid), { karma: increment(2) });
-          }
-        }
-      } catch (err) {
-        console.error("Like error:", err);
+      if (alreadyLiked) {
+        await updateDoc(postRef, { likes: arrayRemove(currentUser.uid) });
+        if (authorUid && authorUid !== currentUser.uid) await updateDoc(doc(db, "users", authorUid), { karma: increment(-2) });
+      } else {
+        await updateDoc(postRef, { likes: arrayUnion(currentUser.uid) });
+        if (authorUid && authorUid !== currentUser.uid) await updateDoc(doc(db, "users", authorUid), { karma: increment(2) });
       }
     };
 
     window.toggleSave = async function(postId) {
       if (!currentUser) return;
-      const saved = currentProfile.savedPosts || [];
-      const isSaved = saved.includes(postId);
+      const isSaved = (currentProfile.savedPosts || []).includes(postId);
       await updateDoc(doc(db, "users", currentUser.uid), {
         savedPosts: isSaved ? arrayRemove(postId) : arrayUnion(postId)
       });
@@ -2973,13 +3127,12 @@
       activeCommentPostId = postId;
       document.getElementById("comments-modal").classList.remove("hidden");
       const listEl = document.getElementById("comment-list");
-      listEl.innerHTML = `<div style="color:var(--muted); font-size:0.85rem;">Loading comments...</div>`;
-
+      listEl.innerHTML = `<div style="color:var(--muted); font-size:0.84rem;">Loading...</div>`;
       if (unsubComments) unsubComments();
       const q = query(collection(db, "posts", postId, "comments"), orderBy("createdAt", "asc"));
       unsubComments = onSnapshot(q, (snap) => {
         if (snap.empty) {
-          listEl.innerHTML = `<div style="color:var(--muted); font-size:0.86rem; text-align:center; padding:18px 0;">No comments yet.</div>`;
+          listEl.innerHTML = `<div style="color:var(--muted); font-size:0.85rem; text-align:center; padding:18px 0;">No comments yet.</div>`;
           return;
         }
         listEl.innerHTML = snap.docs.map(d => {
@@ -3001,10 +3154,7 @@
     window.closeComments = function() {
       document.getElementById("comments-modal").classList.add("hidden");
       activeCommentPostId = null;
-      if (unsubComments) {
-        unsubComments();
-        unsubComments = null;
-      }
+      if (unsubComments) { unsubComments(); unsubComments = null; }
     };
 
     window.submitComment = async function(e) {
@@ -3014,7 +3164,6 @@
       const text = input.value.trim();
       if (!text) return;
       input.value = "";
-
       await addDoc(collection(db, "posts", activeCommentPostId, "comments"), {
         uid: currentUser.uid,
         authorName: currentProfile.name || "Student",
@@ -3022,23 +3171,16 @@
         text,
         createdAt: serverTimestamp()
       });
-      await updateDoc(doc(db, "posts", activeCommentPostId), {
-        commentCount: increment(1)
-      });
+      await updateDoc(doc(db, "posts", activeCommentPostId), { commentCount: increment(1) });
     };
 
-    // EASY FRIEND ADDING (ONE-TAP + HANDLE SEARCH)
     window.addFriendByUid = async function(targetUid) {
       if (!currentUser || !targetUid || targetUid === currentUser.uid) return;
       const target = allUsersMap[targetUid];
       if (!target || target.isBanned) return;
-      const msgEl = document.getElementById("friend-msg");
-
-      await updateDoc(doc(db, "users", currentUser.uid), {
-        friends: arrayUnion(targetUid)
-      });
-      setMsg(msgEl, `Added @${target.username || "student"} to your friends!`, "success");
-      setTimeout(() => setMsg(msgEl, ""), 2200);
+      await updateDoc(doc(db, "users", currentUser.uid), { friends: arrayUnion(targetUid) });
+      setMsg(document.getElementById("friend-msg"), `Added @${target.username || "student"}!`, "success");
+      setTimeout(() => setMsg(document.getElementById("friend-msg"), ""), 2000);
     };
 
     window.addFriendByUsername = async function() {
@@ -3046,272 +3188,65 @@
       const raw = document.getElementById("friend-search-input").value.trim();
       const handle = cleanHandle(raw);
       const msgEl = document.getElementById("friend-msg");
-
-      if (!handle) {
-        setMsg(msgEl, "Type a name or @username to add.", "error");
-        return;
-      }
+      if (!handle) return setMsg(msgEl, "Type a name or @username to add.", "error");
 
       const target = Object.values(allUsersMap).find(u =>
-        !u.isBanned &&
-        u.uid !== currentUser.uid &&
+        !u.isBanned && u.uid !== currentUser.uid &&
         (cleanHandle(u.username) === handle || (u.name || "").toLowerCase().includes(raw.toLowerCase()))
       );
+      if (!target) return setMsg(msgEl, `No student found for "${raw}".`, "error");
 
-      if (!target) {
-        setMsg(msgEl, `No matching student found for "${raw}".`, "error");
-        return;
-      }
-
-      const myFriends = currentProfile.friends || [];
-      if (myFriends.includes(target.uid)) {
-        setMsg(msgEl, `@${target.username || "student"} is already your friend.`, "success");
-        return;
-      }
-
-      await updateDoc(doc(db, "users", currentUser.uid), {
-        friends: arrayUnion(target.uid)
-      });
+      await updateDoc(doc(db, "users", currentUser.uid), { friends: arrayUnion(target.uid) });
       document.getElementById("friend-search-input").value = "";
-      renderOrbitAndRanks();
       setMsg(msgEl, `Added @${target.username || "student"}!`, "success");
-      setTimeout(() => setMsg(msgEl, ""), 2500);
+      setTimeout(() => setMsg(msgEl, ""), 2200);
     };
 
     window.removeFriend = async function(targetUid) {
       if (!currentUser) return;
       await updateDoc(doc(db, "users", currentUser.uid), {
-        friends: arrayRemove(targetUid)
+        friends: arrayRemove(targetUid),
+        notifiedFriends: arrayRemove(targetUid)
       });
-    };
-
-    // FULL-PAGE CHAT WITH PHOTO, VIDEO & GIF SUPPORT
-    window.openFriendInFullChat = function(targetUid) {
-      if (!currentUser || !targetUid || targetUid === currentUser.uid) return;
-      selectedChatFriendUid = targetUid;
-      const chatNav = document.querySelectorAll(".nav-item")[1];
-      switchAppTab("chat", chatNav);
-    };
-
-    window.openSelectedChatUserCard = function() {
-      if (selectedChatFriendUid) openCreatorProfile(selectedChatFriendUid);
-    };
-
-    window.handleChatMediaSelect = function(e) {
-      const file = e.target.files[0];
-      if (!file) {
-        clearChatAttachment();
-        return;
-      }
-      if (file.size > 40 * 1024 * 1024) {
-        setMsg(document.getElementById("chat-status-msg"), "Keep chat media under 40MB.", "error");
-        e.target.value = "";
-        return;
-      }
-      selectedChatMediaFile = file;
-      const url = URL.createObjectURL(file);
-      const isVideo = file.type.startsWith("video/");
-      const isGif = file.type === "image/gif" || /\.gif$/i.test(file.name || "");
-
-      document.getElementById("chat-attach-strip").classList.remove("hidden");
-      document.getElementById("chat-attach-name").textContent = file.name || "Attachment";
-      document.getElementById("chat-attach-type").textContent = isVideo ? "🎬 Video" : (isGif ? "🎞️ GIF" : "🖼️ Photo");
-      document.getElementById("chat-attach-thumb").innerHTML = isVideo
-        ? `<video src="${url}" muted playsinline></video>`
-        : `<img src="${url}" alt="Attachment" />`;
-      setMsg(document.getElementById("chat-status-msg"), "");
-    };
-
-    window.clearChatAttachment = function() {
-      selectedChatMediaFile = null;
-      const input = document.getElementById("chat-media-input");
-      if (input) input.value = "";
-      document.getElementById("chat-attach-strip").classList.add("hidden");
-      document.getElementById("chat-attach-thumb").innerHTML = "";
-    };
-
-    function subscribeToFullChatThread(targetUid) {
-      const stream = document.getElementById("full-chat-stream");
-      if (unsubDm) {
-        unsubDm();
-        unsubDm = null;
-      }
-
-      if (!currentUser || !targetUid) {
-        activeDmId = null;
-        stream.innerHTML = `<div style="color:var(--muted); font-size:0.86rem; text-align:center; margin:auto 0; padding:24px;">Add a friend in <strong>Orbit</strong> to start a full-page chat with photos, videos, and GIFs.</div>`;
-        return;
-      }
-
-      const friend = allUsersMap[targetUid] || { name: "Student", username: "student" };
-      activeDmId = [currentUser.uid, targetUid].sort().join("_");
-      stream.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; margin:auto 0;">Loading chat...</div>`;
-
-      const q = query(collection(db, "dm_threads", activeDmId, "messages"), orderBy("createdAt", "asc"), limit(120));
-      unsubDm = onSnapshot(q, (snap) => {
-        if (snap.empty) {
-          stream.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; margin:auto 0; padding:24px;">Say hi to @${escapeHtml(friend.username || "student")} or tap 📎 to send a photo, video, or GIF!</div>`;
-          return;
-        }
-        stream.innerHTML = snap.docs.map(d => {
-          const m = d.data();
-          const isMine = m.senderUid === currentUser.uid;
-          let mediaHtml = "";
-          if (m.mediaUrl) {
-            if (m.mediaType === "video") {
-              mediaHtml = `<div class="chat-media-box"><video src="${escapeHtml(m.mediaUrl)}" controls playsinline preload="metadata"></video></div>`;
-            } else {
-              mediaHtml = `<div class="chat-media-box"><img src="${escapeHtml(m.mediaUrl)}" loading="lazy" alt="${escapeHtml(m.mediaType || "media")}" /></div>`;
-            }
-          }
-          return `
-            <div class="chat-bubble ${isMine ? "mine" : ""}">
-              ${mediaHtml}
-              ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
-              <div class="chat-time">${formatTime(m.createdAt)}</div>
-            </div>
-          `;
-        }).join("");
-        stream.scrollTop = stream.scrollHeight;
-      });
-    }
-
-    function renderFullChatPage() {
-      if (!currentUser) return;
-      const friends = (currentProfile.friends || []).filter(uid => !allUsersMap[uid]?.isBanned);
-      const bar = document.getElementById("chat-friend-bar");
-      const cardBtn = document.getElementById("chat-open-card-btn");
-
-      if (!friends.length) {
-        selectedChatFriendUid = null;
-        bar.innerHTML = `<button type="button" class="chat-friend-chip active" onclick="switchAppTab('orbit', document.querySelectorAll('.nav-item')[3])">+ Add friends in Orbit</button>`;
-        document.getElementById("chat-active-avatar").innerHTML = "💬";
-        document.getElementById("chat-active-name").textContent = "No Friends Yet";
-        document.getElementById("chat-active-handle").textContent = "Go to Orbit to add friends with 1 tap";
-        cardBtn.classList.add("hidden");
-        subscribeToFullChatThread(null);
-        return;
-      }
-
-      if (!selectedChatFriendUid || !friends.includes(selectedChatFriendUid)) {
-        selectedChatFriendUid = friends[0];
-      }
-
-      bar.innerHTML = friends.map(uid => {
-        const u = allUsersMap[uid] || { uid, name: "Student", username: "student" };
-        const active = uid === selectedChatFriendUid;
-        return `
-          <button type="button" class="chat-friend-chip ${active ? "active" : ""}" onclick="selectChatFriend('${uid}')">
-            <span>${escapeHtml((u.name || u.username || "S")[0].toUpperCase())}</span>
-            <span>${escapeHtml(u.name || u.username || "Student")}</span>
-          </button>
-        `;
-      }).join("");
-
-      const activeFriend = allUsersMap[selectedChatFriendUid] || { name: "Student", username: "student" };
-      const avatarBox = document.getElementById("chat-active-avatar");
-      if (activeFriend.avatarUrl) {
-        avatarBox.innerHTML = `<img src="${escapeHtml(activeFriend.avatarUrl)}" alt="Friend" />`;
-      } else {
-        avatarBox.textContent = (activeFriend.name || activeFriend.username || "S")[0].toUpperCase();
-      }
-      document.getElementById("chat-active-name").textContent = activeFriend.name || "Student";
-      document.getElementById("chat-active-handle").textContent = `@${activeFriend.username || "student"}`;
-      cardBtn.classList.remove("hidden");
-
-      subscribeToFullChatThread(selectedChatFriendUid);
-    }
-
-    window.selectChatFriend = function(uid) {
-      selectedChatFriendUid = uid;
-      renderFullChatPage();
-    };
-
-    window.sendFullChatMessage = async function(e) {
-      e.preventDefault();
-      if (!currentUser || !activeDmId) return;
-      const input = document.getElementById("full-chat-input");
-      const statusEl = document.getElementById("chat-status-msg");
-      const sendBtn = document.getElementById("chat-send-btn");
-      const text = input.value.trim();
-
-      if (!text && !selectedChatMediaFile) {
-        setMsg(statusEl, "Type a message or pick a photo, video, or GIF.", "error");
-        return;
-      }
-
-      sendBtn.disabled = true;
-      if (selectedChatMediaFile) setMsg(statusEl, "Uploading media...");
-
-      try {
-        let mediaUrl = "";
-        let mediaType = "none";
-
-        if (selectedChatMediaFile) {
-          const uploaded = await uploadToCloudinary(selectedChatMediaFile);
-          mediaUrl = uploaded.url;
-          mediaType = uploaded.mediaType;
-        }
-
-        await addDoc(collection(db, "dm_threads", activeDmId, "messages"), {
-          senderUid: currentUser.uid,
-          senderUsername: currentProfile.username || "student",
-          text,
-          mediaUrl,
-          mediaType,
-          createdAt: serverTimestamp()
-        });
-
-        input.value = "";
-        clearChatAttachment();
-        setMsg(statusEl, "");
-      } catch (err) {
-        setMsg(statusEl, err.message || "Could not send message.", "error");
-      } finally {
-        sendBtn.disabled = false;
-      }
     };
 
     function renderOrbitAndRanks() {
       const myFriends = (currentProfile.friends || []).filter(uid => !allUsersMap[uid]?.isBanned);
+      const notifiedFriends = currentProfile.notifiedFriends || [];
       document.getElementById("orbit-count").textContent = myFriends.length;
 
       const filterText = (document.getElementById("friend-search-input")?.value || "").trim().toLowerCase();
       const filterHandle = cleanHandle(filterText);
+      const matchesFilter = (u) => !filterText ||
+        (u.name || "").toLowerCase().includes(filterText) ||
+        (u.username || "").toLowerCase().includes(filterText) ||
+        (filterHandle && cleanHandle(u.username).includes(filterHandle));
 
-      const matchesFilter = (u) => {
-        if (!filterText) return true;
-        const nameMatch = (u.name || "").toLowerCase().includes(filterText);
-        const handleMatch = (u.username || "").toLowerCase().includes(filterText) ||
-          (filterHandle && cleanHandle(u.username).includes(filterHandle));
-        return nameMatch || handleMatch;
-      };
-
-      const filteredFriends = myFriends.filter(uid => {
-        const u = allUsersMap[uid];
-        return !u || matchesFilter(u);
-      });
-
+      const filteredFriends = myFriends.filter(uid => !allUsersMap[uid] || matchesFilter(allUsersMap[uid]));
       const orbitList = document.getElementById("orbit-list");
+
       if (!filteredFriends.length) {
-        orbitList.innerHTML = `<div style="color:var(--muted); font-size:0.82rem; padding:6px 0;">${myFriends.length ? "No friends match that filter." : "No friends yet — tap + Add on anyone below!"}</div>`;
+        orbitList.innerHTML = `<div style="color:var(--muted); font-size:0.82rem; padding:6px 0;">${myFriends.length ? "No matching friends." : "No friends yet — tap + Add below!"}</div>`;
       } else {
         orbitList.innerHTML = filteredFriends.map(uid => {
-          const u = allUsersMap[uid] || { uid, name: "Student", username: "student", aura: "✨ Ready" };
+          const u = allUsersMap[uid] || { uid, name: "Student", username: "student" };
+          const alertOn = notifiedFriends.includes(uid);
           return `
             <div class="user-row">
-              <div style="display:flex; align-items:center; gap:10px; cursor:pointer; min-width:0;" onclick="openCreatorProfile('${u.uid}')">
+              <div style="display:flex; align-items:center; gap:9px; cursor:pointer; min-width:0;" onclick="openCreatorProfile('${u.uid}')">
                 ${renderAvatarHtml(u)}
                 <div style="min-width:0;">
                   <div class="author-name-row">
-                    <span style="font-weight:700; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(u.name)}</span>
+                    <span style="font-weight:700; font-size:0.86rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(u.name)}</span>
                     ${renderCreatorBadgeHtml(u)}
                   </div>
                   <div class="handle-text">@${escapeHtml(u.username || "student")}</div>
                 </div>
               </div>
-              <div style="display:flex; gap:6px; flex-shrink:0;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="openFriendInFullChat('${u.uid}')">💬 Chat</button>
+              <div style="display:flex; gap:5px; flex-shrink:0;">
+                <button type="button" class="btn btn-sm ${alertOn ? "btn-accent" : "btn-secondary"}" title="Toggle post notifications for this friend" onclick="toggleFriendNotification('${u.uid}')">
+                  ${alertOn ? "🔔" : "🔕"}
+                </button>
                 <button type="button" class="btn btn-secondary btn-sm" onclick="removeFriend('${u.uid}')">✕</button>
               </div>
             </div>
@@ -3320,23 +3255,16 @@
       }
 
       const everyoneElse = Object.values(allUsersMap).filter(u =>
-        u.uid !== currentUser?.uid &&
-        !u.isBanned &&
-        !myFriends.includes(u.uid) &&
-        matchesFilter(u)
+        u.uid !== currentUser?.uid && !u.isBanned && !myFriends.includes(u.uid) && matchesFilter(u)
       );
-
-      const peopleList = document.getElementById("campus-people-list");
-      if (!everyoneElse.length) {
-        peopleList.innerHTML = `<div style="color:var(--muted); font-size:0.82rem; padding:6px 0;">No other campus members to add right now.</div>`;
-      } else {
-        peopleList.innerHTML = everyoneElse.map(u => `
+      document.getElementById("campus-people-list").innerHTML = everyoneElse.length
+        ? everyoneElse.map(u => `
           <div class="user-row">
-            <div style="display:flex; align-items:center; gap:10px; cursor:pointer; min-width:0;" onclick="openCreatorProfile('${u.uid}')">
+            <div style="display:flex; align-items:center; gap:9px; cursor:pointer; min-width:0;" onclick="openCreatorProfile('${u.uid}')">
               ${renderAvatarHtml(u)}
               <div style="min-width:0;">
                 <div class="author-name-row">
-                  <span style="font-weight:700; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(u.name || "Student")}</span>
+                  <span style="font-weight:700; font-size:0.86rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(u.name || "Student")}</span>
                   ${renderCreatorBadgeHtml(u)}
                 </div>
                 <div class="handle-text">@${escapeHtml(u.username || "student")}</div>
@@ -3344,8 +3272,8 @@
             </div>
             <button type="button" class="btn btn-accent btn-sm" onclick="addFriendByUid('${u.uid}')">+ Add</button>
           </div>
-        `).join("");
-      }
+        `).join("")
+        : `<div style="color:var(--muted); font-size:0.82rem; padding:6px 0;">No other members to add right now.</div>`;
 
       const sortedUsers = Object.values(allUsersMap)
         .filter(u => !u.isBanned)
@@ -3354,23 +3282,22 @@
 
       document.getElementById("leaderboard-list").innerHTML = sortedUsers.map((u, idx) => `
         <div class="user-row" style="cursor:pointer;" onclick="openCreatorProfile('${u.uid}')">
-          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <div style="display:flex; align-items:center; gap:9px; min-width:0;">
             <div class="rank-badge">#${idx + 1}</div>
             ${renderAvatarHtml(u)}
             <div style="min-width:0;">
               <div class="author-name-row">
-                <span style="font-weight:700; font-size:0.88rem;">${escapeHtml(u.name || "Student")}</span>
+                <span style="font-weight:700; font-size:0.86rem;">${escapeHtml(u.name || "Student")}</span>
                 ${renderCreatorBadgeHtml(u)}
               </div>
-              <div class="handle-text">@${escapeHtml(u.username || "student")} · <span style="color:var(--muted); font-weight:400;">${escapeHtml(u.aura || "✨ Ready")}</span></div>
+              <div class="handle-text">@${escapeHtml(u.username || "student")}</div>
             </div>
           </div>
-          <div style="font-weight:800; color:var(--accent-2); font-size:0.88rem; flex-shrink:0;">⚡ ${u.karma ?? 0}</div>
+          <div style="font-weight:800; color:var(--accent-2); font-size:0.86rem;">⚡ ${u.karma ?? 0}</div>
         </div>
       `).join("");
     }
 
-    // GUILDS
     window.openCreateGuildModal = function() {
       document.getElementById("create-guild-modal").classList.remove("hidden");
     };
@@ -3386,7 +3313,6 @@
       const name = document.getElementById("guild-name").value.trim();
       const description = document.getElementById("guild-desc").value.trim();
       const rawMembers = document.getElementById("guild-initial-members").value;
-
       if (!name) return;
 
       const memberUids = new Set([currentUser.uid]);
@@ -3412,160 +3338,334 @@
       document.getElementById("guild-desc").value = "";
       document.getElementById("guild-initial-members").value = "";
       closeCreateGuildModal();
-      openGuildChatModal(guildRef.id);
+      activeGuildId = guildRef.id;
+      jumpToGroupsTab();
+      renderGroupChatPage();
     };
 
-    function renderGuildsList() {
-      const container = document.getElementById("guilds-list");
-      if (!myGuilds.length) {
-        container.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; padding:18px 0;">You aren't in any Guild yet. Tap <strong>+ New Guild</strong> to start a group!</div>`;
+    function updateActiveGroupHeaderUI() {
+      const guild = myGuilds.find(g => g.id === activeGuildId);
+      const notifBtn = document.getElementById("group-notif-btn");
+      const infoBtn = document.getElementById("group-members-toggle-btn");
+
+      if (!guild) {
+        document.getElementById("active-group-icon").textContent = "👥";
+        document.getElementById("active-group-name").textContent = "Select or Create a Group";
+        document.getElementById("active-group-meta").textContent = "Group chatting space";
+        notifBtn.classList.add("hidden");
+        infoBtn.classList.add("hidden");
         return;
       }
 
-      container.innerHTML = myGuilds.map(g => {
-        const count = (g.members || []).length;
+      document.getElementById("active-group-icon").textContent = guild.icon || "👥";
+      document.getElementById("active-group-name").textContent = guild.name;
+      document.getElementById("active-group-meta").textContent =
+        `${(guild.members || []).length} members${guild.description ? ` · ${guild.description}` : ""}`;
+
+      notifBtn.classList.remove("hidden");
+      infoBtn.classList.remove("hidden");
+      const isAlertOn = (currentProfile.notifiedGroups || []).includes(guild.id);
+      notifBtn.textContent = isAlertOn ? "🔔" : "🔕";
+      notifBtn.className = `btn btn-sm ${isAlertOn ? "btn-accent" : "btn-secondary"}`;
+    }
+
+    function renderGroupSwitcherBar() {
+      const bar = document.getElementById("group-switcher-bar");
+      if (!myGuilds.length) {
+        activeGuildId = null;
+        bar.innerHTML = `<button type="button" class="group-chip active" onclick="openCreateGuildModal()">+ Create your first group</button>`;
+        updateActiveGroupHeaderUI();
+        subscribeToGroupStream(null);
+        return;
+      }
+
+      if (!activeGuildId || !myGuilds.some(g => g.id === activeGuildId)) {
+        activeGuildId = myGuilds[0].id;
+      }
+
+      bar.innerHTML = myGuilds.map(g => {
+        const active = g.id === activeGuildId;
         return `
-          <div class="user-row" style="cursor:pointer;" onclick="openGuildChatModal('${g.id}')">
-            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-              <div class="guild-icon-box">${escapeHtml(g.icon || "🛡️")}</div>
-              <div style="min-width:0;">
-                <div style="font-weight:700; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(g.name)}</div>
-                <div style="font-size:0.75rem; color:var(--muted);">${count} member${count === 1 ? "" : "s"}${g.description ? ` · ${escapeHtml(g.description)}` : ""}</div>
+          <button type="button" class="group-chip ${active ? "active" : ""}" onclick="selectActiveGroup('${g.id}')">
+            <span>${escapeHtml(g.icon || "👥")}</span>
+            <span>${escapeHtml(g.name)}</span>
+          </button>
+        `;
+      }).join("");
+
+      updateActiveGroupHeaderUI();
+      subscribeToGroupStream(activeGuildId);
+    }
+
+    window.selectActiveGroup = function(guildId) {
+      activeGuildId = guildId;
+      document.getElementById("group-info-drawer").classList.add("hidden");
+      renderGroupSwitcherBar();
+    };
+
+    function subscribeToGroupStream(guildId) {
+      const stream = document.getElementById("group-chat-stream");
+      if (unsubGuildMsgs) {
+        unsubGuildMsgs();
+        unsubGuildMsgs = null;
+      }
+      activeGuildMessages = [];
+
+      if (!currentUser || !guildId) {
+        stream.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; margin:auto 0; padding:24px;">Tap <strong>+ Group</strong> above to create a group chat.</div>`;
+        return;
+      }
+
+      stream.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; margin:auto 0;">Loading group messages...</div>`;
+      const q = query(collection(db, "guilds", guildId, "messages"), orderBy("createdAt", "asc"), limit(120));
+
+      unsubGuildMsgs = onSnapshot(q, (snap) => {
+        const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+        if (initialSnapshotDone) {
+          const notifiedGroups = currentProfile.notifiedGroups || [];
+          if (notifiedGroups.includes(guildId)) {
+            msgs.forEach(m => {
+              const key = `${guildId}_${m.id}`;
+              if (m.senderUid !== currentUser.uid && !seenGuildMsgKeys.has(key)) {
+                seenGuildMsgKeys.add(key);
+                const g = myGuilds.find(x => x.id === guildId);
+                const label = `💬 @${m.senderUsername || "member"} in ${g?.name || "Group"}`;
+                showToast(label);
+                maybeTriggerBrowserNotification(label, m.text || "Sent media");
+              }
+            });
+          }
+        }
+        msgs.forEach(m => seenGuildMsgKeys.add(`${guildId}_${m.id}`));
+
+        activeGuildMessages = msgs;
+        renderGroupMessagesList();
+      });
+    }
+
+    function renderGroupMessagesList() {
+      const stream = document.getElementById("group-chat-stream");
+      if (!activeGuildMessages.length) {
+        stream.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; margin:auto 0; padding:24px;">No messages yet. Send a message, photo, video, or GIF!</div>`;
+        return;
+      }
+
+      stream.innerHTML = activeGuildMessages.map(m => {
+        const isMine = m.senderUid === currentUser.uid;
+        const seenBy = Array.isArray(m.seenBy) ? m.seenBy : [];
+        const isSeenByMe = isMine || seenBy.includes(currentUser.uid);
+        const isUnreadIncoming = !isMine && !isSeenByMe;
+
+        let mediaHtml = "";
+        if (m.mediaUrl) {
+          const safeUrl = escapeHtml(m.mediaUrl);
+          const safeType = escapeHtml(m.mediaType || "image");
+          const safeTitle = escapeHtml(`@${m.senderUsername || "member"}`);
+          const safeCap = escapeHtml(m.text || "");
+          if (m.mediaType === "video") {
+            mediaHtml = `
+              <div class="chat-media-box" onclick="openMediaLightbox('${safeUrl}', 'video', '${safeTitle}', '${safeCap}')">
+                <video src="${safeUrl}" playsinline preload="metadata"></video>
               </div>
+            `;
+          } else {
+            mediaHtml = `
+              <div class="chat-media-box" onclick="openMediaLightbox('${safeUrl}', '${safeType}', '${safeTitle}', '${safeCap}')">
+                <img src="${safeUrl}" loading="lazy" alt="Media" />
+              </div>
+            `;
+          }
+        }
+
+        const seenStatusText = isMine
+          ? (seenBy.filter(u => u !== currentUser.uid).length > 0 ? `✓✓ Seen (${seenBy.filter(u => u !== currentUser.uid).length})` : `✓ Sent`)
+          : (isSeenByMe ? `✓ Seen` : `● Unseen`);
+
+        return `
+          <div class="chat-bubble ${isMine ? "mine" : ""} ${isUnreadIncoming ? "unread-msg" : ""}">
+            ${!isMine ? `
+              <div class="chat-meta">
+                <span>@${escapeHtml(m.senderUsername || "student")}</span>
+                ${isUnreadIncoming ? `<button type="button" class="msg-link-btn" onclick="markSingleMessageSeen('${m.id}')">Mark Seen</button>` : ""}
+              </div>
+            ` : ""}
+            ${mediaHtml}
+            ${m.text ? `<div>${escapeHtml(m.text)}${m.edited ? ` <span style="font-size:0.66rem; color:var(--muted);">(edited)</span>` : ""}</div>` : ""}
+            <div class="chat-footer-row">
+              <span>${formatTime(m.createdAt)} · ${seenStatusText}</span>
+              ${isMine ? `
+                <span class="msg-mini-actions">
+                  <button type="button" class="msg-link-btn" onclick="editGroupMessage('${m.id}')">Edit</button>
+                  <button type="button" class="msg-link-btn danger" onclick="deleteGroupMessage('${m.id}')">Delete</button>
+                </span>
+              ` : ""}
             </div>
-            <span class="pill">Open ›</span>
           </div>
         `;
       }).join("");
     }
 
-    window.openGuildChatModal = function(guildId) {
-      if (!currentUser || !guildId) return;
-      activeGuildId = guildId;
-      const guild = myGuilds.find(g => g.id === guildId);
-      if (!guild) return;
-
-      document.getElementById("guild-chat-title").textContent = `${guild.icon || "🛡️"} ${guild.name}`;
-      document.getElementById("guild-chat-desc").textContent = guild.description || `${(guild.members || []).length} members`;
-      document.getElementById("guild-members-drawer").classList.add("hidden");
-      setMsg(document.getElementById("guild-member-msg"), "");
-      renderGuildMemberChips(guild);
-
-      document.getElementById("guild-chat-modal").classList.remove("hidden");
-
-      const box = document.getElementById("guild-messages");
-      box.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; padding:20px 0;">Loading guild chat...</div>`;
-
-      if (unsubGuildMsgs) unsubGuildMsgs();
-      const q = query(collection(db, "guilds", guildId, "messages"), orderBy("createdAt", "asc"), limit(100));
-      unsubGuildMsgs = onSnapshot(q, (snap) => {
-        if (snap.empty) {
-          box.innerHTML = `<div style="color:var(--muted); font-size:0.84rem; text-align:center; padding:24px 0;">Welcome to ${escapeHtml(guild.name)}! Start the conversation.</div>`;
-          return;
-        }
-        box.innerHTML = snap.docs.map(d => {
-          const m = d.data();
-          const isMine = m.senderUid === currentUser.uid;
-          return `
-            <div class="chat-bubble ${isMine ? "mine" : ""}">
-              ${!isMine ? `<div class="chat-meta">@${escapeHtml(m.senderUsername || "student")}</div>` : ""}
-              <div>${escapeHtml(m.text)}</div>
-              <div class="chat-time">${formatTime(m.createdAt)}</div>
-            </div>
-          `;
-        }).join("");
-        box.scrollTop = box.scrollHeight;
+    window.markSingleMessageSeen = async function(msgId) {
+      if (!currentUser || !activeGuildId || !msgId) return;
+      await updateDoc(doc(db, "guilds", activeGuildId, "messages", msgId), {
+        seenBy: arrayUnion(currentUser.uid)
       });
     };
 
-    function renderGuildMemberChips(guild) {
-      const members = guild.members || [];
-      document.getElementById("guild-member-chips").innerHTML = members.map(uid => {
-        const u = allUsersMap[uid] || { username: "student" };
-        const isOwner = uid === guild.ownerUid;
-        return `<span class="member-chip">@${escapeHtml(u.username || "student")}${isOwner ? " ★" : ""}</span>`;
-      }).join("");
+    window.markAllActiveGroupSeen = async function() {
+      if (!currentUser || !activeGuildId) return;
+      const unseen = activeGuildMessages.filter(m => m.senderUid !== currentUser.uid && !(m.seenBy || []).includes(currentUser.uid));
+      await Promise.all(unseen.map(m =>
+        updateDoc(doc(db, "guilds", activeGuildId, "messages", m.id), { seenBy: arrayUnion(currentUser.uid) })
+      ));
+      showToast("✓ Marked all messages as seen");
+    };
 
-      const leaveBtn = document.getElementById("guild-leave-btn");
-      leaveBtn.textContent = guild.ownerUid === currentUser?.uid ? "Delete Guild" : "Leave Guild";
+    window.editGroupMessage = async function(msgId) {
+      if (!currentUser || !activeGuildId) return;
+      const msg = activeGuildMessages.find(x => x.id === msgId);
+      if (!msg || msg.senderUid !== currentUser.uid) return;
+      const updated = prompt("Edit your message:", msg.text || "");
+      if (updated === null) return;
+      const trimmed = updated.trim();
+      if (!trimmed && !msg.mediaUrl) return;
+      await updateDoc(doc(db, "guilds", activeGuildId, "messages", msgId), {
+        text: trimmed,
+        edited: true
+      });
+    };
+
+    window.deleteGroupMessage = async function(msgId) {
+      if (!currentUser || !activeGuildId) return;
+      const msg = activeGuildMessages.find(x => x.id === msgId);
+      if (!msg || msg.senderUid !== currentUser.uid) return;
+      if (!confirm("Delete this message?")) return;
+      await deleteDoc(doc(db, "guilds", activeGuildId, "messages", msgId));
+    };
+
+    window.handleChatMediaSelect = function(e) {
+      const file = e.target.files[0];
+      if (!file) return clearChatAttachment();
+      if (file.size > 40 * 1024 * 1024) {
+        setMsg(document.getElementById("chat-status-msg"), "Keep chat media under 40MB.", "error");
+        e.target.value = "";
+        return;
+      }
+      selectedChatMediaFile = file;
+      const url = URL.createObjectURL(file);
+      const isVideo = file.type.startsWith("video/");
+      const isGif = file.type === "image/gif" || /\.gif$/i.test(file.name || "");
+      document.getElementById("chat-attach-strip").classList.remove("hidden");
+      document.getElementById("chat-attach-name").textContent = file.name || "Attachment";
+      document.getElementById("chat-attach-type").textContent = isVideo ? "🎬 Video" : (isGif ? "🎞️ GIF" : "🖼️ Photo");
+      document.getElementById("chat-attach-thumb").innerHTML = isVideo
+        ? `<video src="${url}" muted playsinline></video>`
+        : `<img src="${url}" alt="Attachment" />`;
+      setMsg(document.getElementById("chat-status-msg"), "");
+    };
+
+    window.clearChatAttachment = function() {
+      selectedChatMediaFile = null;
+      const input = document.getElementById("chat-media-input");
+      if (input) input.value = "";
+      document.getElementById("chat-attach-strip").classList.add("hidden");
+      document.getElementById("chat-attach-thumb").innerHTML = "";
+    };
+
+    window.sendGroupChatMessage = async function(e) {
+      e.preventDefault();
+      if (!currentUser || !activeGuildId) return;
+      const input = document.getElementById("group-chat-input");
+      const statusEl = document.getElementById("chat-status-msg");
+      const sendBtn = document.getElementById("group-send-btn");
+      const text = input.value.trim();
+
+      if (!text && !selectedChatMediaFile) {
+        return setMsg(statusEl, "Type a message or attach a photo, video, or GIF.", "error");
+      }
+
+      sendBtn.disabled = true;
+      if (selectedChatMediaFile) setMsg(statusEl, "Uploading media...");
+
+      try {
+        let mediaUrl = "";
+        let mediaType = "none";
+        if (selectedChatMediaFile) {
+          const uploaded = await uploadToCloudinary(selectedChatMediaFile, selectedChatMediaFile.name);
+          mediaUrl = uploaded.url;
+          mediaType = uploaded.mediaType;
+        }
+
+        await addDoc(collection(db, "guilds", activeGuildId, "messages"), {
+          senderUid: currentUser.uid,
+          senderUsername: currentProfile.username || "student",
+          text,
+          mediaUrl,
+          mediaType,
+          seenBy: [currentUser.uid],
+          edited: false,
+          createdAt: serverTimestamp()
+        });
+
+        input.value = "";
+        clearChatAttachment();
+        setMsg(statusEl, "");
+      } catch (err) {
+        setMsg(statusEl, err.message || "Could not send message.", "error");
+      } finally {
+        sendBtn.disabled = false;
+      }
+    };
+
+    function renderGroupInfoDrawer(guild) {
+      if (!guild) return;
+      document.getElementById("group-member-chips").innerHTML = (guild.members || []).map(uid => {
+        const u = allUsersMap[uid] || { username: "student" };
+        return `<span class="member-chip">@${escapeHtml(u.username || "student")}${uid === guild.ownerUid ? " ★" : ""}</span>`;
+      }).join("");
+      document.getElementById("group-leave-btn").textContent = guild.ownerUid === currentUser?.uid ? "Delete Group" : "Leave Group";
     }
 
-    window.toggleGuildMembersDrawer = function() {
-      document.getElementById("guild-members-drawer").classList.toggle("hidden");
+    window.toggleGroupInfoDrawer = function() {
+      const drawer = document.getElementById("group-info-drawer");
+      drawer.classList.toggle("hidden");
+      const guild = myGuilds.find(g => g.id === activeGuildId);
+      if (guild) renderGroupInfoDrawer(guild);
     };
 
-    window.addMemberToActiveGuild = async function() {
+    window.addMemberToActiveGroup = async function() {
       if (!currentUser || !activeGuildId) return;
-      const guild = myGuilds.find(g => g.id === activeGuildId);
-      if (!guild) return;
-
-      const handle = cleanHandle(document.getElementById("guild-add-member-input").value);
-      const msgEl = document.getElementById("guild-member-msg");
-      if (!handle) {
-        setMsg(msgEl, "Enter a valid @username.", "error");
-        return;
-      }
-
+      const handle = cleanHandle(document.getElementById("group-add-member-input").value);
+      const msgEl = document.getElementById("group-member-msg");
+      if (!handle) return setMsg(msgEl, "Enter a valid @username.", "error");
       const target = Object.values(allUsersMap).find(u => !u.isBanned && cleanHandle(u.username) === handle);
-      if (!target) {
-        setMsg(msgEl, `No active student found with @${handle}.`, "error");
-        return;
-      }
-      if ((guild.members || []).includes(target.uid)) {
-        setMsg(msgEl, `@${handle} is already in this guild.`, "success");
-        return;
-      }
-
-      await updateDoc(doc(db, "guilds", activeGuildId), {
-        members: arrayUnion(target.uid)
-      });
-      document.getElementById("guild-add-member-input").value = "";
-      setMsg(msgEl, `Added @${handle} to the guild!`, "success");
+      if (!target) return setMsg(msgEl, `No student found with @${handle}.`, "error");
+      await updateDoc(doc(db, "guilds", activeGuildId), { members: arrayUnion(target.uid) });
+      document.getElementById("group-add-member-input").value = "";
+      setMsg(msgEl, `Added @${handle}!`, "success");
     };
 
-    window.leaveOrDeleteActiveGuild = async function() {
+    window.leaveOrDeleteActiveGroup = async function() {
       if (!currentUser || !activeGuildId) return;
       const guild = myGuilds.find(g => g.id === activeGuildId);
       if (!guild) return;
-
       if (guild.ownerUid === currentUser.uid) {
-        if (!confirm(`Delete "${guild.name}" for all members?`)) return;
+        if (!confirm(`Delete "${guild.name}"?`)) return;
         await deleteDoc(doc(db, "guilds", activeGuildId));
       } else {
         if (!confirm(`Leave "${guild.name}"?`)) return;
-        await updateDoc(doc(db, "guilds", activeGuildId), {
-          members: arrayRemove(currentUser.uid)
-        });
+        await updateDoc(doc(db, "guilds", activeGuildId), { members: arrayRemove(currentUser.uid) });
       }
-      closeGuildChatModal();
+      document.getElementById("group-info-drawer").classList.add("hidden");
     };
 
-    window.closeGuildChatModal = function() {
-      document.getElementById("guild-chat-modal").classList.add("hidden");
-      activeGuildId = null;
-      if (unsubGuildMsgs) {
-        unsubGuildMsgs();
-        unsubGuildMsgs = null;
-      }
-    };
+    function renderGroupChatPage() {
+      renderGroupSwitcherBar();
+      const guild = myGuilds.find(g => g.id === activeGuildId);
+      if (guild) renderGroupInfoDrawer(guild);
+    }
 
-    window.sendGuildMessage = async function(e) {
-      e.preventDefault();
-      if (!currentUser || !activeGuildId) return;
-      const input = document.getElementById("guild-input");
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = "";
-
-      await addDoc(collection(db, "guilds", activeGuildId, "messages"), {
-        senderUid: currentUser.uid,
-        senderUsername: currentProfile.username || "student",
-        text,
-        createdAt: serverTimestamp()
-      });
-    };
-
-    // PROFILE EDITING & VIEWING
     window.openEditProfile = function() {
       selectedAvatarFile = null;
       pendingRemovePhoto = false;
@@ -3593,8 +3693,7 @@
       if (!file) return;
       selectedAvatarFile = file;
       pendingRemovePhoto = false;
-      const url = URL.createObjectURL(file);
-      document.getElementById("edit-avatar-preview").innerHTML = `<img src="${url}" alt="Avatar Preview" />`;
+      document.getElementById("edit-avatar-preview").innerHTML = `<img src="${URL.createObjectURL(file)}" alt="Avatar Preview" />`;
     };
 
     window.removeProfilePhoto = function() {
@@ -3609,7 +3708,6 @@
       if (!currentUser) return;
       const btn = document.getElementById("save-profile-btn");
       const msgEl = document.getElementById("edit-profile-msg");
-
       const name = document.getElementById("edit-name").value.trim();
       const handle = cleanHandle(document.getElementById("edit-username").value);
       const isPrivate = document.getElementById("edit-privacy").value === "private";
@@ -3620,43 +3718,29 @@
       const location = document.getElementById("edit-place").value.trim();
 
       if (!name || handle.length < 3) {
-        setMsg(msgEl, "Enter a display name and a username with at least 3 characters.", "error");
-        return;
+        return setMsg(msgEl, "Enter a display name and username (3+ chars).", "error");
       }
 
       btn.disabled = true;
-      setMsg(msgEl, "Saving profile...");
-
+      setMsg(msgEl, "Saving...");
       try {
         const dupSnap = await getDocs(query(collection(db, "users"), where("username", "==", handle)));
-        const conflict = dupSnap.docs.find(d => d.id !== currentUser.uid);
-        if (conflict) {
-          setMsg(msgEl, `@${handle} is already used by another account.`, "error");
+        if (dupSnap.docs.some(d => d.id !== currentUser.uid)) {
           btn.disabled = false;
-          return;
+          return setMsg(msgEl, `@${handle} is already taken.`, "error");
         }
 
         let avatarUrl = pendingRemovePhoto ? "" : (currentProfile.avatarUrl || "");
         if (selectedAvatarFile) {
-          setMsg(msgEl, "Uploading profile picture...");
-          const uploaded = await uploadToCloudinary(selectedAvatarFile);
+          const uploaded = await uploadToCloudinary(selectedAvatarFile, selectedAvatarFile.name);
           avatarUrl = uploaded.url;
         }
 
         await updateDoc(doc(db, "users", currentUser.uid), {
-          name,
-          username: handle,
-          isPrivate,
-          aura,
-          bio,
-          studyPlace,
-          profession,
-          location,
-          avatarUrl
+          name, username: handle, isPrivate, aura, bio, studyPlace, profession, location, avatarUrl
         });
-
-        setMsg(msgEl, "Profile updated!", "success");
-        setTimeout(() => closeEditProfile(), 500);
+        setMsg(msgEl, "Profile saved!", "success");
+        setTimeout(() => closeEditProfile(), 400);
       } catch (err) {
         setMsg(msgEl, err.message || "Could not save profile.", "error");
       } finally {
@@ -3667,11 +3751,9 @@
     function renderProfileView() {
       if (!currentUser) return;
       const avatarContainer = document.getElementById("my-avatar");
-      if (currentProfile.avatarUrl) {
-        avatarContainer.innerHTML = `<img src="${escapeHtml(currentProfile.avatarUrl)}" alt="Me" />`;
-      } else {
-        avatarContainer.textContent = (currentProfile.name || "S")[0].toUpperCase();
-      }
+      avatarContainer.innerHTML = currentProfile.avatarUrl
+        ? `<img src="${escapeHtml(currentProfile.avatarUrl)}" alt="Me" />`
+        : escapeHtml((currentProfile.name || "S")[0].toUpperCase());
 
       document.getElementById("welcome-heading").textContent = currentProfile.name || "Student";
       document.getElementById("my-creator-badge").innerHTML = renderCreatorBadgeHtml(currentProfile);
@@ -3695,7 +3777,6 @@
       document.getElementById("karma-val").textContent = currentProfile.karma ?? 0;
       document.getElementById("streak-val").textContent = `${currentProfile.dailyStreak ?? 1}d`;
       document.getElementById("orbit-stat-val").textContent = (currentProfile.friends || []).length;
-      document.getElementById("vibes-val").textContent = (currentProfile.vibes || []).length;
 
       renderProfileGrid();
     }
@@ -3715,15 +3796,13 @@
         : allPosts.filter(p => (currentProfile.savedPosts || []).includes(p.id));
 
       if (!items.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1; color:var(--muted); font-size:0.84rem; text-align:center; padding:18px 0;">
-          ${activeProfileTab === "posts" ? "No drops yet." : "Tap 🔖 on any post or Reel to save it to your Stash!"}
-        </div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1; color:var(--muted); font-size:0.82rem; text-align:center; padding:16px 0;">${activeProfileTab === "posts" ? "No drops yet." : "Nothing saved in Stash yet."}</div>`;
         return;
       }
       grid.innerHTML = items.map(renderGridTile).join("");
     }
 
-    window.openCreatorProfile = async function(targetUid) {
+    window.openCreatorProfile = function(targetUid) {
       if (!targetUid) return;
       const modal = document.getElementById("creator-modal");
       const body = document.getElementById("creator-card-body");
@@ -3735,13 +3814,12 @@
         return;
       }
 
-      const vibes = user.vibes || [];
-      const vibedByMe = currentUser && vibes.includes(currentUser.uid);
       const isMe = currentUser && currentUser.uid === targetUid;
       const creatorModeActive = Boolean(currentUser) && isCreatorAccount(currentProfile);
       const targetIsCreator = isCreatorAccount(user);
       const unlocked = canViewUserContent(user);
       const userPosts = allPosts.filter(p => p.uid === targetUid);
+      const alertOn = (currentProfile.notifiedFriends || []).includes(targetUid);
 
       const chips = [];
       if (unlocked) {
@@ -3759,56 +3837,33 @@
             ${userPosts.length ? userPosts.map(renderGridTile).join("") : `<div style="grid-column:1/-1; color:var(--muted); font-size:0.82rem; padding:14px 0; text-align:center;">No drops yet.</div>`}
           </div>
         `
-        : `
-          <div class="card" style="margin-top:12px; text-align:center; background:var(--surface-2);">
-            <div style="font-size:1.6rem; margin-bottom:6px;">🔒</div>
-            <div style="font-weight:700; margin-bottom:4px;">Private Campus Locker</div>
-            <p style="font-size:0.82rem; color:var(--muted);">
-              Add @${escapeHtml(user.username || "student")} to your Orbit (or have them add you) to view their full bio and drops.
-            </p>
-          </div>
-        `;
+        : `<div class="card" style="margin-top:12px; text-align:center; background:var(--surface-2);">🔒 Private Locker</div>`;
 
       body.innerHTML = `
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-          <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
             ${renderAvatarHtml(user)}
             <div style="min-width:0;">
               <div class="author-name-row">
-                <span style="font-weight:800; font-size:1.05rem;">${escapeHtml(user.name || "Student")}</span>
+                <span style="font-weight:800; font-size:1rem;">${escapeHtml(user.name || "Student")}</span>
                 ${renderCreatorBadgeHtml(user)}
               </div>
-              <div class="handle-text">@${escapeHtml(user.username || "student")} · <span style="color:var(--muted); font-weight:400;">${escapeHtml(user.aura || "✨ Ready")}</span></div>
+              <div class="handle-text">@${escapeHtml(user.username || "student")}</div>
             </div>
           </div>
           ${!isMe ? `
-            <div style="display:flex; gap:6px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="closeCreatorProfile(); openFriendInFullChat('${targetUid}');">💬</button>
-              <button type="button" class="btn btn-sm ${vibedByMe ? "btn-secondary" : "btn-primary"}" onclick="toggleVibe('${targetUid}')">
-                ${vibedByMe ? "⚡ Vibed" : "⚡ Vibe"}
-              </button>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button type="button" class="btn btn-sm ${alertOn ? "btn-accent" : "btn-secondary"}" onclick="toggleFriendNotification('${targetUid}'); openCreatorProfile('${targetUid}')">${alertOn ? "🔔" : "🔕"}</button>
               ${creatorModeActive && !targetIsCreator ? `
-                <button type="button" class="btn btn-sm ${user.isBanned ? "btn-accent" : "btn-danger"}" onclick="toggleBanUser('${targetUid}', ${Boolean(user.isBanned)}).then(() => openCreatorProfile('${targetUid}'))">
-                  ${user.isBanned ? "Unban" : "Ban"}
-                </button>
+                <button type="button" class="btn btn-sm ${user.isBanned ? "btn-accent" : "btn-danger"}" onclick="toggleBanUser('${targetUid}', ${Boolean(user.isBanned)}).then(() => openCreatorProfile('${targetUid}'))">${user.isBanned ? "Unban" : "Ban"}</button>
               ` : ""}
             </div>
           ` : `<button type="button" class="btn btn-secondary btn-sm" onclick="closeCreatorProfile(); openEditProfile();">✏️ Edit</button>`}
         </div>
-
-        <div class="stat-row stat-row-3">
-          <div class="stat-box">
-            <div class="stat-val">${user.karma ?? 0}</div>
-            <div class="stat-lbl">Karma</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">${vibes.length}</div>
-            <div class="stat-lbl">Vibes</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">${user.isBanned ? "Banned" : (user.isPrivate ? "Private" : "Public")}</div>
-            <div class="stat-lbl">Status</div>
-          </div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-val">${user.karma ?? 0}</div><div class="stat-lbl">Karma</div></div>
+          <div class="stat-box"><div class="stat-val">${user.dailyStreak ?? 1}d</div><div class="stat-lbl">Streak</div></div>
+          <div class="stat-box"><div class="stat-val">${user.isBanned ? "Banned" : (user.isPrivate ? "Private" : "Public")}</div><div class="stat-lbl">Status</div></div>
         </div>
         ${contentHtml}
       `;
@@ -3816,21 +3871,6 @@
 
     window.closeCreatorProfile = function() {
       document.getElementById("creator-modal").classList.add("hidden");
-    };
-
-    window.toggleVibe = async function(targetUid) {
-      if (!currentUser || targetUid === currentUser.uid) return;
-      const targetRef = doc(db, "users", targetUid);
-      const snap = await getDoc(targetRef);
-      if (!snap.exists()) return;
-      const vibes = snap.data().vibes || [];
-      const alreadyVibed = vibes.includes(currentUser.uid);
-
-      await updateDoc(targetRef, {
-        vibes: alreadyVibed ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid),
-        karma: increment(alreadyVibed ? -1 : 1)
-      });
-      openCreatorProfile(targetUid);
     };
 
     function renderGridTile(post) {
@@ -3862,41 +3902,28 @@
 
         if (activeFeedFilter !== "All") {
           const isReel = p.mediaType === "video" || p.tag === "Reel";
-          if (activeFeedFilter === "Reel") {
-            if (!isReel) return false;
-          } else if ((p.tag || "Campus Vibe") !== activeFeedFilter) {
-            return false;
-          }
+          if (activeFeedFilter === "Reel" && !isReel) return false;
+          if (activeFeedFilter !== "Reel" && (p.tag || "Campus Vibe") !== activeFeedFilter) return false;
         }
 
         if (feedSearchQuery) {
-          const kindLabel = getPostKindLabel(p).toLowerCase();
-          const tagText = (p.tag || "").toLowerCase();
-          const captionText = (p.text || "").toLowerCase();
-          const userText = (author?.username || p.authorUsername || "").toLowerCase();
-          const nameText = (author?.name || p.authorName || "").toLowerCase();
-          const matchesSearch =
-            kindLabel.includes(feedSearchQuery) ||
-            tagText.includes(feedSearchQuery) ||
-            captionText.includes(feedSearchQuery) ||
-            userText.includes(feedSearchQuery) ||
-            nameText.includes(feedSearchQuery);
-          if (!matchesSearch) return false;
+          const matches =
+            getPostKindLabel(p).toLowerCase().includes(feedSearchQuery) ||
+            (p.tag || "").toLowerCase().includes(feedSearchQuery) ||
+            (p.text || "").toLowerCase().includes(feedSearchQuery) ||
+            (author?.username || p.authorUsername || "").toLowerCase().includes(feedSearchQuery) ||
+            (author?.name || p.authorName || "").toLowerCase().includes(feedSearchQuery);
+          if (!matches) return false;
         }
-
         return true;
       });
 
       if (!visiblePosts.length) {
-        const desc = feedSearchQuery
-          ? `"${escapeHtml(feedSearchQuery)}" in ${escapeHtml(activeFeedFilter)}`
-          : `"${escapeHtml(activeFeedFilter)}"`;
-        list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No posts match ${desc} yet.</div>`;
+        list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No posts match your current filter.</div>`;
         return;
       }
 
       const savedList = currentProfile.savedPosts || [];
-
       list.innerHTML = visiblePosts.map(post => {
         const author = allUsersMap[post.uid] || { name: post.authorName, username: post.authorUsername, avatarUrl: "" };
         const likes = post.likes || [];
@@ -3905,7 +3932,7 @@
 
         let mediaHtml = "";
         if (post.mediaType === "image" && post.mediaUrl) {
-          mediaHtml = `<div class="post-media"><img src="${escapeHtml(post.mediaUrl)}" loading="lazy" alt="Post image" /></div>`;
+          mediaHtml = `<div class="post-media" onclick="openMediaLightbox('${escapeHtml(post.mediaUrl)}', 'image', '@${escapeHtml(author.username || "student")}', '${escapeHtml(post.text || "")}')"><img src="${escapeHtml(post.mediaUrl)}" loading="lazy" alt="Post image" /></div>`;
         } else if (post.mediaType === "video" && post.mediaUrl) {
           mediaHtml = `<div class="post-media"><video src="${escapeHtml(post.mediaUrl)}" controls playsinline preload="metadata" onplay="handleFeedVideoPlay()"></video></div>`;
         }
@@ -3956,20 +3983,11 @@
       });
 
       if (!videoPosts.length) {
-        container.innerHTML = `
-          <div class="reel-slide" style="padding:24px; text-align:center;">
-            <div>
-              <div style="font-size:2.4rem; margin-bottom:10px;">🎬</div>
-              <h3 style="margin-bottom:6px;">No Campus Reels Yet</h3>
-              <p style="color:var(--muted); font-size:0.9rem;">Upload a short video in the Feed tab to earn +15 Campus Karma!</p>
-            </div>
-          </div>
-        `;
+        container.innerHTML = `<div class="reel-slide" style="padding:24px; text-align:center;"><div><div style="font-size:2.4rem; margin-bottom:10px;">🎬</div><h3>No Campus Reels Yet</h3></div></div>`;
         return;
       }
 
       const savedList = currentProfile.savedPosts || [];
-
       container.innerHTML = videoPosts.map(post => {
         const author = allUsersMap[post.uid] || { username: post.authorUsername || "student" };
         const likes = post.likes || [];
@@ -3982,7 +4000,7 @@
             <div class="reel-overlay">
               <div class="reel-top-bar">
                 <span class="reel-top-badge">🎬 ${escapeHtml(post.tag || "Reel")}</span>
-                <button type="button" class="reel-dots-btn" aria-label="Reel options" onclick="openPostMenu('${post.id}')">⋮</button>
+                <button type="button" class="reel-dots-btn" onclick="openPostMenu('${post.id}')">⋮</button>
               </div>
               <div class="reel-bottom">
                 <div class="reel-info">
@@ -3995,9 +4013,7 @@
                 </div>
                 <div class="reel-sidebar">
                   <div>
-                    <button type="button" class="reel-action-btn ${liked ? "liked" : ""}" onclick="toggleLike('${post.id}', '${post.uid}')">
-                      ${liked ? "❤️" : "🤍"}
-                    </button>
+                    <button type="button" class="reel-action-btn ${liked ? "liked" : ""}" onclick="toggleLike('${post.id}', '${post.uid}')">${liked ? "❤️" : "🤍"}</button>
                     <div class="reel-action-count">${likes.length}</div>
                   </div>
                   <div>
@@ -4009,9 +4025,7 @@
                     <div class="reel-action-count">${saved ? "Saved" : "Stash"}</div>
                   </div>
                   <div>
-                    <button type="button" class="reel-action-btn mute-btn" onclick="toggleMute()">
-                      ${isMuted ? "🔇" : "🔊"}
-                    </button>
+                    <button type="button" class="reel-action-btn mute-btn" onclick="toggleMute()">${isMuted ? "🔇" : "🔊"}</button>
                     <div class="reel-action-count">Sound</div>
                   </div>
                 </div>
@@ -4050,9 +4064,7 @@
     function listenToLiveData(uid) {
       onSnapshot(collection(db, "users"), (snap) => {
         const map = {};
-        snap.docs.forEach(d => {
-          map[d.id] = { uid: d.id, ...d.data() };
-        });
+        snap.docs.forEach(d => { map[d.id] = { uid: d.id, ...d.data() }; });
         allUsersMap = map;
         if (map[uid]) {
           currentProfile = { ...currentProfile, ...map[uid] };
@@ -4064,17 +4076,32 @@
         renderProfileView();
         renderOrbitAndRanks();
         renderCreatorUsersList();
-        if (!document.getElementById("view-chat").classList.contains("hidden")) renderFullChatPage();
-        if (activeGuildId) {
+        if (!document.getElementById("view-chat").classList.contains("hidden")) {
+          updateActiveGroupHeaderUI();
           const g = myGuilds.find(x => x.id === activeGuildId);
-          if (g) renderGuildMemberChips(g);
+          if (g) renderGroupInfoDrawer(g);
         }
         if (!document.getElementById("view-reels").classList.contains("hidden")) renderReels();
       });
 
       const postsQ = query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(50));
       onSnapshot(postsQ, (snap) => {
-        allPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const nextPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (initialSnapshotDone) {
+          const notifiedFriends = currentProfile.notifiedFriends || [];
+          nextPosts.forEach(p => {
+            if (!seenPostIds.has(p.id) && p.uid !== uid && notifiedFriends.includes(p.uid)) {
+              const author = allUsersMap[p.uid] || { name: p.authorName, username: p.authorUsername };
+              const text = `🔔 @${author.username || "friend"} posted a ${getPostKindLabel(p).toLowerCase()}`;
+              showToast(text);
+              maybeTriggerBrowserNotification(text, p.text || "Open Friendzy to view");
+            }
+          });
+        }
+        nextPosts.forEach(p => seenPostIds.add(p.id));
+        initialSnapshotDone = true;
+
+        allPosts = nextPosts;
         renderFeed();
         renderProfileGrid();
         if (!document.getElementById("view-reels").classList.contains("hidden")) renderReels();
@@ -4083,15 +4110,8 @@
       const guildsQ = query(collection(db, "guilds"), where("members", "array-contains", uid));
       onSnapshot(guildsQ, (snap) => {
         myGuilds = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderGuildsList();
-        if (activeGuildId) {
-          const g = myGuilds.find(x => x.id === activeGuildId);
-          if (g) {
-            document.getElementById("guild-chat-desc").textContent = g.description || `${(g.members || []).length} members`;
-            renderGuildMemberChips(g);
-          } else {
-            closeGuildChatModal();
-          }
+        if (!document.getElementById("view-chat").classList.contains("hidden")) {
+          renderGroupChatPage();
         }
       });
     }
@@ -4127,7 +4147,8 @@
             karma: 11,
             savedPosts: [],
             friends: [],
-            vibes: [],
+            notifiedFriends: [],
+            notifiedGroups: [],
             joinedAt: serverTimestamp()
           });
           currentProfile = {
@@ -4139,39 +4160,16 @@
             isBanned: false,
             karma: 11
           };
-          showCheckInToast(1);
+          showToast("⚡ +1 Daily Check-In Karma (1d Streak)");
         } else {
           currentProfile = { ...currentProfile, ...snap.data(), email: snap.data().email || (user.email || "").toLowerCase() };
           if (!currentProfile.isBanned || isCreatorAccount(currentProfile)) {
             await claimDailyLoginKarma(user.uid, snap.data());
           }
         }
-
         applyBanGate();
         listenToLiveData(user.uid);
       } else {
-        currentProfile = {
-          name: "Student",
-          username: "student",
-          email: "",
-          avatarUrl: "",
-          isPrivate: false,
-          isBanned: false,
-          banReason: "",
-          aura: "✨ Ready",
-          bio: "",
-          studyPlace: "",
-          profession: "",
-          location: "",
-          statusNote: "",
-          statusUpdatedAt: null,
-          lastDailyCheckIn: "",
-          dailyStreak: 1,
-          karma: 0,
-          savedPosts: [],
-          friends: [],
-          vibes: []
-        };
         applyBanGate();
         document.getElementById("karma-pill").textContent = "Ready";
       }
