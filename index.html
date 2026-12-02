@@ -1354,6 +1354,13 @@
       margin-bottom: 8px;
     }
 
+    .comment-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
     .comment-author {
       font-size: 0.78rem;
       font-weight: 700;
@@ -1363,8 +1370,16 @@
 
     .comment-body {
       font-size: 0.88rem;
-      margin-top: 3px;
+      margin-top: 4px;
       line-height: 1.35;
+      white-space: pre-wrap;
+    }
+
+    .comment-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
     }
 
     .comment-form {
@@ -1430,7 +1445,7 @@
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
         <div>
           <strong style="font-size:1rem;">🎛️ Sound &amp; Music Slot</strong>
-          <div style="font-size:0.72rem; color:var(--muted);">Upload audio or add from online</div>
+          <div style="font-size:0.72rem; color:var(--muted);">Online picks, custom URL or file</div>
         </div>
         <button type="button" class="close-btn" onclick="toggleLeftSlot(false)">✕</button>
       </div>
@@ -1460,20 +1475,21 @@
         </div>
 
         <label class="file-label" for="custom-audio-input" style="width:100%; justify-content:center; margin-bottom:8px;">
-          <span>📂 Upload Your Audio File</span>
+          <span>📂 Upload Audio File</span>
         </label>
         <input id="custom-audio-input" type="file" accept="audio/*" class="hidden" onchange="handleCustomAudioUpload(event)" />
 
         <div style="border-top:1px solid var(--border); padding-top:8px; margin-top:4px;">
-          <label for="online-music-title" style="font-size:0.72rem;">🌐 Add Music From Online (Audio/MP3 URL)</label>
+          <label for="online-music-title" style="font-size:0.72rem;">🌐 Play Any Online Audio Link</label>
           <input id="online-music-title" type="text" placeholder="Song / Track name (optional)" style="margin-bottom:6px; padding:8px 10px; font-size:0.8rem;" />
           <div style="display:flex; gap:6px;">
-            <input id="online-music-url" type="url" placeholder="https://example.com/track.mp3" style="padding:8px 10px; font-size:0.8rem;" />
-            <button type="button" class="btn btn-accent btn-sm" onclick="addOnlineMusicTrack()">Add &amp; Play</button>
+            <input id="online-music-url" type="url" placeholder="https://example.com/audio.mp3" style="padding:8px 10px; font-size:0.8rem;" />
+            <button type="button" class="btn btn-accent btn-sm" onclick="addOnlineMusicTrack()">Play</button>
           </div>
           <div id="online-music-msg" class="msg"></div>
         </div>
 
+        <div style="font-size:0.7rem; color:var(--muted); margin-top:10px; font-weight:700;">🌐 Online &amp; Synth Tracks</div>
         <div class="track-list" id="preset-track-list"></div>
       </div>
 
@@ -1538,7 +1554,7 @@
       </section>
 
       <div id="app-views" class="hidden" style="height:100%;">
-        <!-- 1. FEED + PHOTO/VIDEO EDITOR + SEARCH -->
+        <!-- 1. FEED -->
         <section id="view-feed">
           <div class="pulse-strip" id="pulse-strip"></div>
 
@@ -1627,7 +1643,7 @@
           <div id="feed-list"></div>
         </section>
 
-        <!-- 2. CHAT AREA (BOTH GROUPS AND 1-ON-1 FRIEND DMs) -->
+        <!-- 2. CHAT AREA -->
         <section id="view-chat" class="hidden" style="height:100%;">
           <div class="group-chat-page">
             <div class="chat-mode-bar">
@@ -2084,6 +2100,7 @@
     let searchDebounceTimer = null;
     let renderDebounceTimer = null;
     let activeCommentPostId = null;
+    let activeCommentsList = [];
 
     let unsubUsers = null;
     let unsubPosts = null;
@@ -2095,6 +2112,7 @@
     let activeGuildId = null;
     let activeDmFriendUid = null;
     let activeChatMessages = [];
+    let autoSeenInFlight = new Set();
 
     let activeProfileTab = "posts";
     let seenPostIds = new Set();
@@ -2128,6 +2146,7 @@
       unsubComments = null;
       unsubChatMsgs = null;
       initialSnapshotDone = false;
+      autoSeenInFlight.clear();
     }
 
     function scheduleActiveViewRender() {
@@ -2162,6 +2181,28 @@
       if (myBadge) myBadge.innerHTML = renderCreatorBadgeHtml(currentProfile);
     }
 
+    // Online & Synth Tracks (using reliable direct audio URLs + Web Audio loop synths)
+    const ONLINE_AUDIO_TRACKS = [
+      {
+        id: "online_jazz_chill",
+        title: "☕ Online Chill Beats",
+        sub: "Online Stream · Loop Ready",
+        url: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3"
+      },
+      {
+        id: "online_ambient_focus",
+        title: "🌌 Online Deep Focus",
+        sub: "Online Stream · Loop Ready",
+        url: "https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3?filename=ambient-piano-logo-165357.mp3"
+      },
+      {
+        id: "online_upbeat_vibe",
+        title: "⚡ Online Campus Energy",
+        sub: "Online Stream · Loop Ready",
+        url: "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=good-night-160166.mp3"
+      }
+    ];
+
     const PRESET_TRACKS = [
       { id: "lofi", title: "🌙 Midnight Study Lofi", sub: "Warm Synth · Loop Ready", notes: [261.63, 329.63, 392.00, 493.88, 293.66, 349.23, 440.00, 523.25], tempoMs: 650 },
       { id: "synthwave", title: "⚡ Neon Campus Pulse", sub: "Bright Synth · Loop Ready", notes: [220.00, 277.18, 329.63, 440.00, 246.94, 311.13, 369.99, 493.88], tempoMs: 420 },
@@ -2183,6 +2224,7 @@
     let synthTimer = null;
     let synthStep = 0;
     let streamAudioEl = new Audio();
+    streamAudioEl.preload = "auto";
     streamAudioEl.loop = true;
 
     function loadSavedMusicPrefs() {
@@ -2264,9 +2306,15 @@
     function startBackgroundMusic() {
       musicState.playing = true;
       if (musicState.streamUrl) {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
         streamAudioEl.loop = musicState.loop;
         streamAudioEl.volume = musicState.volume;
-        streamAudioEl.play().catch(() => {});
+        streamAudioEl.play().catch(() => {
+          setMsg(document.getElementById("online-music-msg"), "Tap Play again or try another online track.", "error");
+        });
       } else {
         streamAudioEl.pause();
         ensureAudioContext();
@@ -2324,6 +2372,19 @@
       startBackgroundMusic();
     };
 
+    window.selectOnlineTrackById = function(onlineId) {
+      const found = ONLINE_AUDIO_TRACKS.find(t => t.id === onlineId);
+      if (!found) return;
+      musicState.streamUrl = found.url;
+      musicState.streamTitle = found.title;
+      musicState.streamSource = "Online Audio";
+      streamAudioEl.src = found.url;
+      saveMusicPrefs();
+      renderPresetTrackList();
+      setMsg(document.getElementById("online-music-msg"), `Loading ${found.title}...`, "success");
+      startBackgroundMusic();
+    };
+
     window.handleCustomAudioUpload = function(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -2346,8 +2407,7 @@
       const rawUrl = (urlInput.value || "").trim();
 
       if (!/^https?:\/\/.+/i.test(rawUrl)) {
-        setMsg(msgEl, "Enter a valid http/https audio URL.", "error");
-        return;
+        return setMsg(msgEl, "Enter a valid http/https audio URL.", "error");
       }
 
       const customTitle = (titleInput.value || "").trim();
@@ -2361,9 +2421,16 @@
       startBackgroundMusic();
       urlInput.value = "";
       titleInput.value = "";
-      setMsg(msgEl, "Added & playing online track!", "success");
+      setMsg(msgEl, "Playing online track!", "success");
       setTimeout(() => setMsg(msgEl, ""), 2500);
     };
+
+    streamAudioEl.addEventListener("error", () => {
+      if (!musicState.streamUrl) return;
+      musicState.playing = false;
+      updateMusicPlayerUI();
+      setMsg(document.getElementById("online-music-msg"), "Online audio blocked or unreachable. Pick another track below.", "error");
+    });
 
     streamAudioEl.addEventListener("ended", () => {
       if (!musicState.loop) {
@@ -2375,7 +2442,8 @@
     function renderPresetTrackList() {
       const list = document.getElementById("preset-track-list");
       let html = "";
-      if (musicState.streamUrl) {
+
+      if (musicState.streamUrl && !ONLINE_AUDIO_TRACKS.some(t => t.url === musicState.streamUrl)) {
         html += `
           <div class="track-item active" onclick="startBackgroundMusic()">
             <div style="min-width:0;">
@@ -2386,6 +2454,20 @@
           </div>
         `;
       }
+
+      html += ONLINE_AUDIO_TRACKS.map(t => {
+        const isAct = musicState.streamUrl === t.url;
+        return `
+          <div class="track-item ${isAct ? "active" : ""}" onclick="selectOnlineTrackById('${t.id}')">
+            <div style="min-width:0;">
+              <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(t.title)}</div>
+              <div style="font-size:0.68rem; color:var(--accent-2);">${escapeHtml(t.sub)}</div>
+            </div>
+            <span>${isAct && musicState.playing ? "🔊" : "▶"}</span>
+          </div>
+        `;
+      }).join("");
+
       html += PRESET_TRACKS.map(t => {
         const isAct = !musicState.streamUrl && musicState.trackId === t.id;
         return `
@@ -2398,6 +2480,7 @@
           </div>
         `;
       }).join("");
+
       list.innerHTML = html;
     }
 
@@ -3214,37 +3297,80 @@
       });
     };
 
+    function renderCommentsModalList() {
+      const listEl = document.getElementById("comment-list");
+      if (!listEl) return;
+      if (!activeCommentsList.length) {
+        listEl.innerHTML = `<div style="color:var(--muted); font-size:0.85rem; text-align:center; padding:18px 0;">No comments yet.</div>`;
+        return;
+      }
+
+      const creatorModeActive = Boolean(currentUser) && isCreatorAccount(currentProfile);
+      listEl.innerHTML = activeCommentsList.map(c => {
+        const isMine = currentUser && c.uid === currentUser.uid;
+        const canDelete = isMine || creatorModeActive;
+        return `
+          <div class="comment-item">
+            <div class="comment-top">
+              <span class="comment-author" onclick="closeComments(); openCreatorProfile('${c.uid}')">@${escapeHtml(c.authorUsername || c.authorName || "student")}</span>
+              <span style="font-size:0.7rem; color:var(--muted);">${formatTime(c.createdAt)}</span>
+            </div>
+            <div class="comment-body">${escapeHtml(c.text)}${c.edited ? ` <span style="font-size:0.68rem; color:var(--muted);">(edited)</span>` : ""}</div>
+            ${(isMine || canDelete) ? `
+              <div class="comment-actions">
+                ${isMine ? `<button type="button" class="msg-link-btn" onclick="editComment('${c.id}')">Edit</button>` : ""}
+                ${canDelete ? `<button type="button" class="msg-link-btn danger" onclick="deleteComment('${c.id}')">Delete</button>` : ""}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
     window.openComments = function(postId) {
       activeCommentPostId = postId;
+      activeCommentsList = [];
       document.getElementById("comments-modal").classList.remove("hidden");
       const listEl = document.getElementById("comment-list");
       listEl.innerHTML = `<div style="color:var(--muted); font-size:0.84rem;">Loading...</div>`;
       if (unsubComments) unsubComments();
       const q = query(collection(db, "posts", postId, "comments"), orderBy("createdAt", "asc"));
       unsubComments = onSnapshot(q, (snap) => {
-        if (snap.empty) {
-          listEl.innerHTML = `<div style="color:var(--muted); font-size:0.85rem; text-align:center; padding:18px 0;">No comments yet.</div>`;
-          return;
-        }
-        listEl.innerHTML = snap.docs.map(d => {
-          const c = d.data();
-          return `
-            <div class="comment-item">
-              <div style="display:flex; justify-content:space-between;">
-                <span class="comment-author" onclick="closeComments(); openCreatorProfile('${c.uid}')">@${escapeHtml(c.authorUsername || c.authorName || "student")}</span>
-                <span style="font-size:0.7rem; color:var(--muted);">${formatTime(c.createdAt)}</span>
-              </div>
-              <div class="comment-body">${escapeHtml(c.text)}</div>
-            </div>
-          `;
-        }).join("");
+        activeCommentsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderCommentsModalList();
         listEl.scrollTop = listEl.scrollHeight;
       });
+    };
+
+    window.editComment = async function(commentId) {
+      if (!currentUser || !activeCommentPostId) return;
+      const comment = activeCommentsList.find(x => x.id === commentId);
+      if (!comment || comment.uid !== currentUser.uid) return;
+      const updated = prompt("Edit your comment:", comment.text || "");
+      if (updated === null) return;
+      const trimmed = updated.trim();
+      if (!trimmed) return;
+      await updateDoc(doc(db, "posts", activeCommentPostId, "comments", commentId), {
+        text: trimmed,
+        edited: true
+      });
+    };
+
+    window.deleteComment = async function(commentId) {
+      if (!currentUser || !activeCommentPostId) return;
+      const comment = activeCommentsList.find(x => x.id === commentId);
+      if (!comment) return;
+      if (comment.uid !== currentUser.uid && !isCreatorAccount(currentProfile)) return;
+      if (!confirm("Delete this comment?")) return;
+      const postId = activeCommentPostId;
+      await deleteDoc(doc(db, "posts", postId, "comments", commentId));
+      await updateDoc(doc(db, "posts", postId), { commentCount: increment(-1) });
     };
 
     window.closeComments = function() {
       document.getElementById("comments-modal").classList.add("hidden");
       activeCommentPostId = null;
+      activeCommentsList = [];
       if (unsubComments) { unsubComments(); unsubComments = null; }
     };
 
@@ -3260,6 +3386,7 @@
         authorName: currentProfile.name || "Student",
         authorUsername: currentProfile.username || "student",
         text,
+        edited: false,
         createdAt: serverTimestamp()
       });
       await updateDoc(doc(db, "posts", activeCommentPostId), { commentCount: increment(1) });
@@ -3600,6 +3727,26 @@
       renderChatSwitcherBar();
     };
 
+    async function autoMarkIncomingMessagesSeen(msgs, colRef) {
+      if (!currentUser || !colRef || activeTab !== "chat") return;
+      const unseenIncoming = msgs.filter(m =>
+        m.senderUid &&
+        m.senderUid !== currentUser.uid &&
+        !(Array.isArray(m.seenBy) && m.seenBy.includes(currentUser.uid)) &&
+        !autoSeenInFlight.has(m.id)
+      );
+      if (!unseenIncoming.length) return;
+
+      unseenIncoming.forEach(m => autoSeenInFlight.add(m.id));
+      await Promise.all(unseenIncoming.map(async (m) => {
+        try {
+          await updateDoc(doc(colRef, m.id), { seenBy: arrayUnion(currentUser.uid) });
+        } catch (_) {
+          autoSeenInFlight.delete(m.id);
+        }
+      }));
+    }
+
     function subscribeToChatStream() {
       const stream = document.getElementById("group-chat-stream");
       if (unsubChatMsgs) {
@@ -3646,6 +3793,7 @@
 
           activeChatMessages = msgs;
           renderChatMessagesList();
+          autoMarkIncomingMessagesSeen(msgs, colRef);
         },
         (err) => {
           stream.innerHTML = `<div style="color:#fda4af; font-size:0.82rem; text-align:center; margin:auto 0; padding:18px;">
@@ -4204,7 +4352,7 @@
                 <span>${liked ? "❤️" : "🤍"}</span><span>${likes.length}</span>
               </button>
               <button type="button" class="action-chip" onclick="openComments('${post.id}')">
-                <span>💬</span><span>${post.commentCount ?? 0}</span>
+                <span>💬</span><span>${Math.max(0, post.commentCount ?? 0)}</span>
               </button>
               <button type="button" class="action-chip ${saved ? "saved" : ""}" style="margin-left:auto;" onclick="toggleSave('${post.id}')">
                 <span>🔖</span><span>${saved ? "Stashed" : "Save"}</span>
@@ -4260,7 +4408,7 @@
                   </div>
                   <div>
                     <button type="button" class="reel-action-btn" onclick="openComments('${post.id}')">💬</button>
-                    <div class="reel-action-count">${post.commentCount ?? 0}</div>
+                    <div class="reel-action-count">${Math.max(0, post.commentCount ?? 0)}</div>
                   </div>
                   <div>
                     <button type="button" class="reel-action-btn ${saved ? "saved" : ""}" onclick="toggleSave('${post.id}')">🔖</button>
